@@ -94,10 +94,7 @@ export interface ThemeOption {
 const initialThemeOptions: ThemeOption[] = [
    { id: 't0', name: 'T:0 Majestic Crane', description: 'Find focus with the serene crane in a misty morning.', icon: SproutIcon, imageUrl: 'https://images.pexels.com/photos/45853/grey-crowned-crane-bird-crane-animal-45853.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1' },
    { id: 't1', name: 'T:1 Autumn Calm', description: 'Embrace the tranquility of fall foliage by a peaceful lake.', icon: SproutIcon, imageUrl: 'https://images.pexels.com/photos/33109/fall-autumn-red-season.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1' },
-   { id: 't2', name: 'T:2 Forest Light', description: 'Sunlight filtering through a lush, ancient forest canopy.', icon: SproutIcon, imageUrl: 'https://images.pexels.com/photos/459203/pexels-photo-459203.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1' },
-   { id: 't_solar', name: 'Solar System Voyage', description: 'Explore the cosmos while you concentrate.', icon: VenetianMaskIcon, htmlSrc: '/themes/solar-system.html' },
-   { id: 't_zen', name: 'Zen Garden Focus', description: 'Find tranquility in a digital zen garden.', icon: VenetianMaskIcon, htmlSrc: '/themes/zen-garden.html' },
-   { id: 't_data', name: 'Data Stream Nexus', description: 'Immerse yourself in a futuristic data flow.', icon: VenetianMaskIcon, htmlSrc: '/themes/data-stream.html' },
+   { id: 't2', name: 'T:2 Forest Light', description: 'Sunlight filtering through a lush, ancient forest canopy.', icon: SproutIcon, imageUrl: 'https://images.pexels.com/photos/459203/pexels-photo-459203.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1' }
 ];
 
 
@@ -630,36 +627,7 @@ return (
                       isPaused={isPaused}
                       onStartSession={handleStartSessionClick}
                       onReset={handleSessionResetButton}
-                    />
-                    <div className="text-sm text-center text-muted-foreground -mt-2 space-y-1">
-                      <div>
-                        Tab Changes: {tabSwitchCount} / {MAX_TAB_SWITCHES}
-                        {awayStartTime &&
-                          !isTabActive &&
-                          isSessionPrimed &&
-                          isActive &&
-                          !isPaused && (
-                            <span className="ml-2 text-destructive font-semibold">
-                              (Warning: Off-grid. Timer active!)
-                            </span>
-                          )}
-                      </div>
-                    </div>
-                    <Separator className="my-4 border-primary/20" />
-                    <FocusChatBox
-                      messages={chatMessages}
-                      onSendMessage={handleSendMessage}
-                      isResponding={isChatResponding}
-                      disabled={!isSessionPrimed || !isInFullscreen || !isTabActive || isThemeViewActive}
-                    />
-                    <Separator className="my-4 border-primary/20" />
-                    <NotesQuizGenerator onQuizGenerated={handleGeneratePdfQuiz} />
-                    <Separator className="my-4 border-primary/20" />
-                    <div className="space-y-4">
-                       <YouTubePlayer key={`youtube-${resetSignal}`} />
-                       <PdfViewer key={`pdf-${resetSignal}`} />
-                    </div>
-                    {showImmersiveThemeSelector && (
+                    />{showImmersiveThemeSelector && (
                       <div className="mt-6 p-4 border-t border-primary/20">
                         <h3 className="text-lg font-semibold text-center text-primary mb-3">
                          ✨ Enter Immersive Environment
@@ -701,6 +669,35 @@ return (
                         </div>
                       </div>
                     )}
+                    <div className="text-sm text-center text-muted-foreground -mt-2 space-y-1">
+                      <div>
+                        Tab Changes: {tabSwitchCount} / {MAX_TAB_SWITCHES}
+                        {awayStartTime &&
+                          !isTabActive &&
+                          isSessionPrimed &&
+                          isActive &&
+                          !isPaused && (
+                            <span className="ml-2 text-destructive font-semibold">
+                              (Warning: Off-grid. Timer active!)
+                            </span>
+                          )}
+                      </div>
+                    </div>
+                    <Separator className="my-4 border-primary/20" />
+                    <FocusChatBox
+                      messages={chatMessages}
+                      onSendMessage={handleSendMessage}
+                      isResponding={isChatResponding}
+                      disabled={!isSessionPrimed || !isInFullscreen || !isTabActive || isThemeViewActive}
+                    />
+                    <Separator className="my-4 border-primary/20" />
+                    <NotesQuizGenerator onQuizGenerated={handleGeneratePdfQuiz} />
+                    <Separator className="my-4 border-primary/20" />
+                    <div className="space-y-4">
+                       <YouTubePlayer key={`youtube-${resetSignal}`} />
+                       <PdfViewer key={`pdf-${resetSignal}`} />
+                    </div>
+                    
                     {!isSessionPrimed && !isInFullscreen && (
                       <p className="text-muted-foreground mt-4 text-center">
                         Click 'Activate Session' to enter fullscreen and begin your focus journey.

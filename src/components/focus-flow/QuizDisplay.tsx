@@ -15,6 +15,7 @@ interface QuizDisplayProps {
   onQuizComplete: (answers: UserAnswer[]) => void; // For now, just sends answers
   onCancel: () => void;
   isLoading?: boolean;
+  userAnswers: UserAnswer[]; // Added prop
 }
 
 export interface UserAnswer {
@@ -22,9 +23,10 @@ export interface UserAnswer {
   answer: string;
 }
 
-export function QuizDisplay({ quizData, onQuizComplete, onCancel, isLoading }: QuizDisplayProps) {
+export function QuizDisplay({ quizData, onQuizComplete, onCancel, isLoading, userAnswers: userAnswersProp }: QuizDisplayProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [userAnswers, setUserAnswers] = useState<UserAnswer[]>([]);
+  // internalUserAnswers is used for collecting answers during the quiz
+  const [internalUserAnswers, setInternalUserAnswers] = useState<UserAnswer[]>([]);
   const [selectedOption, setSelectedOption] = useState<string | undefined>(undefined);
   const [openAnswer, setOpenAnswer] = useState<string>('');
   const [showResults, setShowResults] = useState(false);
@@ -32,11 +34,16 @@ export function QuizDisplay({ quizData, onQuizComplete, onCancel, isLoading }: Q
   useEffect(() => {
     // Reset local state if quizData changes (new quiz loaded)
     setCurrentQuestionIndex(0);
-    setUserAnswers([]);
+    setInternalUserAnswers([]);
     setSelectedOption(undefined);
     setOpenAnswer('');
-    setShowResults(false);
-  }, [quizData]);
+    // If userAnswersProp is provided and non-empty, and quizData is present, assume we are in results mode.
+    if (quizData && userAnswersProp && userAnswersProp.length > 0 && userAnswersProp.length === quizData.questions.length) {
+      setShowResults(true);
+    } else {
+      setShowResults(false);
+    }
+  }, [quizData, userAnswersProp]);
 
   if (isLoading) {
     return (
@@ -71,18 +78,18 @@ export function QuizDisplay({ quizData, onQuizComplete, onCancel, isLoading }: Q
     let answer = '';
     if (currentQuestion.questionType === 'multiple-choice') {
       answer = selectedOption || '';
-    } else {
+    } else { // Assuming open-ended if not multiple-choice
       answer = openAnswer.trim();
     }
 
-    const newAnswers = [...userAnswers];
-    const existingAnswerIndex = newAnswers.findIndex(ua => ua.questionIndex === currentQuestionIndex);
+    const newCollectedAnswers = [...internalUserAnswers];
+    const existingAnswerIndex = newCollectedAnswers.findIndex(ua => ua.questionIndex === currentQuestionIndex);
     if (existingAnswerIndex > -1) {
-      newAnswers[existingAnswerIndex].answer = answer;
+      newCollectedAnswers[existingAnswerIndex].answer = answer;
     } else {
-      newAnswers.push({ questionIndex: currentQuestionIndex, answer });
+      newCollectedAnswers.push({ questionIndex: currentQuestionIndex, answer });
     }
-    setUserAnswers(newAnswers);
+    setInternalUserAnswers(newCollectedAnswers);
 
     setSelectedOption(undefined);
     setOpenAnswer('');
@@ -90,8 +97,8 @@ export function QuizDisplay({ quizData, onQuizComplete, onCancel, isLoading }: Q
     if (currentQuestionIndex < quizData.questions.length - 1) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     } else {
-      // Last question answered, show results
-      onQuizComplete(newAnswers); // Pass final answers to parent
+      // Last question answered
+      onQuizComplete(newCollectedAnswers); // Pass final collected answers to parent
       setShowResults(true);
     }
   };
@@ -106,6 +113,7 @@ export function QuizDisplay({ quizData, onQuizComplete, onCancel, isLoading }: Q
   };
 
   if (showResults) {
+    // When showing results, use userAnswersProp which contains the completed set from FocusFlowApp
     return (
       <div className="fixed inset-0 z-[150] flex items-center justify-center bg-background/90 backdrop-blur-md p-4 overflow-y-auto">
         <Card className="w-full max-w-2xl holographic-panel-shadow">
@@ -115,9 +123,9 @@ export function QuizDisplay({ quizData, onQuizComplete, onCancel, isLoading }: Q
           </CardHeader>
           <CardContent className="space-y-6 max-h-[70vh] overflow-y-auto p-6">
             {quizData.questions.map((q, index) => {
-              const userAnswerObj = userAnswers.find(ua => ua.questionIndex === index);
-              const userAnswer = userAnswerObj ? userAnswerObj.answer : "Not Answered";
-              const isCorrect = userAnswer.toLowerCase() === q.correctAnswer.toLowerCase(); // Simple case-insensitive check
+              const userAnswerObj = userAnswersProp.find(ua => ua.questionIndex === index);
+              const userAnswerText = userAnswerObj ? userAnswerObj.answer : "Not Answered";
+              const isCorrect = userAnswerText.toLowerCase() === q.correctAnswer.toLowerCase();
 
               return (
                 <div key={index} className="p-4 rounded-lg border bg-card/80">
@@ -125,13 +133,13 @@ export function QuizDisplay({ quizData, onQuizComplete, onCancel, isLoading }: Q
                   {q.questionType === 'multiple-choice' && q.options && (
                     <ul className="list-disc pl-5 text-sm space-y-1 mb-2">
                       {q.options.map(opt => (
-                        <li key={opt} className={`${opt === q.correctAnswer ? 'text-green-400' : ''} ${opt === userAnswer && opt !== q.correctAnswer ? 'text-red-400' : ''}`}>
+                        <li key={opt} className={`${opt === q.correctAnswer ? 'text-green-400' : ''} ${opt === userAnswerText && opt !== q.correctAnswer ? 'text-red-400' : ''}`}>
                           {opt}
                         </li>
                       ))}
                     </ul>
                   )}
-                  <p className="text-sm">Your answer: <span className={`font-medium ${isCorrect ? 'text-green-500' : 'text-red-500'}`}>{userAnswer}</span>
+                  <p className="text-sm">Your answer: <span className={`font-medium ${isCorrect ? 'text-green-500' : 'text-red-500'}`}>{userAnswerText}</span>
                     {isCorrect ? <CheckCircleIcon className="inline h-4 w-4 ml-1" /> : <XCircleIcon className="inline h-4 w-4 ml-1" />}
                   </p>
                   {!isCorrect && <p className="text-sm text-green-400">Correct answer: {q.correctAnswer}</p>}
@@ -170,7 +178,7 @@ export function QuizDisplay({ quizData, onQuizComplete, onCancel, isLoading }: Q
               ))}
             </RadioGroup>
           )}
-          {currentQuestion.questionType === 'open-ended' && (
+          {currentQuestion.questionType !== 'multiple-choice' && ( // Assume open-ended
             <Textarea
               value={openAnswer}
               onChange={(e) => setOpenAnswer(e.target.value)}
