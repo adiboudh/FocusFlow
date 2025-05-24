@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Stream Nexus</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #001122 0%, #000000 100%);
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            color: #00ff88;
+        }
+        #container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        #hud {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #00ff88;
+            z-index: 100;
+            font-size: 12px;
+            background: rgba(0, 20, 40, 0.8);
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+        #stats {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #00ffff;
+            z-index: 100;
+            font-size: 11px;
+            background: rgba(0, 20, 40, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #00ffff;
+            font-family: monospace;
+        }
+        #data-feed {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: #ff00ff;
+            z-index: 100;
+            font-size: 10px;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ff00ff;
+            width: 300px;
+            height: 100px;
+            overflow: hidden;
+            font-family: monospace;
+        }
+        .cyber-button {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+            padding: 6px 12px;
+            margin: 3px;
+            border-radius: 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+        .cyber-button:hover {
+            background: rgba(0, 255, 136, 0.3);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            transform: scale(1.05);
+        }
+        .glitch {
+            animation: glitch 2s infinite;
+        }
+        @keyframes glitch {
+            0% { text-shadow: 0 0 5px #00ff88; }
+            25% { text-shadow: -2px 0 #ff00ff, 2px 0 #00ffff; }
+            50% { text-shadow: 0 0 5px #00ff88; }
+            75% { text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff; }
+            100% { text-shadow: 0 0 5px #00ff88; }
+        }
+        #connection-status {
+            color: #00ff88;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="hud">
+            <div class="glitch">⟨ DATA STREAM NEXUS ⟩</div>
+            <div id="connection-status">● CONNECTED</div>
+            <br>
+            <div>STREAM CONTROLS:</div>
+            <button class="cyber-button" onclick="setDataMode('matrix')">MATRIX</button>
+            <button class="cyber-button" onclick="setDataMode('neural')">NEURAL</button>
+            <button class="cyber-button" onclick="setDataMode('quantum')">QUANTUM</button>
+            <br>
+            <div>VISUAL MODES:</div>
+            <button class="cyber-button" onclick="toggleWireframe()">WIREFRAME</button>
+            <button class="cyber-button" onclick="toggleParticles()">PARTICLES</button>
+            <button class="cyber-button" onclick="pulseGrid()">PULSE</button>
+        </div>
+        
+        <div id="stats">
+            <div>SYSTEM STATUS</div>
+            <div>─────────────</div>
+            <div>FPS: <span id="fps">60</span></div>
+            <div>NODES: <span id="node-count">0</span></div>
+            <div>STREAMS: <span id="stream-count">0</span></div>
+            <div>DATA FLOW: <span id="data-flow">100%</span></div>
+        </div>
+        
+        <div id="data-feed">
+            <div>INCOMING DATA STREAM:</div>
+            <div id="feed-content"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        let scene, camera, renderer;
+        let dataStreams = [];
+        let gridLines = [];
+        let nodes = [];
+        let particles;
+        let dataMode = 'matrix';
+        let time = 0;
+        let wireframeMode = false;
+        let particlesEnabled = true;
+        
+        // Mouse controls
+        let isMouseDown = false;
+        let mouseX = 0, mouseY = 0;
+        let cameraRotationX = 0, cameraRotationY = 0;
+        let targetRotationX = 0, targetRotationY = 0;
+        let zoom = 30;
+        let targetZoom = 30;
+
+        // Data feed variables
+        let dataFeedLines = [];
+        const maxFeedLines = 8;
+
+        const dataMessages = [
+            "PROCESSING NEURAL PATHWAYS...",
+            "QUANTUM ENTANGLEMENT DETECTED",
+            "MATRIX RECALIBRATION COMPLETE",
+            "DATA PACKET TRANSMITTED",
+            "FIREWALL BREACH ATTEMPT BLOCKED",
+            "ENCRYPTION ALGORITHM UPDATED",
+            "NODE SYNCHRONIZATION ACTIVE",
+            "BANDWIDTH OPTIMIZATION ENGAGED",
+            "VIRTUAL MEMORY ALLOCATED",
+            "CYBER DEFENSE PROTOCOLS ONLINE"
+        ];
+
+        function init() {
+            // Scene setup
+            scene = new THREE.Scene();
+            scene.fog = new THREE.Fog(0x001122, 10, 200);
+            
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000611);
+            document.getElementById('container').appendChild(renderer.domElement);
+
+            // Create the cyber environment
+            createGrid();
+            createDataStreams();
+            createCyberNodes();
+            createParticleField();
+            createHolographicElements();
+
+            // Set initial camera position
+            camera.position.set(0, 15, 30);
+            camera.lookAt(0, 0, 0);
+
+            // Event listeners
+            setupEventListeners();
+
+            // Update stats and data feed
+            updateStats();
+            updateDataFeed();
+
+            // Start animation
+            animate();
+        }
+
+        function createGrid() {
+            const gridSize = 50;
+            const divisions = 25;
+            
+            // Main grid
+            const gridHelper = new THREE.GridHelper(gridSize, divisions, 0x00ff88, 0x004466);
+            gridHelper.material.transparent = true;
+            gridHelper.material.opacity = 0.3;
+            scene.add(gridHelper);
+
+            // Vertical grid lines
+            for (let i = 0; i < 10; i++) {
+                const geometry = new THREE.BufferGeometry();
+                const positions = [0, 0, 0, 0, 20, 0];
+                geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+                
+                const material = new THREE.LineBasicMaterial({
+                    color: 0x00ffff,
+                    transparent: true,
+                    opacity: 0.2
+                });
+                
+                const line = new THREE.Line(geometry, material);
+                line.position.x = (i - 5) * 5;
+                line.position.z = (Math.random() - 0.5) * 30;
+                gridLines.push(line);
+                scene.add(line);
+            }
+        }
+
+        function createDataStreams() {
+            for (let i = 0; i < 15; i++) {
+                const streamGeometry = new THREE.BufferGeometry();
+                const streamPositions = [];
+                const streamColors = [];
+                
+                // Create flowing data stream
+                for (let j = 0; j < 50; j++) {
+                    const x = (Math.random() - 0.5) * 40;
+                    const y = j * 0.5;
+                    const z = (Math.random() - 0.5) * 40;
+                    streamPositions.push(x, y, z);
+                    
+                    const color = new THREE.Color();
+                    color.setHSL((j / 50) * 0.3 + 0.5, 1, 0.5);
+                    streamColors.push(color.r, color.g, color.b);
+                }
+                
+                streamGeometry.setAttribute('position', new THREE.Float32BufferAttribute(streamPositions, 3));
+                streamGeometry.setAttribute('color', new THREE.Float32BufferAttribute(streamColors, 3));
+                
+                const streamMaterial = new THREE.LineBasicMaterial({
+                    vertexColors: true,
+                    transparent: true,
+                    opacity: 0.7
+                });
+                
+                const stream = new THREE.Line(streamGeometry, streamMaterial);
+                dataStreams.push(stream);
+                scene.add(stream);
+            }
+        }
+
+        function createCyberNodes() {
+            for (let i = 0; i < 20; i++) {
+                const nodeGeometry = new THREE.OctahedronGeometry(0.5);
+                const nodeMaterial = new THREE.MeshBasicMaterial({
+                    color: 0x00ff88,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.8
+                });
+                
+                const node = new THREE.Mesh(nodeGeometry, nodeMaterial);
+                node.position.set(
+                    (Math.random() - 0.5) * 40,
+                    Math.random() * 20,
+                    (Math.random() - 0.5) * 40
+                );
+                
+                // Add pulsing light to each node
+                const nodeLight = new THREE.PointLight(0x00ff88, 0.5, 10);
+                nodeLight.position.copy(node.position);
+                scene.add(nodeLight);
+                
+                nodes.push({ mesh: node, light: nodeLight });
+                scene.add(node);
+            }
+        }
+
+        function createParticleField() {
+            const particleGeometry = new THREE.BufferGeometry();
+            const particlePositions = [];
+            const particleColors = [];
+            
+            for (let i = 0; i < 2000; i++) {
+                particlePositions.push(
+                    (Math.random() - 0.5) * 100,
+                    Math.random() * 50,
+                    (Math.random() - 0.5) * 100
+                );
+                
+                const color = new THREE.Color();
+                color.setHSL(Math.random() * 0.3 + 0.5, 1, 0.5);
+                particleColors.push(color.r, color.g, color.b);
+            }
+            
+            particleGeometry.setAttribute('position', new THREE.Float32BufferAttribute(particlePositions, 3));
+            particleGeometry.setAttribute('color', new THREE.Float32BufferAttribute(particleColors, 3));
+            
+            const particleMaterial = new THREE.PointsMaterial({
+                size: 0.1,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.6
+            });
+            
+            particles = new THREE.Points(particleGeometry, particleMaterial);
+            scene.add(particles);
+        }
+
+        function createHolographicElements() {
+            // Create floating holographic rings
+            for (let i = 0; i < 5; i++) {
+                const ringGeometry = new THREE.RingGeometry(2, 2.5, 16);
+                const ringMaterial = new THREE.MeshBasicMaterial({
+                    color: 0x00ffff,
+                    transparent: true,
+                    opacity: 0.3,
+                    side: THREE.DoubleSide
+                });
+                
+                const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+                ring.position.set(
+                    (Math.random() - 0.5) * 30,
+                    5 + Math.random() * 10,
+                    (Math.random() - 0.5) * 30
+                );
+                ring.rotation.x = Math.random() * Math.PI;
+                ring.rotation.y = Math.random() * Math.PI;
+                
+                scene.add(ring);
+            }
+        }
+
+        function setupEventListeners() {
+            const canvas = renderer.domElement;
+
+            canvas.addEventListener('mousedown', (e) => {
+                isMouseDown = true;
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            canvas.addEventListener('mousemove', (e) => {
+                if (isMouseDown) {
+                    const deltaX = e.clientX - mouseX;
+                    const deltaY = e.clientY - mouseY;
+                    
+                    targetRotationY += deltaX * 0.005;
+                    targetRotationX += deltaY * 0.005;
+                    targetRotationX = Math.max(-Math.PI/3, Math.min(Math.PI/3, targetRotationX));
+                    
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                }
+            });
+
+            canvas.addEventListener('mouseup', () => {
+                isMouseDown = false;
+            });
+
+            canvas.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                targetZoom += e.deltaY * 0.05;
+                targetZoom = Math.max(10, Math.min(80, targetZoom));
+            });
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        function setDataMode(mode) {
+            dataMode = mode;
+            
+            // Change visual style based on mode
+            dataStreams.forEach(stream => {
+                const colors = stream.geometry.attributes.color.array;
+                for (let i = 0; i < colors.length; i += 3) {
+                    const color = new THREE.Color();
+                    if (mode === 'matrix') {
+                        color.setHSL(0.3, 1, 0.5); // Green
+                    } else if (mode === 'neural') {
+                        color.setHSL(0.6, 1, 0.5); // Blue
+                    } else if (mode === 'quantum') {
+                        color.setHSL(0.8, 1, 0.5); // Purple
+                    }
+                    colors[i] = color.r;
+                    colors[i + 1] = color.g;
+                    colors[i + 2] = color.b;
+                }
+                stream.geometry.attributes.color.needsUpdate = true;
+            });
+        }
+
+        function toggleWireframe() {
+            wireframeMode = !wireframeMode;
+            nodes.forEach(node => {
+                node.mesh.material.wireframe = wireframeMode;
+            });
+        }
+
+        function toggleParticles() {
+            particlesEnabled = !particlesEnabled;
+            particles.visible = particlesEnabled;
+        }
+
+        function pulseGrid() {
+            // Create pulse effect
+            gridLines.forEach((line, i) => {
+                setTimeout(() => {
+                    line.material.opacity = 1;
+                    line.material.color.setHex(0x00ff88);
+                    
+                    setTimeout(() => {
+                        line.material.opacity = 0.2;
+                        line.material.color.setHex(0x00ffff);
+                    }, 200);
+                }, i * 50);
+            });
+        }
+
+        function updateStats() {
+            document.getElementById('node-count').textContent = nodes.length;
+            document.getElementById('stream-count').textContent = dataStreams.length;
+            document.getElementById('data-flow').textContent = Math.floor(Math.random() * 20 + 80) + '%';
+            
+            // Update FPS (simplified)
+            setTimeout(() => {
+                document.getElementById('fps').textContent = Math.floor(Math.random() * 10 + 55);
+                updateStats();
+            }, 1000);
+        }
+
+        function updateDataFeed() {
+            const feedContent = document.getElementById('feed-content');
+            
+            if (dataFeedLines.length >= maxFeedLines) {
+                dataFeedLines.shift();
+            }
+            
+            const timestamp = new Date().toLocaleTimeString();
+            const message = dataMessages[Math.floor(Math.random() * dataMessages.length)];
+            dataFeedLines.push(`[${timestamp}] ${message}`);
+            
+            feedContent.innerHTML = dataFeedLines.join('<br>');
+            feedContent.scrollTop = feedContent.scrollHeight;
+            
+            setTimeout(updateDataFeed, 2000 + Math.random() * 3000);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.016;
+
+            // Smooth camera movement
+            cameraRotationX += (targetRotationX - cameraRotationX) * 0.05;
+            cameraRotationY += (targetRotationY - cameraRotationY) * 0.05;
+            zoom += (targetZoom - zoom) * 0.05;
+
+            // Update camera position
+            camera.position.x = Math.sin(cameraRotationY) * zoom;
+            camera.position.z = Math.cos(cameraRotationY) * zoom;
+            camera.position.y = 15 + Math.sin(cameraRotationX) * 10;
+            camera.lookAt(0, 0, 0);
+
+            // Animate data streams
+            dataStreams.forEach((stream, index) => {
+                const positions = stream.geometry.attributes.position.array;
+                for (let i = 1; i < positions.length; i += 3) {
+                    positions[i] += 0.1;
+                    if (positions[i] > 25) {
+                        positions[i] = 0;
+                    }
+                }
+                stream.geometry.attributes.position.needsUpdate = true;
+                stream.rotation.y += 0.002;
+            });
+
+            // Animate nodes
+            nodes.forEach((node, index) => {
+                node.mesh.rotation.x += 0.01;
+                node.mesh.rotation.y += 0.015;
+                
+                // Pulsing effect
+                const pulse = Math.sin(time * 2 + index) * 0.3 + 0.7;
+                node.mesh.material.opacity = pulse;
+                node.light.intensity = pulse * 0.5;
+            });
+
+            // Animate particles
+            if (particlesEnabled && particles) {
+                particles.rotation.y += 0.001;
+                const positions = particles.geometry.attributes.position.array;
+                for (let i = 1; i < positions.length; i += 3) {
+                    positions[i] += Math.sin(time + i) * 0.01;
+                }
+                particles.geometry.attributes.position.needsUpdate = true;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        // Initialize the scene
+        init();
+    </script>
+</body>
+</html>
