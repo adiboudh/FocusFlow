@@ -5,12 +5,13 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { SettingsIcon, XIcon, MaximizeIcon, MinimizeIcon, AlertTriangleIcon } from 'lucide-react';
+import { SettingsIcon, XIcon, MaximizeIcon, MinimizeIcon, AlertTriangleIcon, CheckIcon, ZapIcon, SproutIcon, BrainIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useTimer } from '@/hooks/useTimer';
 import { useScreenVisibility } from '@/hooks/useScreenVisibility';
 import { generateFocusChatResponse, type FocusChatInput } from '@/ai/flows/focus-chat-flow';
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 
 import { TimerDisplay } from './TimerDisplay';
 import { ProgressDisplay } from './ProgressDisplay';
@@ -76,6 +77,24 @@ interface GenkitChatMessage {
   isModel?: boolean;
 }
 
+type Theme = 'solar' | 'zen' | 'cyber' | null;
+
+interface ThemeOption {
+  id: NonNullable<Theme>;
+  name: string;
+  description: string;
+  icon: React.ElementType;
+  imageSrc: string;
+  imageHint: string;
+}
+
+const themeOptions: ThemeOption[] = [
+  { id: 'solar', name: 'Solar System Voyage', description: 'Explore the cosmos while you concentrate.', icon: ZapIcon, imageSrc: 'https://placehold.co/300x200.png', imageHint: 'solar system planets' },
+  { id: 'zen', name: 'Zen Garden Focus', description: 'Find your calm in a tranquil garden.', icon: SproutIcon, imageSrc: 'https://placehold.co/300x200.png', imageHint: 'zen garden nature' },
+  { id: 'cyber', name: 'Data Stream Nexus', description: 'Navigate the digital matrix of productivity.', icon: BrainIcon, imageSrc: 'https://placehold.co/300x200.png', imageHint: 'cyberpunk city data' },
+];
+
+
 export default function FocusFlowApp(): React.JSX.Element {
   const { toast } = useToast();
   const [sessionDurationMinutes, setSessionDurationMinutes] = useState(DEFAULT_SESSION_DURATION_MINUTES);
@@ -98,6 +117,9 @@ export default function FocusFlowApp(): React.JSX.Element {
   const [timerStatusMessage, setTimerStatusMessage] = useState<string | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
 
+  const [selectedTheme, setSelectedTheme] = useState<Theme>(null);
+  const [showThemeSelector, setShowThemeSelector] = useState(false);
+
 
   const handleTimerEnd = useCallback(() => {
     toast({
@@ -108,6 +130,8 @@ export default function FocusFlowApp(): React.JSX.Element {
     setMotivationalMessage("🎉 Neural enhancement cycle complete! Your mind is now operating at peak efficiency!");
     setTabSwitchCount(0);
     setIsSessionPrimed(false); 
+    setSelectedTheme(null);
+    setShowThemeSelector(false);
     if (document.fullscreenElement && cardRef.current === document.fullscreenElement) {
       document.exitFullscreen().catch(err => console.error("Error exiting fullscreen on session end:", err));
     }
@@ -136,6 +160,8 @@ export default function FocusFlowApp(): React.JSX.Element {
     setResetSignal(prev => prev + 1);
     setChatMessages([]);
     setIsSessionPrimed(false); 
+    setSelectedTheme(null);
+    setShowThemeSelector(false);
     setTimerStatusMessage(null);
 
     toast({
@@ -155,17 +181,23 @@ export default function FocusFlowApp(): React.JSX.Element {
     }
   }, [elapsedInSessionSeconds]);
 
-  useEffect(() => {
-    const handleAppFullscreenChange = () => {
-      const currentlyFullscreen = !!document.fullscreenElement && document.fullscreenElement === cardRef.current;
-      setIsInFullscreen(currentlyFullscreen);
-    };
-    document.addEventListener('fullscreenchange', handleAppFullscreenChange);
-    return () => document.removeEventListener('fullscreenchange', handleAppFullscreenChange);
-  }, []);
+  const handleAppFullscreenChange = useCallback(() => {
+    const currentlyFullscreen = !!document.fullscreenElement && document.fullscreenElement === cardRef.current;
+    setIsInFullscreen(currentlyFullscreen);
+    if (!currentlyFullscreen && isSessionPrimed) {
+      // If user exits fullscreen and session was primed, pause timer
+      pauseTimer();
+      setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen mode to operate.");
+    }
+  }, [isSessionPrimed, pauseTimer]);
 
   useEffect(() => {
-    if (isSessionPrimed) {
+    document.addEventListener('fullscreenchange', handleAppFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', handleAppFullscreenChange);
+  }, [handleAppFullscreenChange]);
+
+  useEffect(() => {
+    if (isSessionPrimed && selectedTheme) { // Only start timer if a theme is selected
       if (isInFullscreen && isTabActive) {
         startTimer();
         setTimerStatusMessage(null);
@@ -182,32 +214,38 @@ export default function FocusFlowApp(): React.JSX.Element {
       }
     } else {
       pauseTimer(); 
-      setTimerStatusMessage(null); 
+      if (isSessionPrimed && !selectedTheme && isInFullscreen) {
+        setTimerStatusMessage("Select a theme to begin your focus session.");
+      } else if (isSessionPrimed && !isInFullscreen) {
+        setTimerStatusMessage("Timer paused. Enter fullscreen and select a theme.");
+      } else {
+        setTimerStatusMessage(null); 
+      }
     }
-  }, [isSessionPrimed, isInFullscreen, isTabActive, startTimer, pauseTimer, elapsedInSessionSeconds, motivationalMessage, setRandomQuote]);
+  }, [isSessionPrimed, selectedTheme, isInFullscreen, isTabActive, startTimer, pauseTimer, elapsedInSessionSeconds, motivationalMessage, setRandomQuote]);
 
 
   useEffect(() => {
-    if (!isTabActive && isSessionPrimed && isActive) { 
+    if (!isTabActive && isSessionPrimed && selectedTheme && isActive) { 
       if (awayStartTime === null) {
         const newSwitchCount = tabSwitchCount + 1;
         setTabSwitchCount(newSwitchCount);
         setAwayStartTime(Date.now());
         toast({
           title: "Tab Inactive - Focus Protocol Integrity Warning!",
-          description: `Timer continues. Quantum Cycles used: ${newSwitchCount}/${MAX_TAB_SWITCHES}. Return within ${MAX_AWAY_DURATION_MS / 60000} min.`,
+          description: `Timer continues. Tab Changes: ${newSwitchCount}/${MAX_TAB_SWITCHES}. Return within ${MAX_AWAY_DURATION_MS / 60000} min.`,
           variant: "destructive",
           duration: 7000,
         });
 
         if (newSwitchCount > MAX_TAB_SWITCHES) {
-          handleFullReset(`Maximum Quantum Cycle limit (${MAX_TAB_SWITCHES}) exceeded. Session integrity compromised. Neural recalibration required.`, true);
+          handleFullReset(`Maximum Tab Change limit (${MAX_TAB_SWITCHES}) exceeded. Session integrity compromised. Neural recalibration required.`, true);
           if (isInFullscreen && document.fullscreenElement === cardRef.current) {
             document.exitFullscreen().catch(err => console.error("Error exiting fullscreen on violation:", err));
           }
         }
       }
-    } else if (isTabActive && isSessionPrimed && awayStartTime) {
+    } else if (isTabActive && isSessionPrimed && selectedTheme && awayStartTime) {
       setAwayStartTime(null); 
       toast({
         title: "Tab Active",
@@ -215,14 +253,14 @@ export default function FocusFlowApp(): React.JSX.Element {
         duration: 3000,
       });
     }
-  }, [isTabActive, isSessionPrimed, isActive, tabSwitchCount, awayStartTime, handleFullReset, toast, isInFullscreen]);
+  }, [isTabActive, isSessionPrimed, selectedTheme, isActive, tabSwitchCount, awayStartTime, handleFullReset, toast, isInFullscreen]);
 
 
   useEffect(() => {
     let awayCheckInterval: NodeJS.Timeout | null = null;
-    if (!isTabActive && awayStartTime && isSessionPrimed && isActive) {
+    if (!isTabActive && awayStartTime && isSessionPrimed && selectedTheme && isActive) {
       awayCheckInterval = setInterval(() => {
-        if (awayStartTime && isSessionPrimed && isActive && (Date.now() - awayStartTime > MAX_AWAY_DURATION_MS)) {
+        if (awayStartTime && isSessionPrimed && selectedTheme && isActive && (Date.now() - awayStartTime > MAX_AWAY_DURATION_MS)) {
           handleFullReset(`Extended off-grid activity detected (>${MAX_AWAY_DURATION_MS / 60000} minutes). Session integrity compromised. Neural recalibration required.`, true);
           if (isInFullscreen && document.fullscreenElement === cardRef.current) {
             document.exitFullscreen().catch(err => console.error("Error exiting fullscreen on violation:", err));
@@ -234,7 +272,7 @@ export default function FocusFlowApp(): React.JSX.Element {
     return () => {
       if (awayCheckInterval) clearInterval(awayCheckInterval);
     };
-  }, [isTabActive, awayStartTime, isSessionPrimed, isActive, handleFullReset, isInFullscreen]);
+  }, [isTabActive, awayStartTime, isSessionPrimed, selectedTheme, isActive, handleFullReset, isInFullscreen]);
 
 
   useEffect(() => {
@@ -243,19 +281,21 @@ export default function FocusFlowApp(): React.JSX.Element {
       setMotivationalMessage(MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]);
       setChatMessages([]);
       setLastQuoteSetTime(0);
+      setSelectedTheme(null);
+      setShowThemeSelector(false);
     }
   }, [sessionDurationMinutes, setDuration, isSessionPrimed]);
 
 
   useEffect(() => {
-    if (isSessionPrimed && isInFullscreen && isTabActive && isActive) { 
+    if (isSessionPrimed && selectedTheme && isInFullscreen && isTabActive && isActive) { 
       const elapsedMinutes = Math.floor(elapsedInSessionSeconds / 60);
       const lastQuoteElapsedMinutes = Math.floor(lastQuoteSetTime / 60);
       if (elapsedMinutes > 0 && elapsedMinutes % QUOTE_UPDATE_INTERVAL_MINUTES === 0 && elapsedMinutes > lastQuoteElapsedMinutes) {
         setRandomQuote();
       }
     }
-  }, [isSessionPrimed, isInFullscreen, isTabActive, isActive, elapsedInSessionSeconds, setRandomQuote, lastQuoteSetTime]);
+  }, [isSessionPrimed, selectedTheme, isInFullscreen, isTabActive, isActive, elapsedInSessionSeconds, setRandomQuote, lastQuoteSetTime]);
 
 
   useEffect(() => {
@@ -277,16 +317,27 @@ export default function FocusFlowApp(): React.JSX.Element {
         setTabSwitchCount(0);
         setAwayStartTime(null);
         setTimerStatusMessage(null);
+        setSelectedTheme(null); // Reset theme selection
         
         setIsSessionPrimed(true);
+        setShowThemeSelector(true); // Show theme selector
 
-        if (cardRef.current) {
+        if (cardRef.current && !document.fullscreenElement) {
             cardRef.current.requestFullscreen().catch(_err => {
-                 toast({ title: "Fullscreen Required", description: "Could not enter fullscreen automatically. Please enable it manually for the timer to start.", variant: "default", duration: 7000 });
+                 toast({ title: "Fullscreen Recommended", description: "Could not enter fullscreen automatically. Please enable it manually for the optimal experience.", variant: "default", duration: 7000 });
                  setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen mode to operate.");
             });
+        } else if (cardRef.current && document.fullscreenElement) {
+          // Already in fullscreen, just ensure state is synced
+          setIsInFullscreen(true);
         }
     }
+  };
+
+  const handleThemeSelect = (themeId: Theme) => {
+    setSelectedTheme(themeId);
+    setShowThemeSelector(false);
+    // Timer will start via useEffect when selectedTheme, isInFullscreen, and isTabActive are all true
   };
 
 
@@ -308,16 +359,21 @@ export default function FocusFlowApp(): React.JSX.Element {
         setMotivationalMessage(MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]);
         setLastQuoteSetTime(0);
         setChatMessages([]);
+        setSelectedTheme(null);
+        setShowThemeSelector(false);
     }
   };
 
   const toggleSettings = () => {
     if (showSettings && isSessionPrimed && cardRef.current && !document.fullscreenElement) {
+        // If closing settings and session is primed, try to re-enter fullscreen
         cardRef.current.requestFullscreen().catch(_ => {});
     } else if (!showSettings && isInFullscreen) {
+        // If opening settings and already fullscreen, exit fullscreen
         document.exitFullscreen().catch(_ => {});
     }
     setShowSettings(!showSettings);
+    setShowThemeSelector(false); // Hide theme selector when settings are open
   };
 
   const toggleAppFullscreen = () => {
@@ -334,8 +390,8 @@ export default function FocusFlowApp(): React.JSX.Element {
   };
 
   const handleSendMessage = async (messageText: string) => {
-    if (!isSessionPrimed || !isInFullscreen || !isTabActive) { 
-      toast({ title: "Session Not Fully Active", description: "Please ensure session is started, in fullscreen, and tab is active to use chat.", variant: "destructive" });
+    if (!isSessionPrimed || !isInFullscreen || !isTabActive || !selectedTheme) { 
+      toast({ title: "Session Not Fully Active", description: "Please ensure session is started, in fullscreen, tab is active, and a theme is selected to use chat.", variant: "destructive" });
       return;
     }
 
@@ -372,6 +428,31 @@ export default function FocusFlowApp(): React.JSX.Element {
     }
   };
 
+  const ThemeSelectorCard = ({ theme, onSelect }: { theme: ThemeOption; onSelect: (themeId: Theme) => void; }) => (
+    <Card 
+        className="cursor-pointer hover:shadow-primary/50 transition-shadow duration-300 ease-in-out overflow-hidden bg-card/70 backdrop-blur-sm border-primary/30"
+        onClick={() => onSelect(theme.id)}
+    >
+        <div className="relative w-full h-40">
+            <Image src={theme.imageSrc} alt={theme.name} layout="fill" objectFit="cover" data-ai-hint={theme.imageHint} />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+        </div>
+        <CardHeader className="pt-3 pb-2">
+            <CardTitle className="flex items-center text-xl text-gradient-cyberpunk">
+                <theme.icon className="mr-2 h-5 w-5 text-primary" />
+                {theme.name}
+            </CardTitle>
+        </CardHeader>
+        <CardContent className="pb-4 pt-0">
+            <p className="text-sm text-muted-foreground">{theme.description}</p>
+        </CardContent>
+        <CardFooter className="pb-3 pt-0">
+            <Button variant="outline" size="sm" className="w-full btn-light-sweep">
+                Select Environment <CheckIcon className="ml-2 h-4 w-4"/>
+            </Button>
+        </CardFooter>
+    </Card>
+  );
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-2 sm:p-4 selection:bg-primary/30 selection:text-primary">
@@ -379,7 +460,7 @@ export default function FocusFlowApp(): React.JSX.Element {
         ref={cardRef}
         className={cn(
           "w-full max-w-xl xl:max-w-2xl rounded-xl overflow-hidden transition-all duration-300 ease-in-out holographic-panel-shadow",
-          "bg-card/80 backdrop-blur-xl", // Glassmorphism effect
+          "bg-card/80 backdrop-blur-xl", 
           isInFullscreen && "fixed inset-0 z-50 flex h-screen min-h-0 w-screen max-w-none flex-col rounded-none border-none"
         )}
       >
@@ -396,13 +477,29 @@ export default function FocusFlowApp(): React.JSX.Element {
             </Button>
           </div>
         </CardHeader>
-        <CardContent className={cn("space-y-6 p-4 pt-2 md:p-6 md:pt-2", isInFullscreen && "flex-grow overflow-y-auto")}>
+
+        <CardContent className={cn("space-y-6 p-4 pt-2 md:p-6 md:pt-2", isInFullscreen && "flex-grow overflow-y-auto min-h-0")}>
           {showSettings ? (
             <SessionConfiguration
               sessionDurationMinutes={sessionDurationMinutes}
               onDurationChange={handleDurationChange}
               disabled={isSessionPrimed && isActive} 
             />
+          ) : isSessionPrimed && isInFullscreen && showThemeSelector ? (
+              <div className="space-y-6">
+                <h2 className="text-2xl font-semibold text-center text-gradient-cyberpunk mb-4">Choose Your Focus Environment</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {themeOptions.map(theme => (
+                        <ThemeSelectorCard key={theme.id} theme={theme} onSelect={handleThemeSelect} />
+                    ))}
+                </div>
+                {timerStatusMessage && (
+                  <div className="flex items-center justify-center text-sm text-yellow-400 p-2 bg-yellow-500/10 rounded-md border border-yellow-500/30">
+                    <AlertTriangleIcon className="h-5 w-5 mr-2" />
+                    {timerStatusMessage}
+                  </div>
+                )}
+              </div>
           ) : (
             <div className="space-y-4 md:space-y-6">
               <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
@@ -418,24 +515,25 @@ export default function FocusFlowApp(): React.JSX.Element {
               />
               <MotivationalMessage message={motivationalMessage} />
 
-              {(isSessionPrimed || isActive) && ( 
+              {(isSessionPrimed || isActive) && selectedTheme && ( 
                 <FocusChatBox
                   messages={chatMessages}
                   onSendMessage={handleSendMessage}
                   isResponding={isChatResponding}
-                  disabled={!isSessionPrimed || !isInFullscreen || !isTabActive} 
+                  disabled={!isSessionPrimed || !isInFullscreen || !isTabActive || !selectedTheme} 
                 />
               )}
 
               <SessionControls
                 isSessionPrimed={isSessionPrimed}
-                isActive={isActive} 
+                isActive={isActive}
+                isThemeSelected={!!selectedTheme} 
                 onStartSession={handleStartSessionClick}
                 onReset={handleSessionResetButton}
               />
                <div className="text-sm text-center text-muted-foreground -mt-2 space-y-1">
                 <div>
-                  Quantum Cycles Consumed: {tabSwitchCount} / {MAX_TAB_SWITCHES}
+                  Tab Changes: {tabSwitchCount} / {MAX_TAB_SWITCHES}
                   {awayStartTime && !isTabActive && isSessionPrimed && isActive && (
                   <span className="ml-2 text-destructive font-semibold">(Warning: Off-grid. Timer active!)</span>
                   )}
@@ -448,28 +546,30 @@ export default function FocusFlowApp(): React.JSX.Element {
                 <YouTubePlayer key={`youtube-${resetSignal}`} />
                 <PdfViewer key={`pdf-${resetSignal}`} />
               </div>
-
             </div>
           )}
-          <Separator className="my-4 border-primary/20" />
-          <div className="space-y-4 pt-2">
-            <DistractionModeToggle
-              isEnabled={distractionModeEnabled}
-              onToggle={setDistractionModeEnabled}
-            />
-            <ScreenProctorDisplay isTabActive={isTabActive} />
-          </div>
+          {!showSettings && (
+            <>
+              <Separator className="my-4 border-primary/20" />
+              <div className="space-y-4 pt-2">
+                <DistractionModeToggle
+                  isEnabled={distractionModeEnabled}
+                  onToggle={setDistractionModeEnabled}
+                />
+                <ScreenProctorDisplay isTabActive={isTabActive} />
+              </div>
+            </>
+          )}
         </CardContent>
         <CardFooter className={cn("bg-transparent p-3 border-t border-primary/20", isInFullscreen && "sticky bottom-0 z-10 flex-shrink-0 backdrop-blur-sm bg-background-deep-space-end/50")}>
           <p className="text-xs text-muted-foreground text-center w-full">
             {timerStatusMessage ? timerStatusMessage : 
              (isSessionPrimed && !isTabActive && isActive ? "Warning: Tab lost focus. Timer active!" :
              (isTabActive || !isSessionPrimed ? "Initialize neural enhancement protocol." : "System nominal. Awaiting input."))}
+             {selectedTheme && ` Current Theme: ${themeOptions.find(t => t.id === selectedTheme)?.name || 'Unknown'}`}
           </p>
         </CardFooter>
       </Card>
     </div>
   );
 }
-
-    

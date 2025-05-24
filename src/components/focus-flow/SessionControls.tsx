@@ -7,21 +7,30 @@ import { cn } from '@/lib/utils';
 interface SessionControlsProps {
   isSessionPrimed: boolean; 
   isActive: boolean; 
+  isThemeSelected: boolean; // New prop
   onStartSession: () => void;
   onReset: () => void;
 }
 
-export function SessionControls({ isSessionPrimed, isActive, onStartSession, onReset }: SessionControlsProps): React.JSX.Element {
+export function SessionControls({ 
+  isSessionPrimed, 
+  isActive, 
+  isThemeSelected, // Use new prop
+  onStartSession, 
+  onReset 
+}: SessionControlsProps): React.JSX.Element {
   
   const getButtonText = () => {
     if (!isSessionPrimed) return "Activate Session";
+    if (!isThemeSelected && isSessionPrimed) return "Select Theme"; // Waiting for theme selection
     if (isActive) return "Session Active";
-    return "Session Primed";
+    return "Session Primed"; // Theme selected, waiting for fullscreen/tab active
   };
 
   const getButtonIcon = () => {
     if (!isSessionPrimed) return <PlayIcon className="mr-2 h-5 w-5" />;
-    if (isActive) return <CheckCircleIcon className="mr-2 h-5 w-5 text-green-400" />; // Brighter green
+    if (!isThemeSelected && isSessionPrimed) return <LoaderIcon className="mr-2 h-5 w-5 animate-spin" />;
+    if (isActive) return <CheckCircleIcon className="mr-2 h-5 w-5 text-green-400" />;
     return <LoaderIcon className="mr-2 h-5 w-5 animate-spin" />; 
   };
   
@@ -31,7 +40,7 @@ export function SessionControls({ isSessionPrimed, isActive, onStartSession, onR
         onClick={onStartSession}
         size="lg"
         className={cn(
-          "w-56 text-lg btn-light-sweep", // Apply light sweep
+          "w-56 text-lg btn-light-sweep", 
           !isSessionPrimed && "hover:shadow-primary/50"
         )}
         disabled={isSessionPrimed} 
@@ -44,7 +53,7 @@ export function SessionControls({ isSessionPrimed, isActive, onStartSession, onR
         onClick={onReset}
         variant="outline"
         size="lg"
-        className="w-56 sm:w-48 text-lg btn-neural-reset border-primary/40 hover:bg-primary/10 hover:text-primary" // Themed outline
+        className="w-56 sm:w-48 text-lg btn-neural-reset border-primary/40 hover:bg-primary/10 hover:text-primary"
         aria-label="Neural Reset" 
       >
         <RotateCcwIcon className="mr-2 h-5 w-5" />
@@ -53,5 +62,3 @@ export function SessionControls({ isSessionPrimed, isActive, onStartSession, onR
     </div>
   );
 }
-
-    
