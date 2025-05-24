@@ -3,14 +3,14 @@
 
 import type React from 'react';
 import { Input } from '@/components/ui/input';
-import { FileTextIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { FileTextIcon, MaximizeIcon, MinimizeIcon } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 interface PdfViewerProps {
-  // The key prop from the parent (FocusFlowApp.tsx, e.g., key={`pdf-${resetSignal}`)
-  // will cause this component to unmount and remount when it changes,
-  // effectively resetting its state.
+  // key prop will be used for resetting by changing it
 }
 
 export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
@@ -18,34 +18,40 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
   const [fileError, setFileError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+  const [isPdfFullscreen, setIsPdfFullscreen] = useState(false);
 
-  // Effect to clear the file input when the component mounts (e.g., after a key change/reset)
+  // Effect to clear PDF URL and file input when the component's key changes (external reset)
   useEffect(() => {
+    if (pdfUrl) {
+      URL.revokeObjectURL(pdfUrl);
+      setPdfUrl(null);
+    }
+    setFileError(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
-    // pdfUrl will be null on initial mount or after key change due to initial state value
-    // No need to explicitly set pdfUrl to null here, as the previous instance's cleanup (if any) or
-    // initial state handles it.
+    setIsPdfFullscreen(false); // Reset PDF fullscreen state on external reset
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [props]); // Rely on key change to trigger this for reset scenario
+  }, [props]); // Rely on key change
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       if (file.type === "application/pdf") {
-        // If there's an existing PDF URL, the cleanup effect for the old pdfUrl state
-        // (which runs when pdfUrl changes) will handle revoking it.
+        if (pdfUrl) {
+          URL.revokeObjectURL(pdfUrl); // Clean up previous object URL before setting new one
+        }
         const objectUrl = URL.createObjectURL(file);
-        setPdfUrl(objectUrl); // This will trigger the cleanup for any previous pdfUrl
+        setPdfUrl(objectUrl);
         setFileError(null);
         toast({
           title: 'PDF Loaded',
           description: `${file.name} is ready to view.`,
         });
       } else {
-        if (pdfUrl) { 
-          setPdfUrl(null); // This will trigger the cleanup for the old valid pdfUrl
+        if (pdfUrl) {
+          URL.revokeObjectURL(pdfUrl);
+          setPdfUrl(null);
         }
         const errorMsg = "Invalid file type. Please select a PDF.";
         setFileError(errorMsg);
@@ -58,33 +64,50 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
            event.target.value = "";
         }
       }
-    } else { // No file selected (e.g., user cancelled dialog)
-      if (pdfUrl) {
-        setPdfUrl(null); // This will trigger cleanup for the previously loaded PDF
-      }
+    } else {
+        if (pdfUrl) {
+          URL.revokeObjectURL(pdfUrl);
+          setPdfUrl(null);
+        }
     }
   };
 
-  // Cleanup effect for pdfUrl:
-  // Runs when pdfUrl state changes to a new URL OR when the component unmounts.
-  // If pdfUrl becomes null, this effect will also run, and its cleanup (from the *previous* render where pdfUrl was set)
-  // will revoke the old URL.
+  // Cleanup object URL on component unmount or when pdfUrl changes before a new one is set.
   useEffect(() => {
-    const currentUrlToClean = pdfUrl; 
+    const currentPdfUrlForCleanup = pdfUrl;
     return () => {
-      if (currentUrlToClean && currentUrlToClean.startsWith('blob:')) {
-        URL.revokeObjectURL(currentUrlToClean);
+      if (currentPdfUrlForCleanup && currentPdfUrlForCleanup.startsWith('blob:')) {
+        URL.revokeObjectURL(currentPdfUrlForCleanup);
       }
     };
-  }, [pdfUrl]); 
+  }, [pdfUrl]);
+
+  const togglePdfFullscreen = () => {
+    setIsPdfFullscreen(!isPdfFullscreen);
+  };
 
   return (
-    <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 pt-3 space-y-3">
-      <div className="flex flex-row items-center justify-between pb-2">
-        <h3 className="flex items-center text-xl font-semibold leading-none tracking-tight text-primary">
+    <div className={cn(
+      "rounded-lg border bg-card text-card-foreground shadow-sm p-6 pt-3 space-y-3",
+      isPdfFullscreen && "fixed inset-0 z-[60] bg-background flex flex-col" // Fullscreen styles for the entire PDF viewer component
+    )}>
+      <div className={cn(
+          "flex flex-row items-center justify-between pb-2",
+          isPdfFullscreen && "flex-shrink-0" // Ensure header doesn't shrink in fullscreen flex
+        )}>
+        <h3 className={cn(
+          "flex items-center text-xl font-semibold leading-none tracking-tight text-primary",
+          isPdfFullscreen && "hidden" // Hide title in PDF fullscreen
+        )}>
           <FileTextIcon className="mr-2 h-5 w-5" />
           View PDF
         </h3>
+        {pdfUrl && (
+          <Button variant="ghost" size="icon" onClick={togglePdfFullscreen} className={cn(isPdfFullscreen && "ml-auto")}>
+            {isPdfFullscreen ? <MinimizeIcon className="h-5 w-5" /> : <MaximizeIcon className="h-5 w-5" />}
+            <span className="sr-only">{isPdfFullscreen ? 'Exit PDF fullscreen' : 'Enter PDF fullscreen'}</span>
+          </Button>
+        )}
       </div>
       
       <Input
@@ -92,13 +115,16 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
         type="file"
         accept="application/pdf"
         onChange={handleFileChange}
-        className="text-sm"
+        className={cn("text-sm", isPdfFullscreen && "hidden")} // Hide input in PDF fullscreen
         aria-label="Upload PDF file"
       />
-      {fileError && <p className="text-sm text-destructive">{fileError}</p>}
+      {fileError && !isPdfFullscreen && <p className="text-sm text-destructive">{fileError}</p>}
       
-      {/* Container for the iframe with explicit height */}
-      <div className="mt-2 border rounded-md bg-muted w-full h-[70vh]"> 
+      {/* Container for the iframe */}
+      <div className={cn(
+        "mt-2 border rounded-md bg-muted w-full h-[70vh] relative",
+        isPdfFullscreen && "flex-grow mt-0 border-none rounded-none" // Styles for iframe container in PDF fullscreen
+      )}> 
         {pdfUrl ? (
           <iframe
             key={pdfUrl} // Force re-render on URL change
@@ -110,7 +136,10 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
             <p>Your browser does not support embedded PDFs. You can download the PDF <a href={pdfUrl} download>here</a>.</p>
           </iframe>
         ) : (
-          <div className="flex items-center justify-center h-full bg-muted/50 p-4">
+          <div className={cn(
+            "flex items-center justify-center h-full bg-muted/50 p-4",
+            isPdfFullscreen && "hidden" // Hide placeholder in PDF fullscreen if no PDF is loaded (though button won't show then)
+          )}>
             <p className="text-muted-foreground text-center">Upload a PDF to view. Its content will appear here.</p>
           </div>
         )}
