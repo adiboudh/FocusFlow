@@ -24,9 +24,11 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
-    // Since pdfUrl is initialized to null, no need to explicitly set it to null here on mount.
-    // The unmount of the previous instance (due to key change) would have cleaned up its pdfUrl.
-  }, []); // Empty dependency array: runs once on mount
+    // pdfUrl will be null on initial mount or after key change due to initial state value
+    // No need to explicitly set pdfUrl to null here, as the previous instance's cleanup (if any) or
+    // initial state handles it.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props]); // Rely on key change to trigger this for reset scenario
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -35,14 +37,14 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
         // If there's an existing PDF URL, the cleanup effect for the old pdfUrl state
         // (which runs when pdfUrl changes) will handle revoking it.
         const objectUrl = URL.createObjectURL(file);
-        setPdfUrl(objectUrl);
+        setPdfUrl(objectUrl); // This will trigger the cleanup for any previous pdfUrl
         setFileError(null);
         toast({
           title: 'PDF Loaded',
           description: `${file.name} is ready to view.`,
         });
       } else {
-        if (pdfUrl) { // If an invalid file is chosen after a valid one
+        if (pdfUrl) { 
           setPdfUrl(null); // This will trigger the cleanup for the old valid pdfUrl
         }
         const errorMsg = "Invalid file type. Please select a PDF.";
@@ -64,15 +66,17 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
   };
 
   // Cleanup effect for pdfUrl:
-  // Runs when pdfUrl state changes OR when the component unmounts.
+  // Runs when pdfUrl state changes to a new URL OR when the component unmounts.
+  // If pdfUrl becomes null, this effect will also run, and its cleanup (from the *previous* render where pdfUrl was set)
+  // will revoke the old URL.
   useEffect(() => {
-    const currentUrlToClean = pdfUrl; // Capture the current URL for cleanup
+    const currentUrlToClean = pdfUrl; 
     return () => {
       if (currentUrlToClean && currentUrlToClean.startsWith('blob:')) {
         URL.revokeObjectURL(currentUrlToClean);
       }
     };
-  }, [pdfUrl]); // Re-run if pdfUrl changes, cleanup runs with the old value of pdfUrl
+  }, [pdfUrl]); 
 
   return (
     <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 pt-3 space-y-3">
@@ -93,15 +97,15 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
       />
       {fileError && <p className="text-sm text-destructive">{fileError}</p>}
       
-      {/* Container for the iframe with explicit fixed height */}
-      <div className="mt-2 border rounded-md bg-muted w-full h-[500px]"> 
+      {/* Container for the iframe with explicit height */}
+      <div className="mt-2 border rounded-md bg-muted w-full h-[70vh]"> 
         {pdfUrl ? (
           <iframe
             key={pdfUrl} // Force re-render on URL change
             src={pdfUrl}
             title="PDF Viewer"
             type="application/pdf" // Explicitly set type
-            className="w-full h-full block border-0" // Fills the 500px container
+            className="w-full h-full block border-0" 
           >
             <p>Your browser does not support embedded PDFs. You can download the PDF <a href={pdfUrl} download>here</a>.</p>
           </iframe>
