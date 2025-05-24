@@ -1,20 +1,21 @@
 
 import type React from 'react';
 import { Button } from '@/components/ui/button';
-import { PlayIcon, RotateCcwIcon, CheckCircleIcon, LoaderIcon, PauseIcon } from 'lucide-react';
+import { PlayIcon, RotateCcwIcon, CheckCircleIcon, LoaderIcon, PauseIcon, TypeIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface SessionControlsProps {
   isSessionPrimed: boolean; 
+  showTypingAffirmation: boolean; // New prop
   isActive: boolean; 
   isPaused: boolean;
-  // isThemeSelected prop is no longer needed here as session starts without theme selection
   onStartSession: () => void;
   onReset: () => void;
 }
 
 export function SessionControls({ 
   isSessionPrimed, 
+  showTypingAffirmation, // Use this prop
   isActive, 
   isPaused,
   onStartSession, 
@@ -22,13 +23,15 @@ export function SessionControls({
 }: SessionControlsProps): React.JSX.Element {
   
   const getButtonText = () => {
-    if (!isSessionPrimed) return "Activate Session";
+    if (showTypingAffirmation) return "Awaiting Affirmation...";
+    if (!isSessionPrimed) return "Activate Session"; // Before affirmation is complete or session starts
     if (isActive && !isPaused) return "Session Active";
     if (isActive && isPaused) return "Session Paused";
-    return "Priming System..."; // Session primed, but timer might be paused (e.g. waiting for fullscreen/tab active)
+    return "Priming Focus..."; 
   };
 
   const getButtonIcon = () => {
+    if (showTypingAffirmation) return <TypeIcon className="mr-2 h-5 w-5 animate-pulse" />;
     if (!isSessionPrimed) return <PlayIcon className="mr-2 h-5 w-5" />;
     if (isActive && !isPaused) return <CheckCircleIcon className="mr-2 h-5 w-5 text-green-400" />;
     if (isActive && isPaused) return <PauseIcon className="mr-2 h-5 w-5" />;
@@ -42,9 +45,9 @@ export function SessionControls({
         size="lg"
         className={cn(
           "w-56 text-lg btn-light-sweep", 
-          !isSessionPrimed && "hover:shadow-primary/50"
+          (isSessionPrimed || showTypingAffirmation) && "opacity-70 cursor-not-allowed" // Disable if session primed or in affirmation
         )}
-        disabled={isSessionPrimed} // Disable once session is primed (started)
+        disabled={isSessionPrimed || showTypingAffirmation} // Disable once session is primed or affirmation is showing
         aria-label={getButtonText()}
       >
         {getButtonIcon()}
@@ -63,5 +66,3 @@ export function SessionControls({
     </div>
   );
 }
-
-    
