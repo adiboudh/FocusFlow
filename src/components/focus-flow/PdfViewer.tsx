@@ -1,3 +1,4 @@
+
 'use client';
 
 import type React from 'react';
@@ -7,7 +8,9 @@ import { useState, useEffect, useRef } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 interface PdfViewerProps {
-  // key prop will be used for resetting by changing it
+  // The key prop from the parent (FocusFlowApp.tsx, e.g., key={`pdf-${resetSignal}`)
+  // will cause this component to unmount and remount when it changes,
+  // effectively resetting its state.
 }
 
 export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
@@ -16,27 +19,21 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
-  // Effect to clear PDF URL and file input when the component's key changes (external reset)
+  // Effect to clear the file input when the component mounts (e.g., after a key change/reset)
   useEffect(() => {
-    if (pdfUrl) {
-      URL.revokeObjectURL(pdfUrl);
-      setPdfUrl(null);
-    }
-    setFileError(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [props]);
-
+    // Since pdfUrl is initialized to null, no need to explicitly set it to null here on mount.
+    // The unmount of the previous instance (due to key change) would have cleaned up its pdfUrl.
+  }, []); // Empty dependency array: runs once on mount
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       if (file.type === "application/pdf") {
-        if (pdfUrl) { // Revoke previous URL if one exists
-          URL.revokeObjectURL(pdfUrl);
-        }
+        // If there's an existing PDF URL, the cleanup effect for the old pdfUrl state
+        // (which runs when pdfUrl changes) will handle revoking it.
         const objectUrl = URL.createObjectURL(file);
         setPdfUrl(objectUrl);
         setFileError(null);
@@ -45,9 +42,8 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
           description: `${file.name} is ready to view.`,
         });
       } else {
-        if (pdfUrl) { // Revoke if switching from a valid PDF to an invalid file
-          URL.revokeObjectURL(pdfUrl);
-          setPdfUrl(null);
+        if (pdfUrl) { // If an invalid file is chosen after a valid one
+          setPdfUrl(null); // This will trigger the cleanup for the old valid pdfUrl
         }
         const errorMsg = "Invalid file type. Please select a PDF.";
         setFileError(errorMsg);
@@ -57,31 +53,30 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
           variant: 'destructive',
         });
         if (event.target) {
-           event.target.value = ""; // Clear file input on error
+           event.target.value = "";
         }
       }
-    } else { // No file selected (e.g., user cancelled file dialog)
-        if (pdfUrl) {
-          URL.revokeObjectURL(pdfUrl);
-          setPdfUrl(null);
-        }
+    } else { // No file selected (e.g., user cancelled dialog)
+      if (pdfUrl) {
+        setPdfUrl(null); // This will trigger cleanup for the previously loaded PDF
+      }
     }
   };
 
-  // Cleanup object URL on component unmount or when pdfUrl changes (e.g. set to null)
+  // Cleanup effect for pdfUrl:
+  // Runs when pdfUrl state changes OR when the component unmounts.
   useEffect(() => {
-    const currentPdfUrlForCleanup = pdfUrl; // Capture current value for cleanup
+    const currentUrlToClean = pdfUrl; // Capture the current URL for cleanup
     return () => {
-      if (currentPdfUrlForCleanup && currentPdfUrlForCleanup.startsWith('blob:')) {
-        URL.revokeObjectURL(currentPdfUrlForCleanup);
+      if (currentUrlToClean && currentUrlToClean.startsWith('blob:')) {
+        URL.revokeObjectURL(currentUrlToClean);
       }
     };
-  }, [pdfUrl]); // Rerun specifically when pdfUrl changes
-
+  }, [pdfUrl]); // Re-run if pdfUrl changes, cleanup runs with the old value of pdfUrl
 
   return (
-    <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 pt-3 space-y-3"> {/* Styled like a card content area */}
-      <div className="flex flex-row items-center justify-between pb-2"> {/* Mimic CardHeader structure */}
+    <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 pt-3 space-y-3">
+      <div className="flex flex-row items-center justify-between pb-2">
         <h3 className="flex items-center text-xl font-semibold leading-none tracking-tight text-primary">
           <FileTextIcon className="mr-2 h-5 w-5" />
           View PDF
