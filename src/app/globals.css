@@ -258,13 +258,15 @@ body {
 
   /* Theme background classes for ThemeEnvironmentView */
   .theme-solar-bg {
+    background-color: hsl(260 100% 2%); /* Fallback: Very dark blue/purple */
     background-image: url('https://placehold.co/1920x1080.png'); 
-    /* data-ai-hint: solar system planets */ /* Will be updated below */
+    /* data-ai-hint: solar system planets */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
   }
   .theme-zen-bg {
+    background-color: hsl(150 50% 20%); /* Fallback: Dark tranquil green */
     background-image: url('https://placehold.co/1920x1080.png'); 
     /* data-ai-hint: zen garden nature */
     background-size: cover;
@@ -272,8 +274,9 @@ body {
     background-repeat: no-repeat;
   }
   .theme-cyber-bg {
+    background-color: hsl(180 100% 10%); /* Fallback: Dark cyan/teal */
     background-image: url('https://placehold.co/1920x1080.png'); 
-    /* data-ai-hint: cyberpunk city data */ /* Will be updated below */
+    /* data-ai-hint: cyberpunk city data */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
