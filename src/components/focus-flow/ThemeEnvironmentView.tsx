@@ -11,7 +11,7 @@ import type { Theme } from './FocusFlowApp'; // Import Theme type
 interface ThemeEnvironmentViewProps {
   theme: Theme;
   themeName: string;
-  themeBackgroundClass: string; 
+  themeBackgroundClass: string;
   timeRemainingSeconds: number;
   onExit: () => void;
 }
@@ -43,8 +43,11 @@ export function ThemeEnvironmentView({
     <div
       className={cn(
         'fixed inset-0 z-[100] flex flex-col items-center justify-center transition-all duration-500 ease-in-out',
-        'bg-lime-500', // Bright fallback for debugging visibility
-        themeBackgroundClass // This should override bg-lime-500 if the class is applied and has a background
+        // Provide a very dark fallback that themeBackgroundClass should override.
+        // This helps if themeBackgroundClass only sets an image and it fails to load.
+        themeBackgroundClass ? themeBackgroundClass : 'bg-background-deep-space-end',
+        // Ensure some base styling if themeBackgroundClass is problematic
+        !themeBackgroundClass && 'bg-[hsl(var(--background-deep-space-end))]'
       )}
     >
       {/* UI Layer */}
@@ -63,11 +66,11 @@ export function ThemeEnvironmentView({
           <h1 className="text-5xl font-bold text-gradient-cyberpunk mb-6">
             {title}
           </h1>
-          <p className="text-xl text-primary/90 mb-10 italic">{descriptiveText}</p> {/* Ensure high contrast */}
+          <p className="text-xl text-primary/90 mb-10 italic">{descriptiveText}</p>
           <div className="my-8 scale-125">
-            <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} /> {/* TimerDisplay uses text-gradient-cyberpunk which is bright */}
+            <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
           </div>
-          <p className="text-lg text-primary/80 mt-6">Stay focused. The universe is watching.</p> {/* Ensure high contrast */}
+          <p className="text-lg text-primary/80 mt-6">Stay focused. The universe is watching.</p>
         </div>
       </div>
     </div>
