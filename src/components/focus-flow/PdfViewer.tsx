@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { FileTextIcon, MaximizeIcon, MinimizeIcon } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { cn } from '@/lib/utils';
+// import { cn } from '@/lib/utils'; // cn is not used in this version
 
 interface PdfViewerProps {
   // key prop will be used for resetting by changing it
@@ -103,7 +103,7 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
             </Button>
           )}
         </CardHeader>
-        <CardContent className="space-y-3 flex-grow flex flex-col min-h-0">
+        <CardContent className="space-y-3">
           <Input
             ref={fileInputRef}
             type="file"
@@ -114,14 +114,15 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
           />
           {fileError && <p className="text-sm text-destructive flex-shrink-0">{fileError}</p>}
           
-          <div className="mt-2 border rounded-md bg-muted aspect-[4/3] sm:aspect-video relative flex-grow">
+          {/* Explicitly sized container for the iframe in normal view */}
+          <div className="mt-2 border rounded-md bg-muted w-full h-[500px]"> 
             {pdfUrl ? (
               <iframe
                 key={pdfUrl + "-normal"} // Unique key for normal mode
                 src={pdfUrl}
                 title="PDF Viewer"
                 type="application/pdf"
-                className="absolute top-0 left-0 w-full h-full block border-0"
+                className="w-full h-full block border-0" // Iframe fills its fixed-height parent
               >
                 <p>Your browser does not support embedded PDFs. You can download the PDF <a href={pdfUrl} download>here</a>.</p>
               </iframe>
