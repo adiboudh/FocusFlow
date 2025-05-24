@@ -2,7 +2,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeftIcon, BotIcon, CheckCircleIcon, ImageIcon, InfoIcon, ListChecksIcon, MaximizeIcon, MilestoneIcon, MonitorPlayIcon, FileTextIcon, SparklesIcon, VenetianMaskIcon, VideoIcon } from 'lucide-react';
 import Link from 'next/link';
 
