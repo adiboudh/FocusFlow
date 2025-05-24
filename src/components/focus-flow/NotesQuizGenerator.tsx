@@ -12,10 +12,10 @@ import { useToast } from '@/hooks/use-toast';
 import type { QuizOutput } from '@/ai/flows/quiz-flow'; // For onQuizGenerated prop type
 import { processPdfAndGenerateQuiz } from '@/ai/actions/process-pdf-quiz-action';
 
+const MAX_PDF_SIZE_BYTES = 15 * 1024 * 1024; // 15MB
 
 interface PdfQuizGeneratorProps {
   onQuizGenerated: (quizData: QuizOutput) => void;
-  // isGenerating prop can be managed internally or passed if parent needs to know
 }
 
 export function NotesQuizGenerator({ onQuizGenerated }: PdfQuizGeneratorProps) {
@@ -32,15 +32,25 @@ export function NotesQuizGenerator({ onQuizGenerated }: PdfQuizGeneratorProps) {
     const file = event.target.files?.[0];
     if (file) {
       if (file.type === 'application/pdf') {
+        if (file.size > MAX_PDF_SIZE_BYTES) {
+          toast({
+            title: 'File Too Large',
+            description: `Please select a PDF file smaller than ${MAX_PDF_SIZE_BYTES / (1024 * 1024)}MB.`,
+            variant: 'destructive',
+          });
+          setPdfFile(null);
+          setPdfBase64Data(null);
+          setSelectedPdfName(null);
+          if (fileInputRef.current) fileInputRef.current.value = "";
+          return;
+        }
+
         setSelectedPdfName(file.name);
         setPdfFile(file); // Store the file object
         
-        // Convert file to base64
         const reader = new FileReader();
         reader.onloadend = () => {
           const result = reader.result as string;
-          // The result is a data URL: "data:application/pdf;base64,JVBERi0xLjQKJ..."
-          // We need to extract just the base64 part.
           const base64String = result.split(',')[1];
           if (!base64String) {
             toast({ title: 'Error reading PDF', description: 'Could not extract base64 data from the file.', variant: 'destructive' });
@@ -86,7 +96,7 @@ export function NotesQuizGenerator({ onQuizGenerated }: PdfQuizGeneratorProps) {
       onQuizGenerated(quizData);
        toast({
         title: 'Quiz Generated!',
-        description: `Your quiz on "${selectedPdfName}" is ready.`,
+        description: `Your quiz on "${selectedPdfName || 'your PDF'}" is ready.`,
       });
     } catch (error: any) {
       console.error("Failed to generate PDF quiz:", error);
@@ -133,7 +143,9 @@ export function NotesQuizGenerator({ onQuizGenerated }: PdfQuizGeneratorProps) {
                 </label>
             </Button>
           </div>
-
+          <p className="text-xs text-muted-foreground mt-1.5">
+            For best results, please upload PDFs under {MAX_PDF_SIZE_BYTES / (1024 * 1024)}MB (often around 100 pages or less).
+          </p>
           {selectedPdfName && !pdfBase64Data && !isGenerating && (
             <p className="text-xs text-yellow-400 mt-1">Processing PDF... please wait.</p>
           )}
