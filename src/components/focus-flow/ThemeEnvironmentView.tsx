@@ -3,17 +3,17 @@
 
 import type React from 'react';
 import { cn } from '@/lib/utils';
-import { TimerDisplay } from './TimerDisplay';
-import { Button } from '@/components/ui/button';
-import { XIcon } from 'lucide-react';
-import type { Theme } from './FocusFlowApp'; // Import Theme type
+import { TimerDisplay } from './TimerDisplay'; // Will be unused in this debug version
+import { Button } from '@/components/ui/button'; // Will be unused in this debug version
+import { XIcon } from 'lucide-react'; // Will be unused in this debug version
+import type { Theme } from './FocusFlowApp';
 
 interface ThemeEnvironmentViewProps {
-  theme: Theme;
-  themeName: string;
-  themeBackgroundClass: string;
-  timeRemainingSeconds: number;
-  onExit: () => void;
+  theme: Theme; // Will be unused in this debug version
+  themeName: string; // Will be unused in this debug version
+  themeBackgroundClass: string; // Will be unused in this debug version
+  timeRemainingSeconds: number; // Will be unused in this debug version
+  onExit: () => void; // Will be unused in this debug version
 }
 
 export function ThemeEnvironmentView({
@@ -23,56 +23,26 @@ export function ThemeEnvironmentView({
   timeRemainingSeconds,
   onExit,
 }: ThemeEnvironmentViewProps): React.JSX.Element {
-  // console.log("ThemeEnvironmentView rendering with theme:", theme, "class:", themeBackgroundClass);
-
-  let descriptiveText = "Immerse yourself in focus...";
-  let title = themeName;
-
-  if (theme === 'solar') {
-    title = "🚀 Solar System Voyage";
-    descriptiveText = "Navigate the cosmos. Your journey to productivity begins now. (Mouse: Rotate, Wheel: Zoom)";
-  } else if (theme === 'zen') {
-    title = "🧘 Zen Garden Focus";
-    descriptiveText = "Find tranquility. Let the gentle currents of focus guide you. Breathe deeply...";
-  } else if (theme === 'cyber') {
-    title = "⟨ DATA STREAM NEXUS ⟩";
-    descriptiveText = "Interface with the data stream. Optimize your cognitive flow. System online.";
-  }
+  console.log('ThemeEnvironmentView rendering. Props:', { theme, themeName, themeBackgroundClass, timeRemainingSeconds });
 
   return (
     <div
       className={cn(
-        'fixed inset-0 z-[100] flex flex-col items-center justify-center transition-all duration-500 ease-in-out',
-        // Provide a very dark fallback that themeBackgroundClass should override.
-        // This helps if themeBackgroundClass only sets an image and it fails to load.
-        themeBackgroundClass ? themeBackgroundClass : 'bg-background-deep-space-end',
-        // Ensure some base styling if themeBackgroundClass is problematic
-        !themeBackgroundClass && 'bg-[hsl(var(--background-deep-space-end))]'
+        'fixed inset-0 z-[200] flex flex-col items-center justify-center p-8',
+        'bg-yellow-400 text-black' // Hardcoded bright background and text for debugging
       )}
+      data-testid="immersive-view"
     >
-      {/* UI Layer */}
-      <div className="relative z-[101] w-full h-full flex flex-col items-center justify-center p-8">
-
-         {/* Exit Button */}
-        <div className="absolute top-4 right-4">
-          <Button variant="ghost" size="icon" onClick={onExit} className="text-primary hover:bg-primary/20 bg-background/50 hover:bg-background/70 rounded-full p-2">
-            <XIcon className="h-8 w-8" />
-            <span className="sr-only">Exit Theme View</span>
-          </Button>
-        </div>
-
-        {/* Info Box */}
-        <div className="flex flex-col items-center justify-center text-center p-6 rounded-lg bg-black/70 backdrop-blur-md shadow-2xl max-w-2xl">
-          <h1 className="text-5xl font-bold text-gradient-cyberpunk mb-6">
-            {title}
-          </h1>
-          <p className="text-xl text-primary/90 mb-10 italic">{descriptiveText}</p>
-          <div className="my-8 scale-125">
-            <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
-          </div>
-          <p className="text-lg text-primary/80 mt-6">Stay focused. The universe is watching.</p>
-        </div>
-      </div>
+      <h1 className="text-6xl font-bold">IMMERSIVE VIEW ACTIVE</h1>
+      <p className="text-2xl mt-4">If you see this, the component is rendering.</p>
+      <p className="text-xl mt-2">Theme: {themeName || 'None'}</p>
+      <p className="text-xl mt-2">BG Class: {themeBackgroundClass || 'None'}</p>
+       <button
+        onClick={onExit}
+        className="mt-10 p-4 bg-red-500 text-white rounded-lg text-2xl"
+      >
+        DEBUG EXIT
+      </button>
     </div>
   );
 }

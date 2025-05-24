@@ -91,9 +91,9 @@ interface ThemeOption {
 }
 
 const themeOptions: ThemeOption[] = [
-  { id: 'solar', name: 'Solar System Voyage', description: 'Explore the cosmos. Click and drag, mouse wheel to zoom.', icon: ZapIcon, imageSrc: 'https://placehold.co/300x200.png', imageHint: 'solar system planets', backgroundClass: 'theme-solar-bg' },
-  { id: 'zen', name: 'Zen Garden Focus', description: 'Find calm in a tranquil garden. Breathe, let thoughts flow.', icon: SproutIcon, imageSrc: 'https://placehold.co/300x200.png', imageHint: 'zen garden nature', backgroundClass: 'theme-zen-bg' },
-  { id: 'cyber', name: 'Data Stream Nexus', description: 'Navigate the digital matrix. System online.', icon: VenetianMaskIcon, imageSrc: 'https://placehold.co/300x200.png', imageHint: 'cyberpunk city data', backgroundClass: 'theme-cyber-bg' },
+  { id: 'solar', name: 'Solar System Voyage', description: 'Explore the cosmos. Your journey to productivity begins now.', icon: ZapIcon, imageSrc: 'https://placehold.co/300x200.png', imageHint: 'solar system planets', backgroundClass: 'theme-solar-bg' },
+  { id: 'zen', name: 'Zen Garden Focus', description: 'Find tranquility. Let the gentle currents of focus guide you.', icon: SproutIcon, imageSrc: 'https://placehold.co/300x200.png', imageHint: 'zen garden nature', backgroundClass: 'theme-zen-bg' },
+  { id: 'cyber', name: 'Data Stream Nexus', description: 'Interface with the data stream. Optimize your cognitive flow.', icon: VenetianMaskIcon, imageSrc: 'https://placehold.co/300x200.png', imageHint: 'cyberpunk city data', backgroundClass: 'theme-cyber-bg' },
 ];
 
 
@@ -122,7 +122,6 @@ export default function FocusFlowApp(): React.JSX.Element {
   const [selectedTheme, setSelectedTheme] = useState<Theme>(null);
   const [isThemeViewActive, setIsThemeViewActive] = useState(false);
 
-
   const handleTimerEnd = useCallback(() => {
     toast({
       title: "Session Complete!",
@@ -137,7 +136,7 @@ export default function FocusFlowApp(): React.JSX.Element {
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(err => console.error("Error exiting fullscreen on session end:", err));
     }
-    setIsInFullscreen(false); // Explicitly set fullscreen state
+    setIsInFullscreen(false);
   }, [sessionDurationMinutes, toast]);
 
   const {
@@ -187,17 +186,18 @@ export default function FocusFlowApp(): React.JSX.Element {
   const handleAppFullscreenChange = useCallback(() => {
     const appIsCurrentlyFullscreen = !!document.fullscreenElement;
     setIsInFullscreen(appIsCurrentlyFullscreen);
+    console.log("Fullscreen changed. Is fullscreen:", appIsCurrentlyFullscreen);
 
-    // If fullscreen is exited manually by user AND a session was primed
     if (!appIsCurrentlyFullscreen && isSessionPrimed) {
         pauseTimer();
         setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen mode to operate.");
         // If user exits fullscreen while in theme view, also exit theme view
-        if (isThemeViewActive) {
-            setIsThemeViewActive(false);
-        }
+        // No, let user explicitly exit theme view with its button.
+        // if (isThemeViewActive) {
+        //     setIsThemeViewActive(false);
+        // }
     }
-  }, [isSessionPrimed, pauseTimer, isThemeViewActive, setIsThemeViewActive]);
+  }, [isSessionPrimed, pauseTimer]);
 
 
   useEffect(() => {
@@ -206,16 +206,17 @@ export default function FocusFlowApp(): React.JSX.Element {
   }, [handleAppFullscreenChange]);
 
 
-  useEffect(() => {
+ useEffect(() => {
     if (!isSessionPrimed) {
       pauseTimer();
       if (timerStatusMessage) setTimerStatusMessage(null);
-      if (isThemeViewActive) setIsThemeViewActive(false); // Ensure theme view is also exited if session not primed
+      // if (isThemeViewActive) setIsThemeViewActive(false); // Don't auto-exit here if session is not primed.
       return;
     }
 
     // Session is primed, manage timer based on fullscreen, tab, and theme view
     if (isThemeViewActive) { // IMMERSIVE THEME VIEW IS ACTIVE
+        console.log("Effect: In Immersive Theme. Fullscreen:", isInFullscreen, "Tab Active:", isTabActive);
         if (isInFullscreen && isTabActive) {
             startTimer();
             setTimerStatusMessage(null);
@@ -223,18 +224,21 @@ export default function FocusFlowApp(): React.JSX.Element {
             pauseTimer();
             if (!isInFullscreen) {
                 setTimerStatusMessage("Timer paused. Immersive theme requires fullscreen.");
-                // DO NOT auto-exit theme view here; user must use exit button or lose session focus.
             } else if (!isTabActive) {
                 setTimerStatusMessage("Timer paused. Return to this tab for immersive theme.");
             }
         }
     } else { // MAIN APP VIEW (NOT IMMERSIVE THEME)
-      if (isInFullscreen && isTabActive) {
+      console.log("Effect: In Main App View. Fullscreen:", isInFullscreen, "Tab Active:", isTabActive);
+      if (isInFullscreen && isTabActive && selectedTheme) { // Also require a theme to be selected if we were in theme selector
         startTimer();
         setTimerStatusMessage(null);
         if (elapsedInSessionSeconds === 0 && (!motivationalMessage || motivationalMessage === MOTIVATIONAL_QUOTES[0])) {
           setRandomQuote();
         }
+      } else if (isInFullscreen && isTabActive && !selectedTheme && !isThemeViewActive) { // Theme selection phase
+        pauseTimer(); // Timer should be paused while selecting a theme
+        setTimerStatusMessage("Select a theme to begin your focus session.");
       } else {
         pauseTimer();
         if (!isInFullscreen) {
@@ -249,13 +253,13 @@ export default function FocusFlowApp(): React.JSX.Element {
     isInFullscreen,
     isTabActive,
     isThemeViewActive,
+    selectedTheme, // Added selectedTheme as a dependency
     startTimer,
     pauseTimer,
     elapsedInSessionSeconds,
     motivationalMessage,
     setRandomQuote,
-    timerStatusMessage, // Ensure timerStatusMessage is in deps if setTimerStatusMessage is used
-    // setIsThemeViewActive is not directly called here, but it's related to isThemeViewActive logic
+    timerStatusMessage,
   ]);
 
 
@@ -277,7 +281,6 @@ export default function FocusFlowApp(): React.JSX.Element {
             document.exitFullscreen().catch(err => console.error("Error exiting fullscreen on violation:", err));
           }
           handleFullReset(`Maximum Tab Change limit (${MAX_TAB_SWITCHES}) exceeded. Session integrity compromised. Neural recalibration required.`, true);
-          setIsInFullscreen(false); // Explicitly set fullscreen state
         }
       }
     } else if (isTabActive && isSessionPrimed && awayStartTime) {
@@ -300,7 +303,6 @@ export default function FocusFlowApp(): React.JSX.Element {
             document.exitFullscreen().catch(err => console.error("Error exiting fullscreen on violation:", err));
           }
           handleFullReset(`Extended off-grid activity detected (>${MAX_AWAY_DURATION_MS / 60000} minutes). Session integrity compromised. Neural recalibration required.`, true);
-          setIsInFullscreen(false); // Explicitly set fullscreen state
           if (awayCheckInterval) clearInterval(awayCheckInterval);
         }
       }, 1000);
@@ -318,7 +320,7 @@ export default function FocusFlowApp(): React.JSX.Element {
       setChatMessages([]);
       setLastQuoteSetTime(0);
       setSelectedTheme(null);
-      setIsThemeViewActive(false); // Ensure theme view is reset
+      setIsThemeViewActive(false);
     }
   }, [sessionDurationMinutes, setDuration, isSessionPrimed]);
 
@@ -352,51 +354,49 @@ export default function FocusFlowApp(): React.JSX.Element {
         setLastQuoteSetTime(0);
         setTabSwitchCount(0);
         setAwayStartTime(null);
-        setSelectedTheme(null); // Reset selected theme
-        setIsThemeViewActive(false); // Ensure theme view is not active
+        setSelectedTheme(null);
+        setIsThemeViewActive(false);
+        setIsSessionPrimed(true); // Prime the session
 
         if (cardRef.current && !document.fullscreenElement) {
             cardRef.current.requestFullscreen().catch(_err => {
                  toast({ title: "Fullscreen Required", description: "FocusFlow operates in fullscreen. Please enable it manually if not automatic.", variant: "default", duration: 7000 });
-                 setIsSessionPrimed(true); // Prime session even if fullscreen fails, timer logic will handle pause
                  setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen mode to start.");
-            }).then(() => {
-                // Fullscreen successful
-                setIsSessionPrimed(true);
-                // Timer will start via useEffect if conditions (fullscreen, tab active) are met
             });
-        } else if (cardRef.current && document.fullscreenElement) {
-          // Already in fullscreen
-          setIsSessionPrimed(true);
-          setIsInFullscreen(true); // Ensure state is correct
-        } else {
-            // Fallback if cardRef is null (shouldn't happen ideally)
-            setIsSessionPrimed(true);
-            setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen mode to start.");
-            toast({ title: "Fullscreen Recommended", description: "Please enter fullscreen for the optimal experience.", variant: "default", duration: 7000 });
+        } else if (document.fullscreenElement) {
+           setIsInFullscreen(true); // Ensure state is correct if already fullscreen
         }
+        // Timer will start via useEffect once conditions (fullscreen, tab active, theme selected) are met
     }
   }, [isSessionPrimed, sessionDurationMinutes, resetTimer, toast]);
 
   const handleEnterImmersiveTheme = (themeId: Theme) => {
+    console.log("Entering immersive theme:", themeId, "Is fullscreen:", isInFullscreen);
     if (!isInFullscreen) {
         toast({ title: "Fullscreen Required", description: "Please ensure the app is in fullscreen to enter immersive themes.", variant: "default" });
         return;
     }
     setSelectedTheme(themeId);
     setIsThemeViewActive(true);
+    console.log("States after setting immersive theme: selectedTheme=", themeId, "isThemeViewActive=true");
   };
+
+  const handleExitImmersiveTheme = useCallback(() => {
+    console.log("Exiting immersive theme view.");
+    setIsThemeViewActive(false);
+    setSelectedTheme(null); // Optional: Reset selected theme or keep it for ambient background
+    // Timer logic will adjust in useEffect
+  }, []);
 
 
   const handleSessionResetButton = () => {
     const reason = isSessionPrimed && isActive
       ? "Session manually reset during active focus."
-      : (isSessionPrimed ? "Session reset before conditions fully met." : "Settings reset before start.");
+      : (isSessionPrimed ? "Session reset." : "Settings reset before start.");
 
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(err => console.error("Error exiting fullscreen on reset:", err));
     }
-    setIsInFullscreen(false); // Explicitly set fullscreen state
     handleFullReset(reason, false);
   };
 
@@ -417,14 +417,14 @@ export default function FocusFlowApp(): React.JSX.Element {
         const nextShowSettings = !prevShowSettings;
         if (nextShowSettings && document.fullscreenElement) {
              document.exitFullscreen().catch(err => console.error("Error exiting fullscreen for settings:", err));
-             setIsInFullscreen(false); // Explicitly update state
         } else if (!nextShowSettings && isSessionPrimed && cardRef.current && !document.fullscreenElement && !isThemeViewActive) {
             cardRef.current.requestFullscreen().catch(_ => {
                  toast({ title: "Fullscreen Required", description: "FocusFlow operates in fullscreen. Please enable it manually if not automatic.", variant: "default", duration: 7000 });
             });
         }
-        if (isThemeViewActive && nextShowSettings) {
+        if (isThemeViewActive && nextShowSettings) { // If opening settings, exit theme view
             setIsThemeViewActive(false);
+            setSelectedTheme(null);
         }
         return nextShowSettings;
     });
@@ -440,8 +440,6 @@ export default function FocusFlowApp(): React.JSX.Element {
     } else {
       document.exitFullscreen().catch(_err => {
         toast({ title: "Fullscreen Error", description: "Could not exit fullscreen mode.", variant: "destructive" });
-      }).then(() => {
-        setIsInFullscreen(false); // Ensure state is updated after exiting
       });
     }
   };
@@ -509,6 +507,15 @@ export default function FocusFlowApp(): React.JSX.Element {
   const currentThemeDetails = themeOptions.find(t => t.id === selectedTheme);
   const currentThemeName = currentThemeDetails?.name || 'None';
 
+  const showMainContent = isSessionPrimed && !showSettings && !isThemeViewActive;
+  const showThemeSelector = isSessionPrimed && isInFullscreen && !showSettings && !isThemeViewActive;
+  const showImmersiveView = isSessionPrimed && isThemeViewActive && selectedTheme && currentThemeDetails;
+
+  console.log("Render states: isSessionPrimed:", isSessionPrimed, "isThemeViewActive:", isThemeViewActive, "selectedTheme:", selectedTheme, "isInFullscreen:", isInFullscreen, "showSettings:", showSettings);
+  if (showImmersiveView) {
+    console.log("RENDERING IMMERSIVE VIEW with theme:", currentThemeDetails?.name);
+  }
+
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-2 sm:p-4 selection:bg-primary/30 selection:text-primary">
@@ -517,12 +524,14 @@ export default function FocusFlowApp(): React.JSX.Element {
         className={cn(
           "w-full max-w-xl xl:max-w-2xl rounded-xl overflow-hidden transition-all duration-300 ease-in-out holographic-panel-shadow",
           "bg-card/80 backdrop-blur-xl",
+           // Main card is always styled for fullscreen if isInFullscreen is true
           isInFullscreen && "fixed inset-0 z-50 flex h-screen min-h-0 w-screen max-w-none flex-col rounded-none border-none",
+          // Hide main card content if immersive view is active
           isThemeViewActive && "opacity-0 pointer-events-none"
         )}
       >
         <CardHeader className={cn("bg-transparent flex flex-row justify-between items-center p-4 border-b border-primary/20",
-          isInFullscreen && "sticky top-0 z-10 flex-shrink-0 backdrop-blur-sm bg-background-deep-space-end/50"
+          isInFullscreen && "sticky top-0 z-[51] flex-shrink-0 backdrop-blur-sm bg-background-deep-space-end/50" // Ensure header is above content, but below immersive view
         )}>
           <CardTitle className="text-3xl font-black tracking-wider text-gradient-cyberpunk">
             FocusFlow
@@ -538,6 +547,7 @@ export default function FocusFlowApp(): React.JSX.Element {
         </CardHeader>
 
         <CardContent className={cn("space-y-4 md:space-y-6 p-4 pt-2 md:p-6 md:pt-2",
+           // CardContent takes remaining space and scrolls if main app is fullscreen and theme is NOT active
           isInFullscreen && !isThemeViewActive && "flex-grow overflow-y-auto min-h-0"
         )}>
           {showSettings ? (
@@ -578,7 +588,7 @@ export default function FocusFlowApp(): React.JSX.Element {
               </div>
 
               {/* Main content tools - Show if session primed AND not in theme view AND not in settings */}
-              {isSessionPrimed && !isThemeViewActive && !showSettings && (
+              {showMainContent && (
                 <>
                   <Separator className="my-4 border-primary/20" />
                   <FocusChatBox
@@ -596,7 +606,7 @@ export default function FocusFlowApp(): React.JSX.Element {
               )}
 
                {/* Theme Selector - Show if session primed, app is fullscreen, AND not currently in theme view, AND not in settings */}
-              {isSessionPrimed && isInFullscreen && !isThemeViewActive && !showSettings && (
+              {showThemeSelector && (
                  <div className="mt-6 p-4 border-t border-primary/20">
                     <h3 className="text-lg font-semibold text-center text-primary mb-3">
                      ✨ Enter Immersive Environment
@@ -629,7 +639,7 @@ export default function FocusFlowApp(): React.JSX.Element {
           )}
         </CardContent>
         <CardFooter className={cn("bg-transparent p-3 border-t border-primary/20",
-          isInFullscreen && !isThemeViewActive && "sticky bottom-0 z-10 flex-shrink-0 backdrop-blur-sm bg-background-deep-space-end/50"
+          isInFullscreen && !isThemeViewActive && "sticky bottom-0 z-[51] flex-shrink-0 backdrop-blur-sm bg-background-deep-space-end/50" // Ensure footer is above content, but below immersive view
         )}>
           <p className="text-xs text-muted-foreground text-center w-full">
             {timerStatusMessage ? timerStatusMessage :
@@ -641,20 +651,13 @@ export default function FocusFlowApp(): React.JSX.Element {
       </Card>
 
       {/* Immersive Theme View - Rendered as an overlay on top if active */}
-      {isSessionPrimed && isThemeViewActive && selectedTheme && currentThemeDetails && (
+      {showImmersiveView && (
         <ThemeEnvironmentView
-          theme={selectedTheme}
-          themeName={currentThemeDetails.name}
-          themeBackgroundClass={currentThemeDetails.backgroundClass}
+          theme={selectedTheme!} // selectedTheme will be non-null here due to showImmersiveView condition
+          themeName={currentThemeDetails!.name} // currentThemeDetails will be non-null here
+          themeBackgroundClass={currentThemeDetails!.backgroundClass} // currentThemeDetails will be non-null here
           timeRemainingSeconds={timeRemainingSeconds}
-          onExit={() => {
-              setIsThemeViewActive(false);
-              // Optional: If exiting theme view also means exiting main app fullscreen.
-              // if (document.fullscreenElement) {
-              //   document.exitFullscreen().catch(err => console.error("Error exiting fullscreen from theme:", err));
-              // }
-              // setIsInFullscreen(false);
-          }}
+          onExit={handleExitImmersiveTheme}
         />
       )}
     </div>
