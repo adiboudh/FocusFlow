@@ -1,13 +1,14 @@
 
 import type React from 'react';
 import { Button } from '@/components/ui/button';
-import { PlayIcon, RotateCcwIcon, CheckCircleIcon, LoaderIcon } from 'lucide-react';
+import { PlayIcon, RotateCcwIcon, CheckCircleIcon, LoaderIcon, PauseIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface SessionControlsProps {
   isSessionPrimed: boolean; 
   isActive: boolean; 
-  isThemeSelected: boolean; // New prop
+  isPaused: boolean; // Added isPaused
+  isThemeSelected: boolean; 
   onStartSession: () => void;
   onReset: () => void;
 }
@@ -15,22 +16,25 @@ interface SessionControlsProps {
 export function SessionControls({ 
   isSessionPrimed, 
   isActive, 
-  isThemeSelected, // Use new prop
+  isPaused, // Use isPaused
+  isThemeSelected, 
   onStartSession, 
   onReset 
 }: SessionControlsProps): React.JSX.Element {
   
   const getButtonText = () => {
     if (!isSessionPrimed) return "Activate Session";
-    if (!isThemeSelected && isSessionPrimed) return "Select Theme"; // Waiting for theme selection
-    if (isActive) return "Session Active";
-    return "Session Primed"; // Theme selected, waiting for fullscreen/tab active
+    if (!isThemeSelected) return "Select Environment"; 
+    if (isActive && !isPaused) return "Session Active";
+    if (isActive && isPaused) return "Session Paused"; // Or "Resume Session" if you add resume functionality
+    return "Priming System..."; // Theme selected, waiting for fullscreen/tab active
   };
 
   const getButtonIcon = () => {
     if (!isSessionPrimed) return <PlayIcon className="mr-2 h-5 w-5" />;
-    if (!isThemeSelected && isSessionPrimed) return <LoaderIcon className="mr-2 h-5 w-5 animate-spin" />;
-    if (isActive) return <CheckCircleIcon className="mr-2 h-5 w-5 text-green-400" />;
+    if (!isThemeSelected) return <LoaderIcon className="mr-2 h-5 w-5 animate-spin" />;
+    if (isActive && !isPaused) return <CheckCircleIcon className="mr-2 h-5 w-5 text-green-400" />;
+    if (isActive && isPaused) return <PauseIcon className="mr-2 h-5 w-5" />;
     return <LoaderIcon className="mr-2 h-5 w-5 animate-spin" />; 
   };
   

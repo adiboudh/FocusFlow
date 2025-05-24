@@ -255,6 +255,24 @@ body {
   .btn-neural-reset:hover::before {
     left: 150%;
   }
-}
 
-    
+  /* Theme background classes */
+  .theme-solar-bg {
+    background-image: url('https://placehold.co/1920x1080.png'); /* data-ai-hint: solar system planets */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .theme-zen-bg {
+    background-image: url('https://placehold.co/1920x1080.png'); /* data-ai-hint: zen garden nature */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .theme-cyber-bg {
+    background-image: url('https://placehold.co/1920x1080.png'); /* data-ai-hint: cyberpunk city data */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}
