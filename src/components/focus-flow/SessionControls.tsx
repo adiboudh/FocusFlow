@@ -1,12 +1,11 @@
 
 import type React from 'react';
 import { Button } from '@/components/ui/button';
-import { PlayIcon, RotateCcwIcon, CheckCircleIcon, LoaderIcon, PauseIcon, TypeIcon } from 'lucide-react';
+import { PlayIcon, RotateCcwIcon, CheckCircleIcon, LoaderIcon, PauseIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface SessionControlsProps {
   isSessionPrimed: boolean; 
-  showTypingAffirmation: boolean; // New prop
   isActive: boolean; 
   isPaused: boolean;
   onStartSession: () => void;
@@ -15,7 +14,6 @@ interface SessionControlsProps {
 
 export function SessionControls({ 
   isSessionPrimed, 
-  showTypingAffirmation, // Use this prop
   isActive, 
   isPaused,
   onStartSession, 
@@ -23,15 +21,13 @@ export function SessionControls({
 }: SessionControlsProps): React.JSX.Element {
   
   const getButtonText = () => {
-    if (showTypingAffirmation) return "Awaiting Affirmation...";
-    if (!isSessionPrimed) return "Activate Session"; // Before affirmation is complete or session starts
+    if (!isSessionPrimed) return "Activate Session";
     if (isActive && !isPaused) return "Session Active";
     if (isActive && isPaused) return "Session Paused";
     return "Priming Focus..."; 
   };
 
   const getButtonIcon = () => {
-    if (showTypingAffirmation) return <TypeIcon className="mr-2 h-5 w-5 animate-pulse" />;
     if (!isSessionPrimed) return <PlayIcon className="mr-2 h-5 w-5" />;
     if (isActive && !isPaused) return <CheckCircleIcon className="mr-2 h-5 w-5 text-green-400" />;
     if (isActive && isPaused) return <PauseIcon className="mr-2 h-5 w-5" />;
@@ -45,9 +41,9 @@ export function SessionControls({
         size="lg"
         className={cn(
           "w-56 text-lg btn-light-sweep", 
-          (isSessionPrimed || showTypingAffirmation) && "opacity-70 cursor-not-allowed" // Disable if session primed or in affirmation
+          isSessionPrimed && "opacity-70 cursor-not-allowed" 
         )}
-        disabled={isSessionPrimed || showTypingAffirmation} // Disable once session is primed or affirmation is showing
+        disabled={isSessionPrimed} 
         aria-label={getButtonText()}
       >
         {getButtonIcon()}
