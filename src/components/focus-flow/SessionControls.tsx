@@ -7,8 +7,8 @@ import { cn } from '@/lib/utils';
 interface SessionControlsProps {
   isSessionPrimed: boolean; 
   isActive: boolean; 
-  isPaused: boolean; // Added isPaused
-  isThemeSelected: boolean; 
+  isPaused: boolean;
+  // isThemeSelected prop is no longer needed here as session starts without theme selection
   onStartSession: () => void;
   onReset: () => void;
 }
@@ -16,23 +16,20 @@ interface SessionControlsProps {
 export function SessionControls({ 
   isSessionPrimed, 
   isActive, 
-  isPaused, // Use isPaused
-  isThemeSelected, 
+  isPaused,
   onStartSession, 
   onReset 
 }: SessionControlsProps): React.JSX.Element {
   
   const getButtonText = () => {
     if (!isSessionPrimed) return "Activate Session";
-    if (!isThemeSelected) return "Select Environment"; 
     if (isActive && !isPaused) return "Session Active";
-    if (isActive && isPaused) return "Session Paused"; // Or "Resume Session" if you add resume functionality
-    return "Priming System..."; // Theme selected, waiting for fullscreen/tab active
+    if (isActive && isPaused) return "Session Paused";
+    return "Priming System..."; // Session primed, but timer might be paused (e.g. waiting for fullscreen/tab active)
   };
 
   const getButtonIcon = () => {
     if (!isSessionPrimed) return <PlayIcon className="mr-2 h-5 w-5" />;
-    if (!isThemeSelected) return <LoaderIcon className="mr-2 h-5 w-5 animate-spin" />;
     if (isActive && !isPaused) return <CheckCircleIcon className="mr-2 h-5 w-5 text-green-400" />;
     if (isActive && isPaused) return <PauseIcon className="mr-2 h-5 w-5" />;
     return <LoaderIcon className="mr-2 h-5 w-5 animate-spin" />; 
@@ -47,7 +44,7 @@ export function SessionControls({
           "w-56 text-lg btn-light-sweep", 
           !isSessionPrimed && "hover:shadow-primary/50"
         )}
-        disabled={isSessionPrimed} 
+        disabled={isSessionPrimed} // Disable once session is primed (started)
         aria-label={getButtonText()}
       >
         {getButtonIcon()}
@@ -66,3 +63,5 @@ export function SessionControls({
     </div>
   );
 }
+
+    
