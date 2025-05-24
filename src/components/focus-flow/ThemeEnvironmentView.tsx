@@ -9,9 +9,9 @@ import { XIcon } from 'lucide-react';
 import type { Theme } from './FocusFlowApp'; // Import Theme type
 
 interface ThemeEnvironmentViewProps {
-  theme: Theme; // The selected theme ID like 'solar', 'zen', 'cyber'
-  themeName: string; // The display name of the theme
-  themeBackgroundClass: string; // The specific background class for this theme
+  theme: Theme;
+  themeName: string;
+  themeBackgroundClass: string;
   timeRemainingSeconds: number;
   onExit: () => void;
 }
@@ -42,8 +42,11 @@ export function ThemeEnvironmentView({
     <div
       className={cn(
         'fixed inset-0 z-[100] flex flex-col items-center justify-center p-8 transition-all duration-500 ease-in-out',
-        themeBackgroundClass, // Apply the specific theme's background
-        !themeBackgroundClass && 'bg-background-deep-space-end' // Fallback if no class
+        // Add a very obvious fallback background. themeBackgroundClass should override this if its styles are applied.
+        'bg-pink-500', // Bright pink for easy visibility during debugging
+        themeBackgroundClass, // Apply the specific theme's background class
+        // This fallback is for when themeBackgroundClass itself is undefined/null, which shouldn't happen if a theme is selected.
+        !themeBackgroundClass && 'bg-background-deep-space-end'
       )}
     >
       <div className="absolute top-4 right-4">
