@@ -4,7 +4,6 @@
 import React, { useState } from 'react';
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -44,11 +43,20 @@ export function QuizPromptDialog({ isOpen, onClose, onStartQuiz }: QuizPromptDia
     onClose();
   };
 
-  if (!isOpen) return null;
+  // The AlertDialog component itself handles not rendering content when its 'open' prop is false.
+  // Removing `if (!isOpen) return null;` can sometimes help with smoother transitions for controlled modals.
 
   return (
-    <AlertDialog open={isOpen} onOpenChange={resetAndClose}>
-      <AlertDialogContent className="holographic-panel-shadow">
+    <AlertDialog open={isOpen} onOpenChange={(openState) => {
+      // onOpenChange is called by AlertDialog when its open state would change (e.g. Esc, overlay click)
+      // If it's trying to close, we call our resetAndClose.
+      if (!openState) {
+        resetAndClose();
+      }
+      // If it's trying to open (which shouldn't happen via onOpenChange if 'open' is controlled by 'isOpen'),
+      // we don't need to do anything here as 'isOpen' prop dictates that.
+    }}>
+      <AlertDialogContent> {/* Removed holographic-panel-shadow */}
         <AlertDialogHeader>
           <AlertDialogTitle className="flex items-center text-xl text-gradient-cyberpunk">
             <SparklesIcon className="mr-2 h-6 w-6 text-primary" />
