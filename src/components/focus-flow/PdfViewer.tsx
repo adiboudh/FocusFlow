@@ -2,10 +2,9 @@
 'use client';
 
 import type React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+// Removed Card, CardContent, CardHeader, CardTitle imports from '@/components/ui/card'
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { FileTextIcon, MaximizeIcon, MinimizeIcon } from 'lucide-react';
+import { FileTextIcon } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -16,21 +15,21 @@ interface PdfViewerProps {
 export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
-  const [isFullScreen, setIsFullScreen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const iframeContainerRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
   useEffect(() => {
-    setPdfUrl(null);
+    if (pdfUrl) {
+      URL.revokeObjectURL(pdfUrl);
+      setPdfUrl(null);
+    }
     setFileError(null);
     if (fileInputRef.current) {
-      fileInputRef.current.value = ""; 
+      fileInputRef.current.value = "";
     }
-    if (document.fullscreenElement && iframeContainerRef.current?.contains(document.fullscreenElement)) {
-      document.exitFullscreen();
-    }
-  }, []); 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props]);
+
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -42,11 +41,15 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
         const objectUrl = URL.createObjectURL(file);
         setPdfUrl(objectUrl);
         setFileError(null);
+        toast({
+          title: 'PDF Loaded',
+          description: `${file.name} is ready to view.`,
+        });
       } else {
         if (pdfUrl) {
           URL.revokeObjectURL(pdfUrl);
+          setPdfUrl(null);
         }
-        setPdfUrl(null);
         const errorMsg = "Invalid file type. Please select a PDF.";
         setFileError(errorMsg);
         toast({
@@ -54,107 +57,61 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
           description: errorMsg,
           variant: 'destructive',
         });
-        event.target.value = ""; 
+        if (event.target) {
+           event.target.value = "";
+        }
       }
     } else {
         if (pdfUrl) {
           URL.revokeObjectURL(pdfUrl);
+          setPdfUrl(null);
         }
-      setPdfUrl(null);
     }
   };
   
   useEffect(() => {
-    const currentPdfUrl = pdfUrl; 
+    const currentPdfUrlForCleanup = pdfUrl;
     return () => {
-      if (currentPdfUrl) {
-        URL.revokeObjectURL(currentPdfUrl);
+      if (currentPdfUrlForCleanup && currentPdfUrlForCleanup.startsWith('blob:')) {
+        URL.revokeObjectURL(currentPdfUrlForCleanup);
       }
     };
   }, [pdfUrl]);
 
-  const toggleFullScreen = () => {
-    if (!iframeContainerRef.current) return;
-
-    if (!document.fullscreenElement) {
-      iframeContainerRef.current.requestFullscreen()
-        .then(() => setIsFullScreen(true))
-        .catch(err => {
-          toast({
-            title: 'Fullscreen Error',
-            description: `Could not enter fullscreen mode: ${err.message}`,
-            variant: 'destructive',
-          });
-        });
-    } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen()
-          .then(() => setIsFullScreen(false))
-          .catch(err => {
-             toast({
-                title: 'Fullscreen Error',
-                description: `Could not exit fullscreen mode: ${err.message}`,
-                variant: 'destructive',
-              });
-          });
-      }
-    }
-  };
-
-  useEffect(() => {
-    const handleFullscreenChange = () => {
-      setIsFullScreen(!!document.fullscreenElement);
-    };
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-    return () => {
-      document.removeEventListener('fullscreenchange', handleFullscreenChange);
-      // Ensure exiting fullscreen if component unmounts/key changes while fullscreen
-      if (document.fullscreenElement && iframeContainerRef.current?.contains(document.fullscreenElement)) {
-         document.exitFullscreen().catch(() => {}); // Silently try to exit
-      }
-    };
-  }, []);
-
 
   return (
-    <Card className="shadow-md rounded-lg">
-      <CardHeader className="pb-3 flex flex-row items-center justify-between">
-        <CardTitle className="flex items-center text-xl font-medium text-primary">
-          <FileTextIcon className="mr-2 h-5 w-5" />
-          View PDF
-        </CardTitle>
-        {pdfUrl && (
-          <Button variant="ghost" size="icon" onClick={toggleFullScreen} aria-label={isFullScreen ? "Exit fullscreen" : "Enter fullscreen"}>
-            {isFullScreen ? <MinimizeIcon className="h-5 w-5" /> : <MaximizeIcon className="h-5 w-5" />}
-          </Button>
+    <div className="p-4 border rounded-lg shadow-md bg-card text-card-foreground space-y-3">
+      <h3 className="flex items-center text-xl font-medium text-primary">
+        <FileTextIcon className="mr-2 h-5 w-5" />
+        View PDF
+      </h3>
+      <Input
+        ref={fileInputRef}
+        type="file"
+        accept="application/pdf"
+        onChange={handleFileChange}
+        className="text-sm"
+        aria-label="Upload PDF file"
+      />
+      {fileError && <p className="text-sm text-destructive">{fileError}</p>}
+      
+      <div className="mt-2 border rounded-md bg-muted w-full h-[500px]"> {/* Fixed height container for iframe */}
+        {pdfUrl ? (
+          <iframe
+            key={pdfUrl}
+            src={pdfUrl}
+            title="PDF Viewer"
+            type="application/pdf"
+            className="w-full h-full block border-0" 
+          >
+            <p>Your browser does not support embedded PDFs. You can download the PDF <a href={pdfUrl} download>here</a>.</p>
+          </iframe>
+        ) : (
+          <div className="flex items-center justify-center h-full bg-muted/50 p-4">
+            <p className="text-muted-foreground text-center">Upload a PDF to view. Its content will appear here.</p>
+          </div>
         )}
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <Input
-          ref={fileInputRef}
-          type="file"
-          accept="application/pdf"
-          onChange={handleFileChange}
-          className="text-sm"
-          aria-label="Upload PDF file"
-        />
-        {fileError && <p className="text-sm text-destructive">{fileError}</p>}
-        <div ref={iframeContainerRef} className={`mt-4 border rounded-md bg-muted ${isFullScreen ? 'fixed inset-0 z-50 bg-background' : ''}`} style={!isFullScreen ? { height: '500px', overflow: 'hidden' } : {}}>
-          {pdfUrl ? (
-            <iframe
-              src={pdfUrl}
-              title="PDF Viewer"
-              width="100%"
-              height="100%"
-              className="block"
-            ></iframe>
-          ) : (
-            <div className="flex items-center justify-center bg-muted/50" style={{ height: isFullScreen ? '100vh': '200px' }}>
-              <p className="text-muted-foreground">Upload a PDF to view</p>
-            </div>
-          )}
-        </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
