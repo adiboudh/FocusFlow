@@ -2,7 +2,7 @@
 'use client';
 
 import type React from 'react';
-// Removed Card, CardContent, CardHeader, CardTitle imports from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { FileTextIcon } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
@@ -18,6 +18,7 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
+  // Effect to clear PDF URL and file input when the component's key changes (external reset)
   useEffect(() => {
     if (pdfUrl) {
       URL.revokeObjectURL(pdfUrl);
@@ -36,7 +37,7 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
     if (file) {
       if (file.type === "application/pdf") {
         if (pdfUrl) {
-          URL.revokeObjectURL(pdfUrl);
+          URL.revokeObjectURL(pdfUrl); // Clean up previous object URL before setting new one
         }
         const objectUrl = URL.createObjectURL(file);
         setPdfUrl(objectUrl);
@@ -68,7 +69,8 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
         }
     }
   };
-  
+
+  // Cleanup object URL on component unmount or when pdfUrl changes before a new one is set.
   useEffect(() => {
     const currentPdfUrlForCleanup = pdfUrl;
     return () => {
@@ -80,38 +82,43 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
 
 
   return (
-    <div className="p-4 border rounded-lg shadow-md bg-card text-card-foreground space-y-3">
-      <h3 className="flex items-center text-xl font-medium text-primary">
-        <FileTextIcon className="mr-2 h-5 w-5" />
-        View PDF
-      </h3>
-      <Input
-        ref={fileInputRef}
-        type="file"
-        accept="application/pdf"
-        onChange={handleFileChange}
-        className="text-sm"
-        aria-label="Upload PDF file"
-      />
-      {fileError && <p className="text-sm text-destructive">{fileError}</p>}
-      
-      <div className="mt-2 border rounded-md bg-muted w-full h-[500px]"> {/* Fixed height container for iframe */}
-        {pdfUrl ? (
-          <iframe
-            key={pdfUrl}
-            src={pdfUrl}
-            title="PDF Viewer"
-            type="application/pdf"
-            className="w-full h-full block border-0" 
-          >
-            <p>Your browser does not support embedded PDFs. You can download the PDF <a href={pdfUrl} download>here</a>.</p>
-          </iframe>
-        ) : (
-          <div className="flex items-center justify-center h-full bg-muted/50 p-4">
-            <p className="text-muted-foreground text-center">Upload a PDF to view. Its content will appear here.</p>
-          </div>
-        )}
-      </div>
-    </div>
+    <Card className="shadow-md rounded-lg">
+      <CardHeader className="pb-3 flex flex-row items-center justify-between">
+        <CardTitle className="flex items-center text-xl font-medium text-primary">
+          <FileTextIcon className="mr-2 h-5 w-5" />
+          View PDF
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        <Input
+          ref={fileInputRef}
+          type="file"
+          accept="application/pdf"
+          onChange={handleFileChange}
+          className="text-sm"
+          aria-label="Upload PDF file"
+        />
+        {fileError && <p className="text-sm text-destructive">{fileError}</p>}
+        
+        {/* Container for the iframe - Explicit height applied */}
+        <div className="mt-4 border rounded-md bg-muted w-full h-[500px]">
+          {pdfUrl ? (
+            <iframe
+              key={pdfUrl} // Force re-render on URL change
+              src={pdfUrl}
+              title="PDF Viewer"
+              type="application/pdf" // Explicitly set type
+              className="w-full h-full block border-0" // Fill the explicitly sized parent
+            >
+              <p>Your browser does not support embedded PDFs. You can download the PDF <a href={pdfUrl} download>here</a>.</p>
+            </iframe>
+          ) : (
+            <div className="flex items-center justify-center h-full bg-muted/50 p-4">
+              <p className="text-muted-foreground text-center">Upload a PDF to view. Its content will appear here.</p>
+            </div>
+          )}
+        </div>
+      </CardContent>
+    </Card>
   );
 }
