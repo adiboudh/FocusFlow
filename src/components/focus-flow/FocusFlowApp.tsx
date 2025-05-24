@@ -6,7 +6,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
-import { SettingsIcon, XIcon, MaximizeIcon, MinimizeIcon, AlertTriangleIcon, ImageIcon, UploadCloudIcon, SproutIcon, VenetianMaskIcon, BrainIcon, LightbulbIcon, BookOpenTextIcon, VenetianMask } from 'lucide-react';
+import { SettingsIcon, XIcon, MaximizeIcon, MinimizeIcon, AlertTriangleIcon, ImageIcon, UploadCloudIcon, SproutIcon, VenetianMaskIcon, LightbulbIcon, BookOpenTextIcon, BrainIcon, VenetianMask } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useTimer } from '@/hooks/useTimer';
 import { useScreenVisibility } from '@/hooks/useScreenVisibility';
@@ -112,14 +112,14 @@ export default function FocusFlowApp(): React.JSX.Element {
   const [isChatResponding, setIsChatResponding] = useState(false);
 
   const [isInFullscreen, setIsInFullscreen] = useState(false);
-  const [isSessionPrimed, setIsSessionPrimed] = useState(false); // True after affirmation, session ready to run
+  const [isSessionPrimed, setIsSessionPrimed] = useState(false);
   const [timerStatusMessage, setTimerStatusMessage] = useState<string | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-  
+
   const [selectedThemeId, setSelectedThemeId] = useState<string | null>(null);
   const [selectedThemeImageUrl, setSelectedThemeImageUrl] = useState<string | null>(null);
   const [customUploadedTheme, setCustomUploadedTheme] = useState<ThemeOption | null>(null);
-  const [isThemeViewActive, setIsThemeViewActive] = useState(false); // For the dedicated theme view
+  const [isThemeViewActive, setIsThemeViewActive] = useState(false);
   const customThemeInputRef = useRef<HTMLInputElement>(null);
 
   const [showQuizPromptDialog, setShowQuizPromptDialog] = useState(false);
@@ -140,14 +140,9 @@ export default function FocusFlowApp(): React.JSX.Element {
     }, 0);
     setMotivationalMessage("🎉 Neural enhancement cycle complete! Your mind is now operating at peak efficiency!");
     setTabSwitchCount(0);
-    
-    // Do not exit fullscreen automatically on timer end if user wants to take quiz or review
-    // If in immersive theme view, exit it
-    if (isThemeViewActive) {
-      setIsThemeViewActive(false);
-    }
-    setShowQuizPromptDialog(true); // Prompt for quiz
-  }, [sessionDurationMinutes, toast, isThemeViewActive]);
+
+    setShowQuizPromptDialog(true);
+  }, [sessionDurationMinutes, toast]);
 
   const {
     timeRemainingSeconds,
@@ -184,16 +179,21 @@ export default function FocusFlowApp(): React.JSX.Element {
     setShowQuizPromptDialog(false);
     setActiveQuizData(null);
     setIsGeneratingQuiz(false);
+    setUserQuizAnswers([]);
 
-    toast({
-      title: isViolation ? "Session Integrity Compromised!" : "Session Reset",
-      description: reason,
-      variant: isViolation ? "destructive" : "default",
-      duration: 7000,
-    });
-     if (document.fullscreenElement) {
+    setTimeout(() => {
+        toast({
+        title: isViolation ? "Session Integrity Compromised!" : "Session Reset",
+        description: reason,
+        variant: isViolation ? "destructive" : "default",
+        duration: 7000,
+        });
+    }, 0);
+
+     if (document.fullscreenElement && cardRef.current && document.fullscreenElement === cardRef.current) {
       document.exitFullscreen().catch(err => console.error("Error exiting fullscreen on reset:", err));
     }
+    setIsInFullscreen(false); // Ensure this is set after attempting to exit
   }, [resetTimer, sessionDurationMinutes, toast]);
 
   const setRandomQuote = useCallback(() => {
@@ -205,30 +205,24 @@ export default function FocusFlowApp(): React.JSX.Element {
   }, [elapsedInSessionSeconds]);
 
   const handleAppFullscreenChange = useCallback(() => {
-    console.log("Fullscreen change event triggered");
-    const appIsCurrentlyFullscreen = !!document.fullscreenElement;
+    const appIsCurrentlyFullscreen = !!document.fullscreenElement && document.fullscreenElement === cardRef.current;
     setIsInFullscreen(appIsCurrentlyFullscreen);
-    console.log("App is currently fullscreen:", appIsCurrentlyFullscreen);
-    
-    if (!appIsCurrentlyFullscreen) {
-        console.log("Exited fullscreen.");
-        if (isThemeViewActive) {
-          // If user manually exits FS while in immersive theme view, take them out of theme view.
-          // This is important because the immersive view assumes the outer card is still FS.
-          // setIsThemeViewActive(false); 
-          // console.log("Exited fullscreen, also exiting theme view because it was active.");
-        }
-         if (showTypingAffirmation) {
-            setShowTypingAffirmation(false); // Stop affirmation if FS is exited
-            setIsSessionPrimed(false); // Reset priming
-            console.log("Exited fullscreen during affirmation. Affirmation cancelled.");
-            toast({ title: "Affirmation Interrupted", description: "Fullscreen exited. Please reactivate session to try again.", variant: "default"});
-        }
-    } else {
-        console.log("Entered fullscreen.");
-    }
-  }, [isThemeViewActive, showTypingAffirmation, toast]);
 
+    if (!appIsCurrentlyFullscreen) {
+        if (showTypingAffirmation && isSessionPrimed) {
+            // If affirmation was active and fullscreen is exited, consider it an interruption.
+            setShowTypingAffirmation(false);
+            setIsSessionPrimed(false); // Reset session priming
+             setTimeout(() => {
+                toast({ title: "Affirmation Interrupted", description: "Fullscreen exited. Please reactivate session to try again.", variant: "default"});
+             }, 0);
+        }
+        // Don't auto-exit immersive theme view, user must click exit button.
+        // if (isThemeViewActive) {
+        //    setIsThemeViewActive(false);
+        // }
+    }
+  }, [showTypingAffirmation, isSessionPrimed, toast]); // isThemeViewActive removed as per design decision
 
   useEffect(() => {
     document.addEventListener('fullscreenchange', handleAppFullscreenChange);
@@ -237,40 +231,41 @@ export default function FocusFlowApp(): React.JSX.Element {
 
 
   useEffect(() => {
-    // This effect manages the timer state based on various conditions
-    console.log("Timer effect check. isSessionPrimed:", isSessionPrimed, "showTypingAffirmation:", showTypingAffirmation, "isInFullscreen:", isInFullscreen, "isTabActive:", isTabActive, "isActive:", isActive, "isPaused:", isPaused, "isThemeViewActive:", isThemeViewActive);
-
-    if (!isSessionPrimed || showTypingAffirmation) {
-      if (isActive || isPaused) {
-          console.log("Timer effect: Pausing timer because session not primed or in affirmation.");
-          pauseTimer();
-      }
-      setTimerStatusMessage(null);
+    if (showTypingAffirmation) {
+      if (isActive || isPaused) pauseTimer(); // Pause timer during affirmation
+      setTimerStatusMessage("Complete affirmation to begin focus sequence.");
       return;
     }
 
-    // If in dedicated theme view, timer should follow main app FS and tab activity rules
-    // It does not pause just because theme view is active.
-    if (isInFullscreen && isTabActive) {
-        if (!isActive && !isPaused) {
-            console.log("Timer effect: Starting timer.");
-            startTimer();
-            setTimerStatusMessage(null);
-        } else if (isPaused) { // If paused (e.g., by tab switch) and conditions are met again
-            console.log("Timer effect: Resuming timer (was paused).");
-            startTimer(); // This will resume
+    if (!isSessionPrimed) {
+      if (isActive || isPaused) pauseTimer();
+      setTimerStatusMessage("Activate session and enter fullscreen to begin.");
+      return;
+    }
+
+    if (isThemeViewActive) {
+        // Timer logic when in immersive theme view
+        if (isInFullscreen && isTabActive) {
+            if (!isActive && !isPaused) startTimer();
+            else if (isPaused) startTimer(); // Resume if paused
             setTimerStatusMessage(null);
         } else {
-            // Timer is active and running, conditions are fine.
-            setTimerStatusMessage(null);
+            if (isActive && !isPaused) pauseTimer();
+            if (!isInFullscreen) setTimerStatusMessage("Immersive theme paused. Main app requires fullscreen.");
+            else if (!isTabActive) setTimerStatusMessage("Immersive theme paused. Return to this tab.");
         }
-    } else { // Not in fullscreen or tab is not active
-        if (isActive && !isPaused) {
-            console.log("Timer effect: Pausing timer due to FS exit or tab inactivity.");
-            pauseTimer();
-            if (!isInFullscreen) setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen.");
-            else if (!isTabActive) setTimerStatusMessage("Timer paused. Return to this tab to continue.");
-        }
+        return;
+    }
+
+    // Timer logic for main focus UI (not in affirmation, session primed, not in immersive theme)
+    if (isInFullscreen && isTabActive) {
+        if (!isActive && !isPaused) startTimer();
+        else if (isPaused) startTimer(); // Resume if paused
+        setTimerStatusMessage(null);
+    } else {
+        if (isActive && !isPaused) pauseTimer();
+        if (!isInFullscreen) setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen.");
+        else if (!isTabActive) setTimerStatusMessage("Timer paused. Return to this tab to continue.");
     }
   }, [
     isSessionPrimed,
@@ -279,13 +274,16 @@ export default function FocusFlowApp(): React.JSX.Element {
     isTabActive,
     isActive,
     isPaused,
-    isThemeViewActive, // Added to re-evaluate timer if theme view changes, though it doesn't directly pause timer
+    isThemeViewActive,
     startTimer,
     pauseTimer,
   ]);
 
+
   useEffect(() => {
-    if (!isTabActive && isSessionPrimed && !showTypingAffirmation && isActive && !isPaused) {
+    if (!isSessionPrimed || showTypingAffirmation || isThemeViewActive) return;
+
+    if (!isTabActive && isActive && !isPaused) {
       if (awayStartTime === null) {
         const newSwitchCount = tabSwitchCount + 1;
         setTabSwitchCount(newSwitchCount);
@@ -297,13 +295,13 @@ export default function FocusFlowApp(): React.JSX.Element {
             variant: "destructive",
             duration: 7000,
           });
-        },0);
+        }, 0);
 
         if (newSwitchCount > MAX_TAB_SWITCHES) {
           handleFullReset(`Maximum Tab Change limit (${MAX_TAB_SWITCHES}) exceeded. Session integrity compromised. Neural recalibration required.`, true);
         }
       }
-    } else if (isTabActive && isSessionPrimed && awayStartTime) {
+    } else if (isTabActive && awayStartTime) {
       setAwayStartTime(null);
       setTimeout(() => {
         toast({
@@ -313,12 +311,12 @@ export default function FocusFlowApp(): React.JSX.Element {
         });
       },0);
     }
-  }, [isTabActive, isSessionPrimed, showTypingAffirmation, isActive, isPaused, tabSwitchCount, awayStartTime, handleFullReset, toast]);
+  }, [isTabActive, isSessionPrimed, showTypingAffirmation, isActive, isPaused, tabSwitchCount, awayStartTime, handleFullReset, toast, isThemeViewActive]);
 
 
   useEffect(() => {
     let awayCheckInterval: NodeJS.Timeout | null = null;
-    if (!isTabActive && awayStartTime && isSessionPrimed && !showTypingAffirmation && isActive && !isPaused) {
+    if (!isTabActive && awayStartTime && isSessionPrimed && !showTypingAffirmation && isActive && !isPaused && !isThemeViewActive) {
       awayCheckInterval = setInterval(() => {
         if (awayStartTime && (Date.now() - awayStartTime > MAX_AWAY_DURATION_MS)) {
           handleFullReset(`Extended off-grid activity detected (>${MAX_AWAY_DURATION_MS / 60000} minutes). Session integrity compromised. Neural recalibration required.`, true);
@@ -329,7 +327,7 @@ export default function FocusFlowApp(): React.JSX.Element {
     return () => {
       if (awayCheckInterval) clearInterval(awayCheckInterval);
     };
-  }, [isTabActive, awayStartTime, isSessionPrimed, showTypingAffirmation, isActive, isPaused, handleFullReset]);
+  }, [isTabActive, awayStartTime, isSessionPrimed, showTypingAffirmation, isActive, isPaused, handleFullReset, isThemeViewActive]);
 
   useEffect(() => {
     setDuration(sessionDurationMinutes * 60);
@@ -351,101 +349,108 @@ export default function FocusFlowApp(): React.JSX.Element {
   }, [isSessionPrimed, showTypingAffirmation, isInFullscreen, isTabActive, isActive, elapsedInSessionSeconds, setRandomQuote, lastQuoteSetTime, isThemeViewActive]);
 
   const handleStartSessionClick = useCallback(async () => {
-    console.log("handleStartSessionClick triggered. isSessionPrimed:", isSessionPrimed, "showTypingAffirmation:", showTypingAffirmation);
-    if (isSessionPrimed || showTypingAffirmation) return; // Prevent re-triggering if already primed or in affirmation
+    if (isSessionPrimed || showTypingAffirmation) return; // Prevent re-triggering if already in flow
 
-    resetTimer(sessionDurationMinutes * 60);
+    // Reset core session states before starting a new attempt
+    resetTimer(sessionDurationMinutes * 60); // Resets timer values and isActive/isPaused
     setChatMessages([]);
     setMotivationalMessage(MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]);
     setLastQuoteSetTime(0);
     setTabSwitchCount(0);
     setAwayStartTime(null);
-    setIsThemeViewActive(false);
-    setSelectedThemeId(null);
-    setSelectedThemeImageUrl(null);
     setTimerStatusMessage(null);
     setActiveQuizData(null);
-    setIsSessionPrimed(false); // Will be set to true after affirmation
-    setShowTypingAffirmation(false); // Reset affirmation state
+    setIsSessionPrimed(false); // Ensure it's false before attempting fullscreen/affirmation
+    setShowTypingAffirmation(false);
 
     if (cardRef.current && !document.fullscreenElement) {
       try {
-        console.log("Requesting fullscreen...");
         await cardRef.current.requestFullscreen();
-        // Fullscreen change listener will set isInFullscreen
-        // After FS is confirmed by listener, THEN show affirmation
-        setShowTypingAffirmation(true); // Show affirmation *after* fullscreen is entered
-        console.log("Fullscreen successful, showing affirmation.");
+        // Fullscreen change event will trigger setIsInFullscreen via handleAppFullscreenChange.
+        // After fullscreen is confirmed, proceed to affirmation.
+        // We use a temporary flag for the effect below to know if start was clicked.
+        sessionStorage.setItem('focusflow_priming_attempt', 'true');
       } catch (err) {
-        console.error("Fullscreen request failed:", err);
-        toast({ title: "Fullscreen Required", description: "FocusFlow operates in fullscreen. Please enable it manually if auto-request failed.", variant: "default", duration: 7000 });
+        setTimeout(() => {
+            toast({ title: "Fullscreen Required", description: "FocusFlow operates in fullscreen. Please enable it manually if auto-request failed.", variant: "default", duration: 7000 });
+        }, 0);
+        setIsSessionPrimed(false); // Explicitly ensure session is not primed if FS fails
       }
-    } else if (document.fullscreenElement) {
-      setIsInFullscreen(true); // Already FS
-      setShowTypingAffirmation(true); // Show affirmation directly
-      console.log("Already fullscreen, showing affirmation.");
+    } else if (document.fullscreenElement && cardRef.current === document.fullscreenElement) {
+      setIsInFullscreen(true); // Already in FS, set our state
+      setShowTypingAffirmation(true); // Proceed directly to affirmation
     } else {
-       toast({ title: "Error", description: "Could not initialize session. Please try again.", variant: "destructive"});
+       setTimeout(() => {
+        toast({ title: "Error", description: "Could not initialize session. Please try again.", variant: "destructive"});
+       }, 0);
+       setIsSessionPrimed(false);
     }
   }, [isSessionPrimed, showTypingAffirmation, sessionDurationMinutes, resetTimer, toast]);
 
+  useEffect(() => {
+    // This effect ensures that once fullscreen is confirmed by handleAppFullscreenChange (or initial check),
+    // and if the session start was just initiated (priming_attempt flag is set), we show affirmation.
+    if (isInFullscreen && !isSessionPrimed && !showTypingAffirmation && cardRef.current === document.fullscreenElement) {
+        const wasPrimingAttempted = sessionStorage.getItem('focusflow_priming_attempt');
+        if (wasPrimingAttempted) {
+            setShowTypingAffirmation(true);
+            sessionStorage.removeItem('focusflow_priming_attempt'); // Clear the flag
+        }
+    }
+  }, [isInFullscreen, isSessionPrimed, showTypingAffirmation]);
+
+
   const handleAffirmationComplete = useCallback(() => {
-    console.log("Affirmation complete. Setting isSessionPrimed to true.");
     setShowTypingAffirmation(false);
-    setIsSessionPrimed(true); // Now the session is truly primed to start timer logic
+    setIsSessionPrimed(true);
+    // The main useEffect for timer logic will now pick up that isSessionPrimed is true
+    // and showTypingAffirmation is false, and start the timer if other conditions (fullscreen, tab active) are met.
   }, []);
 
 
   const handleEnterImmersiveTheme = useCallback((theme: ThemeOption) => {
-    console.log("handleEnterImmersiveTheme called for theme:", theme.name);
     if (!isInFullscreen) {
-        toast({ title: "Fullscreen Required", description: "Please ensure the app is in fullscreen to enter immersive themes.", variant: "default" });
+        setTimeout(() => {
+            toast({ title: "Fullscreen Required", description: "Please ensure the app is in fullscreen to enter immersive themes.", variant: "default" });
+        }, 0);
         return;
     }
-    if (!isSessionPrimed || showTypingAffirmation) { // Ensure session is primed and not in affirmation
-        toast({ title: "Session Not Active", description: "Complete affirmation and ensure session is running to enter themes.", variant: "default" });
+    if (!isSessionPrimed || showTypingAffirmation) {
+        setTimeout(() => {
+            toast({ title: "Session Not Active", description: "Complete affirmation and ensure session is running to enter themes.", variant: "default" });
+        }, 0);
         return;
     }
     setSelectedThemeId(theme.id);
     setSelectedThemeImageUrl(theme.imageUrl);
     setIsThemeViewActive(true);
-    console.log("Entering immersive theme:", theme.name, "Image URL:", theme.imageUrl);
   }, [isInFullscreen, isSessionPrimed, showTypingAffirmation, toast]);
 
   const handleExitImmersiveTheme = useCallback(() => {
-    console.log("Exiting immersive theme.");
     setIsThemeViewActive(false);
-    // The main timer effect will handle resuming the timer if conditions are met
   }, []);
 
   const handleSessionResetButton = () => {
     const reason = isSessionPrimed || showTypingAffirmation
-      ? "Session manually reset."
+      ? "Session manually reset by user."
       : "Settings reset before start.";
     handleFullReset(reason, false);
   };
 
   const handleDurationChange = (newDuration: number) => {
     setSessionDurationMinutes(newDuration);
-    if (!isSessionPrimed && !showTypingAffirmation) { // Only reset if no session is "active" or being primed
-        resetTimer(newDuration * 60);
-        setMotivationalMessage(MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]);
-        setLastQuoteSetTime(0);
-        setChatMessages([]);
-    }
   };
 
   const toggleSettings = () => {
     setShowSettings(prevShowSettings => {
         const nextShowSettings = !prevShowSettings;
-        if (nextShowSettings && document.fullscreenElement) { // If opening settings and in FS, exit FS
+        if (nextShowSettings && document.fullscreenElement && cardRef.current && document.fullscreenElement === cardRef.current) {
              document.exitFullscreen().catch(err => console.error("Error exiting fullscreen for settings:", err));
         } else if (!nextShowSettings && isSessionPrimed && !showTypingAffirmation && cardRef.current && !document.fullscreenElement && !isThemeViewActive ) {
-            // If closing settings and session should be active, try to re-enter FS
-            // This is more of a UX hint, the timer logic relies on actual FS state
             cardRef.current.requestFullscreen().catch(_ => {
-                 // User might deny, or it might fail. Timer logic will handle it.
-                 toast({ title: "Fullscreen Action", description: "Exited settings. Re-enter fullscreen to continue session.", variant: "default", duration: 7000 });
+                 setTimeout(() => {
+                    toast({ title: "Fullscreen Action", description: "Exited settings. Re-enter fullscreen to continue session.", variant: "default", duration: 7000 });
+                 }, 0);
             });
         }
         return nextShowSettings;
@@ -454,22 +459,26 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   const toggleAppFullscreen = () => {
     if (!cardRef.current) return;
-    if (!document.fullscreenElement) {
-      console.log("Manually requesting fullscreen via toggle button.");
+    if (!document.fullscreenElement || document.fullscreenElement !== cardRef.current) {
       cardRef.current.requestFullscreen().catch(_err => {
-        toast({ title: "Fullscreen Error", description: "Could not enter fullscreen mode.", variant: "destructive" });
+        setTimeout(() => {
+            toast({ title: "Fullscreen Error", description: "Could not enter fullscreen mode.", variant: "destructive" });
+        },0);
       });
     } else {
-      console.log("Manually exiting fullscreen via toggle button.");
       document.exitFullscreen().catch(_err => {
-        toast({ title: "Fullscreen Error", description: "Could not exit fullscreen mode.", variant: "destructive" });
+        setTimeout(() => {
+            toast({ title: "Fullscreen Error", description: "Could not exit fullscreen mode.", variant: "destructive" });
+        },0);
       });
     }
   };
 
   const handleSendMessage = async (messageText: string) => {
     if (!isSessionPrimed || showTypingAffirmation || !isInFullscreen || !isTabActive || isThemeViewActive ) {
-      toast({ title: "Chat Unavailable", description: "Chat is active after affirmation, when session is running, in fullscreen, tab is active, and not in immersive theme.", variant: "destructive" });
+      setTimeout(() => {
+        toast({ title: "Chat Unavailable", description: "Chat is active after affirmation, when session is running, in fullscreen, tab is active, and not in immersive theme.", variant: "destructive" });
+      }, 0);
       return;
     }
 
@@ -494,11 +503,13 @@ export default function FocusFlowApp(): React.JSX.Element {
       console.error("Failed to send chat message:", error);
       const errorBotMessage: ChatMessage = { id: `bot-error-${Date.now()}`, sender: 'bot', text: "Apologies, cognitive link to Gemini disrupted. Please retry." };
       setChatMessages(prev => [...prev, errorBotMessage]);
-      toast({
-        title: "Chat Transmission Error",
-        description: "Failed to get a response from the Focus Assistant.",
-        variant: "destructive",
-      });
+       setTimeout(() => {
+        toast({
+            title: "Chat Transmission Error",
+            description: "Failed to get a response from the Focus Assistant.",
+            variant: "destructive",
+        });
+       }, 0);
     } finally {
       setIsChatResponding(false);
     }
@@ -517,14 +528,18 @@ export default function FocusFlowApp(): React.JSX.Element {
           imageUrl: reader.result as string,
         };
         setCustomUploadedTheme(newCustomTheme);
-        toast({ title: 'Custom theme uploaded!', description: 'Select "My Theme" and ensure app is in fullscreen to enter this immersive environment.' });
+         setTimeout(() => {
+            toast({ title: 'Custom theme uploaded!', description: 'Select "My Theme" and ensure app is in fullscreen to enter this immersive environment.' });
+         }, 0);
       };
       reader.readAsDataURL(file);
     } else {
-      toast({ title: 'Invalid file', description: 'Please upload an image file (PNG, JPG, GIF, etc.).', variant: 'destructive' });
+       setTimeout(() => {
+        toast({ title: 'Invalid file', description: 'Please upload an image file (PNG, JPG, GIF, etc.).', variant: 'destructive' });
+       }, 0);
     }
     if (event.target) {
-      event.target.value = ""; // Reset file input
+      event.target.value = "";
     }
   };
 
@@ -537,7 +552,9 @@ export default function FocusFlowApp(): React.JSX.Element {
       setActiveQuizData(quiz);
     } catch (error) {
       console.error("Failed to generate topic quiz:", error);
-      toast({ title: "Quiz Error", description: "Could not generate the quiz. Please try again.", variant: "destructive" });
+      setTimeout(() => {
+        toast({ title: "Quiz Error", description: "Could not generate the quiz. Please try again.", variant: "destructive" });
+      },0);
     } finally {
       setIsGeneratingQuiz(false);
     }
@@ -551,7 +568,9 @@ export default function FocusFlowApp(): React.JSX.Element {
       setActiveQuizData(quiz);
     } catch (error) {
       console.error("Failed to generate notes quiz:", error);
-      toast({ title: "Quiz Error", description: "Could not generate the quiz from notes. Please try again.", variant: "destructive" });
+      setTimeout(() => {
+        toast({ title: "Quiz Error", description: "Could not generate the quiz from notes. Please try again.", variant: "destructive" });
+      }, 0);
     } finally {
       setIsGeneratingQuiz(false);
     }
@@ -559,7 +578,9 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   const handleQuizComplete = (answers: UserAnswer[]) => {
     setUserQuizAnswers(answers);
-    toast({ title: "Quiz Submitted!", description: "Check your results." });
+    setTimeout(() => {
+        toast({ title: "Quiz Submitted!", description: "Check your results." });
+    }, 0);
   };
 
   const handleCloseQuizDisplay = () => {
@@ -567,60 +588,17 @@ export default function FocusFlowApp(): React.JSX.Element {
     setUserQuizAnswers([]);
   };
 
-  const ThemeSelectorCard = ({ theme, onSelect }: { theme: ThemeOption; onSelect: (theme: ThemeOption) => void; }) => (
-    <Card
-        className="cursor-pointer hover:shadow-primary/50 transition-shadow duration-300 ease-in-out overflow-hidden bg-card/70 backdrop-blur-sm border-primary/30 group"
-        onClick={() => onSelect(theme)}
-    >
-        <div className="relative w-full h-32 sm:h-40">
-            {(theme.imageUrl.startsWith('data:') || theme.imageUrl.startsWith('http')) ? (
-                 <Image src={theme.imageUrl} alt={theme.name} layout="fill" objectFit="cover" />
-            ) : (
-                 <div className="w-full h-full object-cover bg-muted flex items-center justify-center">
-                    <ImageIcon className="w-12 h-12 text-muted-foreground" />
-                 </div>
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent group-hover:from-black/50 transition-colors"></div>
-        </div>
-        <CardHeader className="p-3">
-            <CardTitle className="flex items-center text-base sm:text-lg text-gradient-cyberpunk group-hover:text-primary transition-colors">
-                <theme.icon className="mr-2 h-4 w-4 sm:h-5 sm:w-5 text-primary group-hover:text-accent transition-colors" />
-                {theme.name}
-            </CardTitle>
-        </CardHeader>
-        <CardContent className="p-3 pt-0">
-            <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2">{theme.description}</p>
-        </CardContent>
-    </Card>
-  );
-
   const allDisplayableThemes = customUploadedTheme ? [...initialThemeOptions, customUploadedTheme] : initialThemeOptions;
   const currentThemeDetails = allDisplayableThemes.find(t => t.id === selectedThemeId);
 
-  // Conditions for rendering different UI states
   const showTypingAffirmationUI = showTypingAffirmation && isInFullscreen;
-  
-  // Logic for showing immersive view: session must be primed, theme active, theme selected, details available
-  const showImmersiveViewInsideCard = isSessionPrimed && !showTypingAffirmation && isThemeViewActive && selectedThemeId && selectedThemeImageUrl && currentThemeDetails;
-
-  // Logic for showing main focus UI (tools, timer, etc.)
-  const showMainFocusUI = isSessionPrimed && !showTypingAffirmation && !isThemeViewActive && !showSettings;
-  
-  // Logic for showing the initial "Activate Session" controls
+  const showImmersiveViewInsideCard = isSessionPrimed && isThemeViewActive && selectedThemeId && selectedThemeImageUrl && currentThemeDetails && isInFullscreen;
+  const showMainFocusUI = isSessionPrimed && !showTypingAffirmation && !isThemeViewActive && !showSettings && isInFullscreen;
   const showInitialControls = !isSessionPrimed && !showTypingAffirmation && !showSettings;
-  
-  // Logic for showing the theme selector cards (not inside immersive view, not settings, session primed)
-  const showImmersiveThemeSelector = isSessionPrimed && !showSettings && !isThemeViewActive && !showTypingAffirmation;
+  // Theme selector is visible if session primed, not in settings, not in immersive view, AND in fullscreen (user has to be in fullscreen to choose to immerse)
+  const showImmersiveThemeSelector = isSessionPrimed && !showSettings && !isThemeViewActive && !showTypingAffirmation && isInFullscreen;
 
 
-  console.log("Render states:", {isSessionPrimed, isInFullscreen, isThemeViewActive, selectedThemeId, selectedThemeImageUrl, currentThemeDetails, showTypingAffirmation, showSettings, showImmersiveViewInsideCard, showMainFocusUI});
-  if(showImmersiveViewInsideCard) {
-    console.log("Rendering ThemeEnvironmentView. Theme ID:", selectedThemeId, "Image URL:", selectedThemeImageUrl);
-  }
-
-
-  // This is the stray text that was causing the error. It has been removed.
-  // child however before while play not early
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-2 sm:p-4 selection:bg-primary/30 selection:text-primary">
       <Card
@@ -632,7 +610,6 @@ export default function FocusFlowApp(): React.JSX.Element {
         )}
       >
         {showImmersiveViewInsideCard && currentThemeDetails && selectedThemeImageUrl ? (
-            // Render ThemeEnvironmentView as the *only* child of Card when active
             <ThemeEnvironmentView
                 themeName={currentThemeDetails.name}
                 backgroundImageUrl={selectedThemeImageUrl}
@@ -640,38 +617,42 @@ export default function FocusFlowApp(): React.JSX.Element {
                 onExit={handleExitImmersiveTheme}
             />
         ) : (
-          // Render normal Card content (header, main content, footer)
           <>
-            <CardHeader className={cn("bg-transparent flex flex-row justify-between items-center p-4 border-b border-primary/20",
-                isInFullscreen && !isThemeViewActive && "sticky top-0 z-[51] flex-shrink-0 backdrop-blur-sm bg-background-deep-space-end/50"
-            )}>
-                <CardTitle className="text-3xl font-black tracking-wider text-gradient-cyberpunk">
-                FocusFlow
-                </CardTitle>
-                <div className="flex items-center space-x-2">
-                <Button variant="ghost" size="icon" onClick={toggleAppFullscreen} aria-label={isInFullscreen ? "Exit fullscreen" : "Enter fullscreen"} className="text-primary hover:bg-primary/10">
-                    {isInFullscreen ? <MinimizeIcon className="h-6 w-6" /> : <MaximizeIcon className="h-6 w-6" />}
-                </Button>
-                <Button variant="ghost" size="icon" onClick={toggleSettings} aria-label={showSettings ? "Close settings" : "Open settings"} className="text-primary hover:bg-primary/10">
-                    {showSettings ? <XIcon className="h-6 w-6" /> : <SettingsIcon className="h-6 w-6" />}
-                </Button>
-                </div>
-            </CardHeader>
+            { /* Header: Always show if not in affirmation or immersive view */ }
+            { (!showTypingAffirmationUI) && (
+                <CardHeader className={cn("bg-transparent flex flex-row justify-between items-center p-4 border-b border-primary/20",
+                    isInFullscreen && "sticky top-0 z-[51] flex-shrink-0 backdrop-blur-sm bg-background-deep-space-end/50"
+                )}>
+                    <CardTitle className="text-3xl font-black tracking-wider text-gradient-cyberpunk">
+                    FocusFlow
+                    </CardTitle>
+                    <div className="flex items-center space-x-2">
+                    <Button variant="ghost" size="icon" onClick={toggleAppFullscreen} aria-label={isInFullscreen ? "Exit fullscreen" : "Enter fullscreen"} className="text-primary hover:bg-primary/10">
+                        {isInFullscreen ? <MinimizeIcon className="h-6 w-6" /> : <MaximizeIcon className="h-6 w-6" />}
+                    </Button>
+                    <Button variant="ghost" size="icon" onClick={toggleSettings} aria-label={showSettings ? "Close settings" : "Open settings"} className="text-primary hover:bg-primary/10">
+                        {showSettings ? <XIcon className="h-6 w-6" /> : <SettingsIcon className="h-6 w-6" />}
+                    </Button>
+                    </div>
+                </CardHeader>
+            )}
 
             {showTypingAffirmationUI ? (
                 <div className="flex flex-col items-center justify-center flex-grow p-4">
                   <TypingAffirmation onAffirmationComplete={handleAffirmationComplete} />
                 </div>
             ) : showSettings ? (
-                <SessionConfiguration
-                    sessionDurationMinutes={sessionDurationMinutes}
-                    onDurationChange={handleDurationChange}
-                    disabled={(isSessionPrimed || showTypingAffirmation) && (isActive || isPaused)} // Disable if session active or in affirmation
+                 <CardContent className={cn("flex-grow overflow-y-auto min-h-0 p-4 pt-2 md:p-6 md:pt-2", isInFullscreen && "flex-grow")}>
+                    <SessionConfiguration
+                        sessionDurationMinutes={sessionDurationMinutes}
+                        onDurationChange={handleDurationChange}
+                        disabled={(isSessionPrimed || showTypingAffirmation) && (isActive || isPaused)}
                     />
+                 </CardContent>
             ) : showMainFocusUI ? (
-                <> {/* Main Focus UI - only if session primed, not typing, not theme view, not settings */}
+                <>
                     <CardContent className={cn("space-y-4 md:space-y-6 p-4 pt-2 md:p-6 md:pt-2",
-                        isInFullscreen && "flex-grow overflow-y-auto min-h-0" // Only scrollable if FS
+                        isInFullscreen && "flex-grow overflow-y-auto min-h-0"
                     )}>
                         <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
                         {timerStatusMessage && (
@@ -717,7 +698,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                             <PdfViewer key={`pdf-${resetSignal}`} />
                         </div>
 
-                        {showImmersiveThemeSelector && isInFullscreen && ( // Show selector only if session primed AND in fullscreen
+                        {showImmersiveThemeSelector && (
                         <div className="mt-6 p-4 border-t border-primary/20">
                             <h3 className="text-lg font-semibold text-center text-primary mb-3">
                              ✨ Enter Immersive Environment
@@ -727,7 +708,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                                     <ThemeSelectorCard
                                         key={theme.id}
                                         theme={theme}
-                                        onSelect={handleEnterImmersiveTheme}
+                                        onSelect={() => handleEnterImmersiveTheme(theme)}
                                     />
                                 ))}
                             </div>
@@ -757,22 +738,22 @@ export default function FocusFlowApp(): React.JSX.Element {
                         )}
                     </CardContent>
                     <CardFooter className={cn("bg-transparent p-3 border-t border-primary/20",
-                        isInFullscreen && !isThemeViewActive && "sticky bottom-0 z-[51] flex-shrink-0 backdrop-blur-sm bg-background-deep-space-end/50"
+                        isInFullscreen && "sticky bottom-0 z-[51] flex-shrink-0 backdrop-blur-sm bg-background-deep-space-end/50"
                     )}>
                         <p className="text-xs text-muted-foreground text-center w-full">
                         {timerStatusMessage ? timerStatusMessage :
-                        (isSessionPrimed && !showTypingAffirmation && !isTabActive && isActive && !isPaused ? "Warning: Tab lost focus. Timer active!" :
+                        (isSessionPrimed && !showTypingAffirmation && !isTabActive && isActive && !isPaused && !isThemeViewActive ? "Warning: Tab lost focus. Timer active!" :
                         (isSessionPrimed && !showTypingAffirmation && !isActive && !isPaused && !isThemeViewActive && !isInFullscreen ? "Activate session & enter fullscreen." :
-                        (isSessionPrimed && !showTypingAffirmation && !isActive && !isPaused && !isThemeViewActive && isInFullscreen ? "System primed. Focus." : // Changed message
+                        (isSessionPrimed && !showTypingAffirmation && !isActive && !isPaused && !isThemeViewActive && isInFullscreen ? "System primed. Focus." :
                         (isSessionPrimed && !showTypingAffirmation && !isActive && !isPaused && isThemeViewActive ? "Immersive theme active. Focus." :
                         (isTabActive || (!isSessionPrimed && !showTypingAffirmation)) ? "Initialize neural enhancement protocol." : "System nominal. Awaiting input.")))))}
                         {selectedThemeId && !isThemeViewActive && currentThemeDetails && ` Ambient Hint: ${currentThemeDetails.name}`}
                         </p>
                     </CardFooter>
                 </>
-            ) : ( // Fallback: Initial state (not session primed, not typing, not settings)
+            ) : (
                 <CardContent className={cn("space-y-4 md:space-y-6 p-4 pt-2 md:p-6 md:pt-2 flex flex-col items-center justify-center min-h-[300px]",
-                    isInFullscreen && "flex-grow overflow-y-auto min-h-0" // Allow scrolling if initial controls somehow overflow FS
+                    isInFullscreen && "flex-grow"
                     )}>
                         <SessionControls
                         isSessionPrimed={isSessionPrimed}
@@ -802,9 +783,40 @@ export default function FocusFlowApp(): React.JSX.Element {
           onQuizComplete={handleQuizComplete}
           onCancel={handleCloseQuizDisplay}
           isLoading={isGeneratingQuiz}
+          userAnswers={userQuizAnswers}
         />
       )}
     </div>
   );
 }
+
+interface ThemeSelectorCardProps {
+  theme: ThemeOption;
+  onSelect: () => void;
+}
+
+const ThemeSelectorCard = ({ theme, onSelect }: ThemeSelectorCardProps) => (
+  <Card
+      className="cursor-pointer hover:shadow-primary/50 transition-shadow duration-300 ease-in-out overflow-hidden bg-card/70 backdrop-blur-sm border-primary/30 group"
+      onClick={onSelect}
+  >
+      <div className="relative w-full h-32 sm:h-40">
+          {theme.imageUrl.startsWith('data:') ? (
+              <img src={theme.imageUrl} alt={theme.name} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+          ) : (
+               <Image src={theme.imageUrl} alt={theme.name} layout="fill" objectFit="cover" className="transition-transform duration-300 group-hover:scale-105" />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent group-hover:from-black/50 transition-colors"></div>
+      </div>
+      <CardHeader className="p-3">
+          <CardTitle className="flex items-center text-base sm:text-lg text-gradient-cyberpunk group-hover:text-primary transition-colors">
+              <theme.icon className="mr-2 h-4 w-4 sm:h-5 sm:w-5 text-primary group-hover:text-accent transition-colors" />
+              {theme.name}
+          </CardTitle>
+      </CardHeader>
+      <CardContent className="p-3 pt-0">
+          <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2">{theme.description}</p>
+      </CardContent>
+  </Card>
+);
 
