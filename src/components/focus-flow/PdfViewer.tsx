@@ -1,8 +1,6 @@
-
 'use client';
 
 import type React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { FileTextIcon } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
@@ -36,8 +34,8 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
     const file = event.target.files?.[0];
     if (file) {
       if (file.type === "application/pdf") {
-        if (pdfUrl) {
-          URL.revokeObjectURL(pdfUrl); // Clean up previous object URL before setting new one
+        if (pdfUrl) { // Revoke previous URL if one exists
+          URL.revokeObjectURL(pdfUrl);
         }
         const objectUrl = URL.createObjectURL(file);
         setPdfUrl(objectUrl);
@@ -47,7 +45,7 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
           description: `${file.name} is ready to view.`,
         });
       } else {
-        if (pdfUrl) {
+        if (pdfUrl) { // Revoke if switching from a valid PDF to an invalid file
           URL.revokeObjectURL(pdfUrl);
           setPdfUrl(null);
         }
@@ -59,10 +57,10 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
           variant: 'destructive',
         });
         if (event.target) {
-           event.target.value = "";
+           event.target.value = ""; // Clear file input on error
         }
       }
-    } else {
+    } else { // No file selected (e.g., user cancelled file dialog)
         if (pdfUrl) {
           URL.revokeObjectURL(pdfUrl);
           setPdfUrl(null);
@@ -70,55 +68,54 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
     }
   };
 
-  // Cleanup object URL on component unmount or when pdfUrl changes before a new one is set.
+  // Cleanup object URL on component unmount or when pdfUrl changes (e.g. set to null)
   useEffect(() => {
-    const currentPdfUrlForCleanup = pdfUrl;
+    const currentPdfUrlForCleanup = pdfUrl; // Capture current value for cleanup
     return () => {
       if (currentPdfUrlForCleanup && currentPdfUrlForCleanup.startsWith('blob:')) {
         URL.revokeObjectURL(currentPdfUrlForCleanup);
       }
     };
-  }, [pdfUrl]);
+  }, [pdfUrl]); // Rerun specifically when pdfUrl changes
 
 
   return (
-    <Card className="shadow-md rounded-lg">
-      <CardHeader className="pb-3 flex flex-row items-center justify-between">
-        <CardTitle className="flex items-center text-xl font-medium text-primary">
+    <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 pt-3 space-y-3"> {/* Styled like a card content area */}
+      <div className="flex flex-row items-center justify-between pb-2"> {/* Mimic CardHeader structure */}
+        <h3 className="flex items-center text-xl font-semibold leading-none tracking-tight text-primary">
           <FileTextIcon className="mr-2 h-5 w-5" />
           View PDF
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <Input
-          ref={fileInputRef}
-          type="file"
-          accept="application/pdf"
-          onChange={handleFileChange}
-          className="text-sm"
-          aria-label="Upload PDF file"
-        />
-        {fileError && <p className="text-sm text-destructive">{fileError}</p>}
-        
-        {/* Container for the iframe - Explicit height applied */}
-        <div className="mt-4 border rounded-md bg-muted w-full h-[500px]">
-          {pdfUrl ? (
-            <iframe
-              key={pdfUrl} // Force re-render on URL change
-              src={pdfUrl}
-              title="PDF Viewer"
-              type="application/pdf" // Explicitly set type
-              className="w-full h-full block border-0" // Fill the explicitly sized parent
-            >
-              <p>Your browser does not support embedded PDFs. You can download the PDF <a href={pdfUrl} download>here</a>.</p>
-            </iframe>
-          ) : (
-            <div className="flex items-center justify-center h-full bg-muted/50 p-4">
-              <p className="text-muted-foreground text-center">Upload a PDF to view. Its content will appear here.</p>
-            </div>
-          )}
-        </div>
-      </CardContent>
-    </Card>
+        </h3>
+      </div>
+      
+      <Input
+        ref={fileInputRef}
+        type="file"
+        accept="application/pdf"
+        onChange={handleFileChange}
+        className="text-sm"
+        aria-label="Upload PDF file"
+      />
+      {fileError && <p className="text-sm text-destructive">{fileError}</p>}
+      
+      {/* Container for the iframe with explicit fixed height */}
+      <div className="mt-2 border rounded-md bg-muted w-full h-[500px]"> 
+        {pdfUrl ? (
+          <iframe
+            key={pdfUrl} // Force re-render on URL change
+            src={pdfUrl}
+            title="PDF Viewer"
+            type="application/pdf" // Explicitly set type
+            className="w-full h-full block border-0" // Fills the 500px container
+          >
+            <p>Your browser does not support embedded PDFs. You can download the PDF <a href={pdfUrl} download>here</a>.</p>
+          </iframe>
+        ) : (
+          <div className="flex items-center justify-center h-full bg-muted/50 p-4">
+            <p className="text-muted-foreground text-center">Upload a PDF to view. Its content will appear here.</p>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
