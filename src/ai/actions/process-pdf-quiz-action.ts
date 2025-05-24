@@ -37,14 +37,14 @@ export async function processPdfAndGenerateQuiz(input: ProcessPdfQuizInput): Pro
         {
           inputConfig: {
             mimeType: 'application/pdf',
-            content: pdfBase64Data,
+            content: pdfBase64Data, // Base64 string of the PDF content
           },
           features: [
             {
               type: 'DOCUMENT_TEXT_DETECTION',
             },
           ],
-          // Optional: Add pages to process if PDF is very large, e.g., pages: [1, 2, 3]
+          // Optional: Specify page ranges if needed, e.g. pages: [1, 2, 3, 4, 5]
         },
       ],
     };
@@ -53,23 +53,28 @@ export async function processPdfAndGenerateQuiz(input: ProcessPdfQuizInput): Pro
       headers: { 'Content-Type': 'application/json' },
     });
     
-    // According to Vision API docs, for PDF processing, responses are paginated.
-    // We need to aggregate text from all pages.
+    // Correctly parse the response for files:annotate with PDFs
+    // The main 'responses' array contains one AnnotateFileResponse for each file in the request.
+    // Each AnnotateFileResponse then contains a 'responses' array of AnnotateImageResponse, one for each page.
     if (visionResponse.data.responses && visionResponse.data.responses.length > 0) {
-        visionResponse.data.responses.forEach((response: any) => {
-            if (response.fullTextAnnotation && response.fullTextAnnotation.text) {
-                 extractedText += response.fullTextAnnotation.text + "\n";
-            } else if (response.textAnnotations && response.textAnnotations.length > 0) {
-                // Fallback for older textAnnotations structure if fullTextAnnotation is not present for some reason
-                extractedText += response.textAnnotations[0].description + "\n";
-            }
+      const fileResponse = visionResponse.data.responses[0]; // Assuming one PDF file was sent in the batch
+      if (fileResponse.responses && fileResponse.responses.length > 0) {
+        fileResponse.responses.forEach((pageResponse: any) => { // Iterate through each page's AnnotateImageResponse
+          if (pageResponse.fullTextAnnotation && pageResponse.fullTextAnnotation.text) {
+            extractedText += pageResponse.fullTextAnnotation.text + "\n"; // Append text from each page
+          }
         });
+      } else if (fileResponse.error) {
+        // Handle error specific to this file processing
+        console.error('Error in Vision API file response:', fileResponse.error.message);
+        throw new Error(`Cloud Vision API error for file: ${fileResponse.error.message}`);
+      }
     }
 
 
     if (!extractedText.trim()) {
-        console.warn('Cloud Vision API did not return any text from the PDF.');
-      throw new Error('No text could be extracted from the PDF. The PDF might be image-based without machine-readable text, or empty.');
+      console.warn('Cloud Vision API did not return any text from the PDF.');
+      throw new Error('No text could be extracted from the PDF. The PDF might be image-based without machine-readable text, or empty, or an API error occurred.');
     }
     console.log(`Extracted ${extractedText.length} characters from PDF.`);
 
