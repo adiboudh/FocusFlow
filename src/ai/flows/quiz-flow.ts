@@ -68,6 +68,7 @@ For ALL questions:
 2.  You MUST provide exactly 4 distinct multiple-choice options.
 3.  The 'correctAnswer' MUST be one of these 4 options. Ensure the text of the correct answer exactly matches one of the options.
 4.  Ensure questions are clear, unambiguous, and test understanding of the provided content.
+5.  All questions must be different from each other, with distinct meaning and sense, and not directly related to each other.
 
 Also, provide a suitable 'quizTitle' for this set of questions.
 Return the output in the specified JSON format matching the required schema.
