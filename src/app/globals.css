@@ -4,93 +4,101 @@
 @tailwind utilities;
 
 body {
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif; /* Ensure Geist is primary */
-  background: hsl(var(--background)); /* Solid very dark background */
+  font-family: var(--font-orbitron), monospace; /* Changed to Orbitron */
+  background: radial-gradient(ellipse at center, hsl(var(--background-deep-space-start)) 0%, hsl(var(--background-deep-space-end)) 100%);
+  color: hsl(var(--foreground));
+  overflow-x: hidden; /* Prevent horizontal scroll with potential wide elements */
   min-height: 100vh;
 }
 
 @layer base {
   :root {
-    /* Deep Dark "22nd Century" Theme */
-    --background: 220 20% 5%; /* Very dark, slightly cool black */
-    --foreground: 220 15% 90%; /* Light grey/off-white */
+    /* Futuristic "22nd Century" Theme - Inspired by user's CSS */
+    --background-deep-space-start: 260 100% 4%; /* #0a0015 */
+    --background-deep-space-end: 0 0% 1%;     /* #000005 */
+    
+    --background: 260 100% 3%; /* Deep dark base for components if not transparent */
+    --foreground: 180 20% 85%; /* Lighter cyan/off-white for text */
 
-    --card: 220 20% 10%; /* Dark card, slightly lighter than bg */
-    --card-foreground: 220 15% 90%;
+    --card: 260 70% 8%; /* Dark card, slightly lighter than bg, with a hint of purple */
+    --card-foreground: 180 25% 90%;
 
-    --popover: 220 20% 8%; /* Dark popover */
-    --popover-foreground: 220 15% 90%;
+    --popover: 260 70% 6%; /* Dark popover */
+    --popover-foreground: 180 25% 90%;
 
-    --primary: 190 90% 50%; /* Bright, futuristic cyan/teal */
-    --primary-foreground: 220 20% 10%; /* Dark text on primary for contrast */
+    --primary: 180 100% 50%; /* Bright Cyan (#00ffff) */
+    --primary-foreground: 260 100% 5%; /* Dark text on primary for contrast */
 
-    --secondary: 220 20% 15%; /* Darker secondary elements */
-    --secondary-foreground: 190 80% 70%; /* Lighter cyan/teal for text on secondary */
+    --secondary: 260 60% 15%; /* Darker purple secondary elements */
+    --secondary-foreground: 180 80% 70%; /* Lighter cyan for text on secondary */
 
-    --muted: 220 20% 12%; /* Dark muted */
-    --muted-foreground: 220 15% 60%; /* Muted text */
+    --muted: 260 50% 12%; /* Dark muted */
+    --muted-foreground: 180 15% 60%; /* Muted text */
 
-    --accent: 270 90% 65%; /* Vibrant futuristic purple/violet */
-    --accent-foreground: 220 15% 95%; /* Very light text on accent */
+    --accent: 300 100% 50%; /* Vibrant Magenta (#ff00ff) */
+    --accent-foreground: 0 0% 100%; /* White text on accent for contrast */
 
-    --destructive: 0 70% 50%; /* Retain a clear destructive color */
+    --destructive: 0 80% 55%; /* Retain a clear destructive color, slightly brighter */
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 20% 20%; /* Subtle border */
-    --input: 220 20% 15%; /* Dark input background */
-    --ring: 190 90% 55%; /* Cyan/teal for focus rings */
+    --border: 180 60% 30%; /* Cyan-tinted border */
+    --input: 260 60% 12%; /* Dark input background */
+    --ring: 180 100% 55%; /* Cyan for focus rings */
 
-    --radius: 0.6rem; /* Slightly sharper radius for a more modern feel */
+    --radius: 0.75rem; /* Slightly more pronounced radius for a modern feel */
 
-    --chart-1: 190 80% 50%;
-    --chart-2: 270 80% 60%;
-    --chart-3: 10 80% 55%;
-    --chart-4: 45 80% 55%;
-    --chart-5: 120 60% 50%;
+    --chart-1: 180 80% 50%;
+    --chart-2: 300 80% 60%;
+    --chart-3: 210 80% 55%;
+    --chart-4: 330 80% 55%;
+    --chart-5: 270 60% 50%;
 
-    --sidebar-background: 220 20% 7%;
-    --sidebar-foreground: 220 15% 85%;
-    --sidebar-primary: 190 90% 50%;
-    --sidebar-primary-foreground: 220 20% 10%;
-    --sidebar-accent: 220 20% 12%;
-    --sidebar-accent-foreground: 190 80% 70%;
-    --sidebar-border: 220 20% 18%;
-    --sidebar-ring: 190 90% 55%;
+    /* Sidebar specific vars - can be same as main for this theme */
+    --sidebar-background: 260 80% 5%;
+    --sidebar-foreground: 180 20% 85%;
+    --sidebar-primary: 180 100% 50%;
+    --sidebar-primary-foreground: 260 100% 5%;
+    --sidebar-accent: 260 60% 15%;
+    --sidebar-accent-foreground: 180 80% 70%;
+    --sidebar-border: 180 50% 15%;
+    --sidebar-ring: 180 100% 55%;
   }
 
-  .dark { /* Ensuring .dark mode uses the new dark theme variables as default */
-    --background: 220 20% 5%;
-    --foreground: 220 15% 90%;
-    --card: 220 20% 10%;
-    --card-foreground: 220 15% 90%;
-    --popover: 220 20% 8%;
-    --popover-foreground: 220 15% 90%;
-    --primary: 190 90% 50%;
-    --primary-foreground: 220 20% 10%;
-    --secondary: 220 20% 15%;
-    --secondary-foreground: 190 80% 70%;
-    --muted: 220 20% 12%;
-    --muted-foreground: 220 15% 60%;
-    --accent: 270 90% 65%;
-    --accent-foreground: 220 15% 95%;
-    --destructive: 0 70% 50%;
+  .dark { /* Ensuring .dark mode uses the new theme variables as default */
+    --background-deep-space-start: 260 100% 4%;
+    --background-deep-space-end: 0 0% 1%;
+    --background: 260 100% 3%;
+    --foreground: 180 20% 85%;
+    --card: 260 70% 8%;
+    --card-foreground: 180 25% 90%;
+    --popover: 260 70% 6%;
+    --popover-foreground: 180 25% 90%;
+    --primary: 180 100% 50%;
+    --primary-foreground: 260 100% 5%;
+    --secondary: 260 60% 15%;
+    --secondary-foreground: 180 80% 70%;
+    --muted: 260 50% 12%;
+    --muted-foreground: 180 15% 60%;
+    --accent: 300 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 80% 55%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 20% 20%;
-    --input: 220 20% 15%;
-    --ring: 190 90% 55%;
-    --chart-1: 190 80% 50%;
-    --chart-2: 270 80% 60%;
-    --chart-3: 10 80% 55%;
-    --chart-4: 45 80% 55%;
-    --chart-5: 120 60% 50%;
-    --sidebar-background: 220 20% 7%;
-    --sidebar-foreground: 220 15% 85%;
-    --sidebar-primary: 190 90% 50%;
-    --sidebar-primary-foreground: 220 20% 10%;
-    --sidebar-accent: 220 20% 12%;
-    --sidebar-accent-foreground: 190 80% 70%;
-    --sidebar-border: 220 20% 18%;
-    --sidebar-ring: 190 90% 55%;
+    --border: 180 60% 30%;
+    --input: 260 60% 12%;
+    --ring: 180 100% 55%;
+    --chart-1: 180 80% 50%;
+    --chart-2: 300 80% 60%;
+    --chart-3: 210 80% 55%;
+    --chart-4: 330 80% 55%;
+    --chart-5: 270 60% 50%;
+    --sidebar-background: 260 80% 5%;
+    --sidebar-foreground: 180 20% 85%;
+    --sidebar-primary: 180 100% 50%;
+    --sidebar-primary-foreground: 260 100% 5%;
+    --sidebar-accent: 260 60% 15%;
+    --sidebar-accent-foreground: 180 80% 70%;
+    --sidebar-border: 180 50% 15%;
+    --sidebar-ring: 180 100% 55%;
   }
 }
 
@@ -100,6 +108,27 @@ body {
   }
   body {
     @apply text-foreground;
-    /* background is set directly on body tag now */
+  }
+}
+
+@layer utilities {
+  .hologram-shadow {
+    box-shadow: 
+      0 0 30px hsla(var(--primary), 0.2),
+      inset 0 0 30px hsla(var(--accent), 0.1);
+    animation: hologram-pulse 3s infinite ease-in-out;
+  }
+
+  @keyframes hologram-pulse {
+      0%, 100% { 
+          box-shadow: 
+              0 0 30px hsla(var(--primary), 0.2),
+              inset 0 0 30px hsla(var(--accent), 0.1);
+      }
+      50% { 
+          box-shadow: 
+              0 0 50px hsla(var(--primary), 0.4),
+              inset 0 0 50px hsla(var(--accent), 0.2);
+      }
   }
 }

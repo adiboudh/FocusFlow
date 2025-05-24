@@ -1,20 +1,16 @@
 import type {Metadata} from 'next';
-import {Geist, Geist_Mono} from 'next/font/google';
+import { Orbitron } from 'next/font/google'; // Changed from Geist
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const orbitron = Orbitron({
+  variable: '--font-orbitron',
   subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+  weight: ['400', '700', '900'], // Added weights based on user CSS
 });
 
 export const metadata: Metadata = {
-  title: 'FocusFlow',
+  title: 'FocusFlow - Neural Enhancement Suite', // Updated title
   description: 'Enhance your productivity with FocusFlow.',
 };
 
@@ -25,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className={`${orbitron.variable} antialiased`}>
         {children}
         <Toaster />
       </body>
