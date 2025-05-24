@@ -1,33 +1,103 @@
 
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
-import { LightbulbIcon, BrainIcon } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Slider } from '@/components/ui/slider';
+import { BrainIcon, FileTextIcon, Loader2, UploadCloudIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import type { QuizOutput } from '@/ai/flows/quiz-flow'; // For onQuizGenerated prop type
+import { processPdfAndGenerateQuiz } from '@/ai/actions/process-pdf-quiz-action';
 
-interface NotesQuizGeneratorProps {
-  onGenerateQuiz: (notes: string, difficulty: 'easy' | 'medium' | 'hard') => void;
-  isGenerating: boolean;
+
+interface PdfQuizGeneratorProps {
+  onQuizGenerated: (quizData: QuizOutput) => void;
+  // isGenerating prop can be managed internally or passed if parent needs to know
 }
 
-export function NotesQuizGenerator({ onGenerateQuiz, isGenerating }: NotesQuizGeneratorProps) {
-  const [notes, setNotes] = useState('');
+export function NotesQuizGenerator({ onQuizGenerated }: PdfQuizGeneratorProps) {
+  const [pdfFile, setPdfFile] = useState<File | null>(null);
+  const [pdfBase64Data, setPdfBase64Data] = useState<string | null>(null);
+  const [selectedPdfName, setSelectedPdfName] = useState<string | null>(null);
+  const [numQuestions, setNumQuestions] = useState(5);
   const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard'>('medium');
+  const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleSubmit = () => {
-    if (!notes.trim()) {
+  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      if (file.type === 'application/pdf') {
+        setSelectedPdfName(file.name);
+        setPdfFile(file); // Store the file object
+        
+        // Convert file to base64
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const result = reader.result as string;
+          // The result is a data URL: "data:application/pdf;base64,JVBERi0xLjQKJ..."
+          // We need to extract just the base64 part.
+          const base64String = result.split(',')[1];
+          if (!base64String) {
+            toast({ title: 'Error reading PDF', description: 'Could not extract base64 data from the file.', variant: 'destructive' });
+            setPdfBase64Data(null);
+            setSelectedPdfName(null);
+            setPdfFile(null);
+            if(fileInputRef.current) fileInputRef.current.value = "";
+            return;
+          }
+          setPdfBase64Data(base64String);
+        };
+        reader.onerror = () => {
+            toast({ title: 'Error reading PDF', description: 'Failed to read the selected PDF file.', variant: 'destructive' });
+            setPdfBase64Data(null);
+            setSelectedPdfName(null);
+            setPdfFile(null);
+             if(fileInputRef.current) fileInputRef.current.value = "";
+        };
+        reader.readAsDataURL(file);
+
+      } else {
+        toast({ title: 'Invalid File Type', description: 'Please select a PDF file.', variant: 'destructive' });
+        setPdfFile(null);
+        setPdfBase64Data(null);
+        setSelectedPdfName(null);
+        if (fileInputRef.current) fileInputRef.current.value = "";
+      }
+    }
+  };
+
+  const handleSubmit = async () => {
+    if (!pdfBase64Data) {
       toast({
-        title: 'Notes Required',
-        description: 'Please enter some notes to generate a quiz.',
+        title: 'PDF Required',
+        description: 'Please select a PDF file to generate a quiz.',
         variant: 'destructive',
       });
       return;
     }
-    onGenerateQuiz(notes, difficulty);
+    setIsGenerating(true);
+    try {
+      const quizData = await processPdfAndGenerateQuiz({ pdfBase64Data, numQuestions, difficulty });
+      onQuizGenerated(quizData);
+       toast({
+        title: 'Quiz Generated!',
+        description: `Your quiz on "${selectedPdfName}" is ready.`,
+      });
+    } catch (error: any) {
+      console.error("Failed to generate PDF quiz:", error);
+      toast({
+        title: 'Quiz Generation Failed',
+        description: error.message || 'Could not generate the quiz from the PDF.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   return (
@@ -35,20 +105,56 @@ export function NotesQuizGenerator({ onGenerateQuiz, isGenerating }: NotesQuizGe
       <CardHeader>
         <CardTitle className="flex items-center text-xl font-medium text-gradient-cyberpunk">
           <BrainIcon className="mr-2 h-6 w-6 text-primary" />
-          Quiz Engine: Assimilate Knowledge
+          PDF Quiz Engine: Analyze & Assimilate
         </CardTitle>
         <CardDescription className="text-foreground/80">
-          Input your study notes or text material below. The AI will generate a 5-question quiz to test your comprehension.
+          Upload a PDF document. The AI will extract its content and generate a quiz to test your comprehension.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <Textarea
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-          placeholder="Paste your notes here... The more detailed, the better the quiz!"
-          className="min-h-[150px] text-base bg-input/50 border-primary/30 focus:border-primary"
-          disabled={isGenerating}
-        />
+      <CardContent className="space-y-6">
+        <div>
+          <Label htmlFor="pdf-upload" className="text-base mb-2 block text-primary">
+            <FileTextIcon className="inline mr-2 h-5 w-5" />
+            Upload PDF Document
+          </Label>
+          <div className="relative">
+             <Input
+                ref={fileInputRef}
+                id="pdf-upload"
+                type="file"
+                accept="application/pdf"
+                onChange={handleFileChange}
+                className="hidden" 
+                disabled={isGenerating}
+            />
+            <Button asChild variant="outline" className="w-full btn-light-sweep border-primary/40 hover:bg-primary/10 hover:text-primary">
+                <label htmlFor="pdf-upload" className="cursor-pointer flex items-center justify-center">
+                    <UploadCloudIcon className="mr-2 h-4 w-4" /> {selectedPdfName ? `Selected: ${selectedPdfName.substring(0,30)}${selectedPdfName.length > 30 ? '...' : ''}` : "Select PDF File"}
+                </label>
+            </Button>
+          </div>
+
+          {selectedPdfName && !pdfBase64Data && !isGenerating && (
+            <p className="text-xs text-yellow-400 mt-1">Processing PDF... please wait.</p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="num-questions" className="text-base text-primary">
+            Number of Questions: <span className="font-bold text-accent">{numQuestions}</span>
+          </Label>
+          <Slider
+            id="num-questions"
+            min={5}
+            max={10}
+            step={1}
+            value={[numQuestions]}
+            onValueChange={(value) => setNumQuestions(value[0])}
+            disabled={isGenerating}
+            className="my-3"
+          />
+        </div>
+        
         <div className="flex items-center space-x-3">
           <span className="text-sm font-medium text-muted-foreground">Difficulty:</span>
           {(['easy', 'medium', 'hard'] as const).map((level) => (
@@ -64,12 +170,13 @@ export function NotesQuizGenerator({ onGenerateQuiz, isGenerating }: NotesQuizGe
             </Button>
           ))}
         </div>
+
       </CardContent>
       <CardFooter>
         <Button
           onClick={handleSubmit}
           className="w-full btn-light-sweep text-lg py-3"
-          disabled={isGenerating || !notes.trim()}
+          disabled={isGenerating || !pdfBase64Data}
         >
           {isGenerating ? (
             <>
@@ -77,7 +184,7 @@ export function NotesQuizGenerator({ onGenerateQuiz, isGenerating }: NotesQuizGe
             </>
           ) : (
             <>
-              <LightbulbIcon className="mr-2 h-5 w-5" /> Generate Recall Quiz
+              <BrainIcon className="mr-2 h-5 w-5" /> Generate Quiz from PDF
             </>
           )}
         </Button>
@@ -85,6 +192,3 @@ export function NotesQuizGenerator({ onGenerateQuiz, isGenerating }: NotesQuizGe
     </Card>
   );
 }
-
-// Need to add Loader2 to lucide imports if not already available globally
-import { Loader2 } from 'lucide-react';
