@@ -31,7 +31,7 @@ export async function processPdfAndGenerateQuiz(input: ProcessPdfQuizInput): Pro
 
   try {
     console.log('Sending PDF to Google Cloud Vision API (files:annotate) for text extraction...');
-    console.log(`PDF base64 data length: ${pdfBase64Data.length}`);
+    // console.log(`PDF base64 data length: ${pdfBase64Data.length}`); // Avoid logging potentially large data
     const visionApiUrl = `https://vision.googleapis.com/v1/files:annotate?key=${visionApiKey}`;
     
     const requestBody = {
@@ -46,6 +46,8 @@ export async function processPdfAndGenerateQuiz(input: ProcessPdfQuizInput): Pro
               type: 'DOCUMENT_TEXT_DETECTION',
             },
           ],
+          // It's good practice to limit pages if not needed, but Vision API handles full docs.
+          // Consider adding `pages: [1, 2, 3, 4, 5]` or similar if you want to limit processed pages for cost/performance.
         },
       ],
     };
@@ -55,45 +57,43 @@ export async function processPdfAndGenerateQuiz(input: ProcessPdfQuizInput): Pro
     });
     
     console.log('Vision API response status:', visionResponse.status);
-    // console.log('Vision API response data:', JSON.stringify(visionResponse.data, null, 2)); // Full response for debugging
+    // console.log('Vision API response data:', JSON.stringify(visionResponse.data, null, 2)); // Full response for debugging, can be very large
 
     if (visionResponse.data && visionResponse.data.responses && visionResponse.data.responses.length > 0) {
       const fileResponse = visionResponse.data.responses[0]; 
       
       if (fileResponse.error) {
-        console.error('Error in Vision API file response:', fileResponse.error.message, JSON.stringify(fileResponse.error.details));
+        console.error('Error in Vision API file response:', fileResponse.error.message, JSON.stringify(fileResponse.error.details || {}));
         throw new Error(`Cloud Vision API error for file: ${fileResponse.error.message}`);
       }
 
+      // The 'responses' field within AnnotateFileResponse contains AnnotateImageResponse for each page
       if (fileResponse.responses && fileResponse.responses.length > 0) {
         fileResponse.responses.forEach((pageResponse: any, index: number) => { 
           if (pageResponse.fullTextAnnotation && pageResponse.fullTextAnnotation.text) {
             extractedText += pageResponse.fullTextAnnotation.text + "\n"; 
-            console.log(`Extracted text from page ${index + 1}`);
+            // console.log(`Extracted text from page ${index + 1}`); // Can be verbose
           } else {
-            console.warn(`No fullTextAnnotation found for page ${index + 1}. Page response:`, JSON.stringify(pageResponse, null, 2));
+            console.warn(`No fullTextAnnotation found for page ${index + 1}. Page response error:`, JSON.stringify(pageResponse.error || {}, null, 2));
           }
         });
+        console.log(`Text extracted from ${fileResponse.responses.length} page(s). Total length: ${extractedText.length}`);
       } else {
-        console.warn('Vision API fileResponse.responses was empty or undefined. File response:', JSON.stringify(fileResponse, null, 2));
+        console.warn('Vision API fileResponse.responses was empty or undefined. This means no pages were processed or returned annotations. File response error:', JSON.stringify(fileResponse.error || {}, null, 2));
       }
     } else {
-      console.warn('Vision API visionResponse.data.responses was empty or undefined. Full response:', JSON.stringify(visionResponse.data, null, 2));
+      console.warn('Vision API visionResponse.data.responses was empty, undefined, or did not conform to expected structure. Full response:', JSON.stringify(visionResponse.data, null, 2));
       // Check for a top-level error if the structure is unexpected
       if (visionResponse.data && visionResponse.data.error) {
-        console.error('Top-level Vision API error in response data:', visionResponse.data.error.message, JSON.stringify(visionResponse.data.error.details));
+        console.error('Top-level Vision API error in response data:', visionResponse.data.error.message, JSON.stringify(visionResponse.data.error.details || {}));
         throw new Error(`Cloud Vision API error: ${visionResponse.data.error.message}`);
       }
     }
 
-
     if (!extractedText.trim()) {
       console.warn('Cloud Vision API did not return any text from the PDF after processing all pages.');
-      // Don't throw an error here immediately, let it try to generate quiz with empty text if it comes to that.
-      // The generateQuiz flow might handle empty content gracefully or throw its own error.
-      // Consider if you want to throw: throw new Error('No text could be extracted from the PDF.');
     }
-    console.log(`Total extracted ${extractedText.length} characters from PDF.`);
+    console.log(`Total extracted ${extractedText.length} characters from PDF for quiz generation.`);
 
   } catch (error: any) {
     console.error('Error during Google Cloud Vision API call:');
@@ -106,22 +106,22 @@ export async function processPdfAndGenerateQuiz(input: ProcessPdfQuizInput): Pro
     } else {
       console.error('Non-Axios error:', error.message, error.stack);
     }
-    throw new Error('Failed to extract text from PDF using Cloud Vision API. Check server logs for details.');
+    // Re-throw a more specific error or the original if it's already an Error instance
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error during PDF text extraction.';
+    throw new Error(`Failed to extract text from PDF: ${errorMessage}. Check server logs for details.`);
   }
 
   // Now generate the quiz using the extracted text
   try {
-    if (!extractedText.trim() && numQuestions > 0) {
-        // If no text was extracted but questions are requested, it's likely to fail or produce a poor quiz.
-        // You might want to throw an error or return a specific QuizOutput indicating no content.
-        console.warn("Proceeding to generate quiz with empty extracted text.");
-        // Example: throw new Error("Cannot generate quiz: No text was extracted from the PDF.");
+    const quizContent = extractedText.trim() || "No content was extracted from the PDF.";
+    if (quizContent === "No content was extracted from the PDF.") {
+        console.warn("Proceeding to generate quiz with placeholder for empty extracted text.");
     }
 
     console.log(`Generating quiz with ${numQuestions} questions, difficulty: ${difficulty}...`);
     const quizInput: QuizInput = {
       inputType: 'notes', 
-      content: extractedText.trim() || "No content extracted from PDF.", // Provide a default if empty
+      content: quizContent,
       numQuestions: numQuestions,
       difficulty: difficulty,
     };
@@ -129,7 +129,13 @@ export async function processPdfAndGenerateQuiz(input: ProcessPdfQuizInput): Pro
     console.log('Quiz generated successfully.');
     return quizOutput;
   } catch (error: any) {
-    console.error('Error generating quiz from extracted text:', error.message);
-    throw new Error('Failed to generate quiz from the extracted PDF content.');
+    console.error('Error generating quiz from extracted text. Original error:', error);
+    let quizGenErrorMessage = 'Failed to generate quiz from the extracted PDF content.';
+    if (error instanceof Error) {
+        quizGenErrorMessage = `Quiz generation failed: ${error.message}`;
+    } else if (typeof error === 'string') {
+        quizGenErrorMessage = `Quiz generation failed: ${error}`;
+    }
+    throw new Error(quizGenErrorMessage);
   }
 }
