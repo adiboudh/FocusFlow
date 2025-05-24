@@ -259,7 +259,7 @@ body {
   /* Theme background classes for ThemeEnvironmentView */
   .theme-solar-bg {
     background-image: url('https://placehold.co/1920x1080.png'); 
-    /* data-ai-hint: solar system planets */
+    /* data-ai-hint: solar system planets */ /* Will be updated below */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -273,11 +273,9 @@ body {
   }
   .theme-cyber-bg {
     background-image: url('https://placehold.co/1920x1080.png'); 
-    /* data-ai-hint: cyberpunk city data */
+    /* data-ai-hint: cyberpunk city data */ /* Will be updated below */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
   }
 }
-
-    

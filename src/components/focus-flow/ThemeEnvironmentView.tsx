@@ -25,12 +25,17 @@ export function ThemeEnvironmentView({
 }: ThemeEnvironmentViewProps): React.JSX.Element {
 
   let descriptiveText = "Immerse yourself in focus...";
+  let title = themeName;
+
   if (theme === 'solar') {
-    descriptiveText = "Navigate the cosmos. Your journey to productivity begins now.";
+    title = "🚀 Solar System Voyage";
+    descriptiveText = "Navigate the cosmos. Your journey to productivity begins now. (Mouse: Rotate, Wheel: Zoom)";
   } else if (theme === 'zen') {
-    descriptiveText = "Find tranquility. Let the gentle currents of focus guide you.";
+    title = "🧘 Zen Garden Focus";
+    descriptiveText = "Find tranquility. Let the gentle currents of focus guide you. Breathe deeply...";
   } else if (theme === 'cyber') {
-    descriptiveText = "Interface with the data stream. Optimize your cognitive flow.";
+    title = "⟨ DATA STREAM NEXUS ⟩";
+    descriptiveText = "Interface with the data stream. Optimize your cognitive flow. System online.";
   }
 
   return (
@@ -50,7 +55,7 @@ export function ThemeEnvironmentView({
 
       <div className="flex flex-col items-center justify-center text-center p-6 rounded-lg bg-black/60 backdrop-blur-md shadow-2xl max-w-2xl">
         <h1 className="text-5xl font-bold text-gradient-cyberpunk mb-6">
-          {themeName}
+          {title}
         </h1>
         <p className="text-xl text-primary/80 mb-10 italic">{descriptiveText}</p>
         <div className="my-8 scale-125"> {/* Slightly larger timer */}
@@ -61,5 +66,3 @@ export function ThemeEnvironmentView({
     </div>
   );
 }
-
-    
