@@ -9,7 +9,7 @@ import { XIcon } from 'lucide-react';
 
 interface ThemeEnvironmentViewProps {
   themeName: string;
-  backgroundImageUrl: string | null;
+  backgroundImageUrl: string | null; // Can be from Pexels or a data URL for custom uploads
   timeRemainingSeconds: number;
   onExit: () => void;
 }
@@ -20,8 +20,7 @@ export function ThemeEnvironmentView({
   timeRemainingSeconds,
   onExit,
 }: ThemeEnvironmentViewProps): React.JSX.Element {
-  // console.log('[ThemeEnvironmentView] Rendering. Props:', { themeName, backgroundImageUrl });
-
+  
   const backgroundStyle: React.CSSProperties = {
     width: '100%',
     height: '100%',
@@ -38,14 +37,14 @@ export function ThemeEnvironmentView({
   return (
     <div
       className={cn(
-        // Not fixed, takes full space of its parent (the fullscreen Card)
-        'relative w-full h-full flex flex-col items-center justify-between p-4 sm:p-8 transition-all duration-300 ease-in-out z-[60]'
+        // This component will fill its parent (the fullscreen Card)
+        'relative w-full h-full flex flex-col items-center justify-between p-4 sm:p-8 transition-all duration-300 ease-in-out'
       )}
       style={backgroundStyle}
       data-testid="immersive-view"
     >
       {/* Top Section: Exit Button and Theme Name */}
-      <div className="w-full flex justify-between items-start pt-0 px-0 sm:pt-4 sm:px-4"> {/* Adjusted padding for parent taking full space */}
+      <div className="w-full flex justify-between items-start pt-0 px-0 sm:pt-4 sm:px-4">
         <div className="p-2 rounded-md bg-black/60 backdrop-blur-sm">
           <p className="text-sm text-primary/80">
             Immersed in: {themeName}
@@ -66,7 +65,7 @@ export function ThemeEnvironmentView({
       <div className="flex-grow"></div>
 
       {/* Bottom Section: Timer Display */}
-      <div className="w-full max-w-md sm:max-w-lg md:max-w-xl p-4 rounded-lg bg-black/60 backdrop-blur-md shadow-2xl mb-0 sm:mb-10"> {/* Adjusted margin for parent taking full space */}
+      <div className="w-full max-w-md sm:max-w-lg md:max-w-xl p-4 rounded-lg bg-black/60 backdrop-blur-md shadow-2xl mb-0 sm:mb-10">
         <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
       </div>
     </div>
