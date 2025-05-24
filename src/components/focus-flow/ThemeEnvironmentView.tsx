@@ -9,7 +9,7 @@ import { XIcon } from 'lucide-react';
 
 interface ThemeEnvironmentViewProps {
   themeName: string;
-  backgroundImageUrl: string;
+  backgroundImageUrl: string | null;
   timeRemainingSeconds: number;
   onExit: () => void;
 }
@@ -20,24 +20,37 @@ export function ThemeEnvironmentView({
   timeRemainingSeconds,
   onExit,
 }: ThemeEnvironmentViewProps): React.JSX.Element {
-  // console.log('ThemeEnvironmentView rendering. Props:', { themeName, backgroundImageUrl, timeRemainingSeconds });
+  // console.log('[ThemeEnvironmentView] Rendering. Props:', { themeName, backgroundImageUrl });
+
+  const backgroundStyle: React.CSSProperties = {
+    width: '100%',
+    height: '100%',
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+    // Apply image if URL exists, otherwise just the fallback color
+    ...(backgroundImageUrl ? { backgroundImage: `url(${backgroundImageUrl})` } : {}),
+    // Always have a base background color from the theme.
+    // This will show if the image is loading or fails, or if no image URL.
+    backgroundColor: 'hsl(var(--background-deep-space-end))',
+  };
 
   return (
     <div
       className={cn(
-        'fixed inset-0 z-[100] flex flex-col items-center justify-end pb-10 sm:pb-20 transition-all duration-500 ease-in-out p-4 sm:p-8',
-        'bg-background-deep-space-end' // Default dark background
+        // Not fixed, takes full space of its parent (the fullscreen Card)
+        'relative w-full h-full flex flex-col items-center justify-between p-4 sm:p-8 transition-all duration-300 ease-in-out z-[60]'
       )}
-      style={{
-        backgroundImage: `url(${backgroundImageUrl})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-      }}
+      style={backgroundStyle}
       data-testid="immersive-view"
     >
-      {/* Exit Button - Positioned at the top right */}
-      <div className="absolute top-4 right-4 z-[102]">
+      {/* Top Section: Exit Button and Theme Name */}
+      <div className="w-full flex justify-between items-start pt-0 px-0 sm:pt-4 sm:px-4"> {/* Adjusted padding for parent taking full space */}
+        <div className="p-2 rounded-md bg-black/60 backdrop-blur-sm">
+          <p className="text-sm text-primary/80">
+            Immersed in: {themeName}
+          </p>
+        </div>
         <Button
           variant="ghost"
           size="icon"
@@ -49,13 +62,13 @@ export function ThemeEnvironmentView({
         </Button>
       </div>
 
-      {/* Timer display at the bottom */}
-      <div className="w-full max-w-md sm:max-w-lg md:max-w-xl p-4 rounded-lg bg-black/60 backdrop-blur-md shadow-2xl">
+      {/* Spacer to push timer to bottom, as justify-between is on the main div */}
+      <div className="flex-grow"></div>
+
+      {/* Bottom Section: Timer Display */}
+      <div className="w-full max-w-md sm:max-w-lg md:max-w-xl p-4 rounded-lg bg-black/60 backdrop-blur-md shadow-2xl mb-0 sm:mb-10"> {/* Adjusted margin for parent taking full space */}
         <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
       </div>
-       <p className="text-sm text-primary/80 mt-2">
-          Immersed in: {themeName}
-        </p>
     </div>
   );
 }
