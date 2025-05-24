@@ -36,15 +36,21 @@ export async function generateQuiz(input: QuizInput): Promise<QuizOutput> {
   return quizGenerationFlow(input);
 }
 
+// Define a new schema for the prompt input that includes boolean flags
+const PromptInputSchema = QuizInputSchema.extend({
+  isTopic: z.boolean(),
+  isNotes: z.boolean(),
+});
+
 const prompt = ai.definePrompt({
   name: 'quizGenerationPrompt',
-  input: {schema: QuizInputSchema},
+  input: {schema: PromptInputSchema }, // Use the extended schema
   output: {schema: QuizOutputSchema},
   prompt: `You are an expert quiz generator. Your task is to create a {{numQuestions}}-question quiz based on the provided input.
 The quiz should help reinforce learning and recall.
 
 Input Type: {{inputType}}
-{{#if (eq inputType "topic")}}
+{{#if isTopic}}
 Topic: {{{content}}}
 Please generate questions relevant to this topic.
 {{else}}
@@ -67,17 +73,18 @@ Return the output in the specified JSON format.
 const quizGenerationFlow = ai.defineFlow(
   {
     name: 'quizGenerationFlow',
-    inputSchema: QuizInputSchema,
+    inputSchema: QuizInputSchema, // The flow still accepts the original QuizInput
     outputSchema: QuizOutputSchema,
   },
-  async (input) => {
-    // Register Handlebars 'eq' helper
-    const handlebars = ai.getHandlebars();
-    handlebars.registerHelper('eq', function (a, b) {
-      return a === b;
-    });
+  async (input: QuizInput) => {
+    const promptData = {
+      ...input,
+      isTopic: input.inputType === 'topic',
+      isNotes: input.inputType === 'notes',
+    };
 
-    const {output} = await prompt(input);
+    const {output} = await prompt(promptData); // Pass the augmented data to the prompt
+
     if (!output || !output.questions || output.questions.length === 0) {
       throw new Error('AI failed to generate quiz questions.');
     }
@@ -105,3 +112,4 @@ const quizGenerationFlow = ai.defineFlow(
     return output;
   }
 );
+
