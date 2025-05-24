@@ -1,3 +1,4 @@
+
 import type React from 'react';
 
 interface TimerDisplayProps {
@@ -12,10 +13,12 @@ const formatTime = (totalSeconds: number): string => {
 
 export function TimerDisplay({ timeRemainingSeconds }: TimerDisplayProps): React.JSX.Element {
   return (
-    <div className="text-center">
-      <p className="text-7xl font-mono font-bold text-primary tabular-nums">
+    <div className="text-center relative overflow-hidden py-2"> {/* Added relative, overflow-hidden and padding */}
+      <p className="text-7xl font-mono font-bold text-gradient-cyberpunk tabular-nums timer-scan-effect">
         {formatTime(timeRemainingSeconds)}
       </p>
     </div>
   );
 }
+
+    

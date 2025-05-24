@@ -2,10 +2,11 @@
 import type React from 'react';
 import { Button } from '@/components/ui/button';
 import { PlayIcon, RotateCcwIcon, CheckCircleIcon, LoaderIcon } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface SessionControlsProps {
-  isSessionPrimed: boolean; // User has clicked "Start", session is ready to run if conditions met
-  isActive: boolean; // Timer is actually running
+  isSessionPrimed: boolean; 
+  isActive: boolean; 
   onStartSession: () => void;
   onReset: () => void;
 }
@@ -13,25 +14,26 @@ interface SessionControlsProps {
 export function SessionControls({ isSessionPrimed, isActive, onStartSession, onReset }: SessionControlsProps): React.JSX.Element {
   
   const getButtonText = () => {
-    if (!isSessionPrimed) return "Start Session";
+    if (!isSessionPrimed) return "Activate Session";
     if (isActive) return "Session Active";
-    return "Primed (Needs Fullscreen)"; // Or a more specific message like "Resume (Enter Fullscreen)"
+    return "Session Primed";
   };
 
   const getButtonIcon = () => {
     if (!isSessionPrimed) return <PlayIcon className="mr-2 h-5 w-5" />;
-    if (isActive) return <CheckCircleIcon className="mr-2 h-5 w-5 text-green-500" />;
-    return <LoaderIcon className="mr-2 h-5 w-5 animate-spin" />; // Indicates waiting for conditions
+    if (isActive) return <CheckCircleIcon className="mr-2 h-5 w-5 text-green-400" />; // Brighter green
+    return <LoaderIcon className="mr-2 h-5 w-5 animate-spin" />; 
   };
   
   return (
-    <div className="flex justify-center space-x-4 py-4">
+    <div className="flex flex-col sm:flex-row justify-center items-center space-y-3 sm:space-y-0 sm:space-x-4 py-4">
       <Button
         onClick={onStartSession}
         size="lg"
-        className="w-48 text-lg" 
-        // Disable if session is primed AND active (already running)
-        // Or if session is primed but not active (waiting for fullscreen, user shouldn't re-click start)
+        className={cn(
+          "w-56 text-lg btn-light-sweep", // Apply light sweep
+          !isSessionPrimed && "hover:shadow-primary/50"
+        )}
         disabled={isSessionPrimed} 
         aria-label={getButtonText()}
       >
@@ -42,14 +44,14 @@ export function SessionControls({ isSessionPrimed, isActive, onStartSession, onR
         onClick={onReset}
         variant="outline"
         size="lg"
-        className="w-36 text-lg"
-        aria-label="Reset session" 
-        // Reset is always enabled as per previous requirements.
-        // Logic to handle reset during active session is in FocusFlowApp.
+        className="w-56 sm:w-48 text-lg btn-neural-reset border-primary/40 hover:bg-primary/10 hover:text-primary" // Themed outline
+        aria-label="Neural Reset" 
       >
         <RotateCcwIcon className="mr-2 h-5 w-5" />
-        Reset
+        Neural Reset
       </Button>
     </div>
   );
 }
+
+    

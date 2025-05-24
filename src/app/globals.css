@@ -112,23 +112,149 @@ body {
 }
 
 @layer utilities {
-  .hologram-shadow {
+  /* Enhanced Holographic Shadow for main panel */
+  .holographic-panel-shadow {
     box-shadow: 
-      0 0 30px hsla(var(--primary), 0.2),
-      inset 0 0 30px hsla(var(--accent), 0.1);
-    animation: hologram-pulse 3s infinite ease-in-out;
+      0 0 50px hsla(var(--primary), 0.2), /* Cyan glow */
+      inset 0 0 50px hsla(var(--accent), 0.1); /* Magenta inner glow */
+    animation: holographic-panel-pulse 3s infinite ease-in-out;
+    border-color: hsla(var(--primary), 0.3); /* Cyan border */
+    /* Gradient background for the panel */
+    background: linear-gradient(135deg, 
+                hsla(var(--primary), 0.1) 0%, /* Cyan tint */
+                hsla(var(--accent), 0.05) 50%, /* Magenta tint */
+                hsla(var(--primary), 0.1) 100%); /* Cyan tint */
   }
 
-  @keyframes hologram-pulse {
+  @keyframes holographic-panel-pulse {
       0%, 100% { 
           box-shadow: 
-              0 0 30px hsla(var(--primary), 0.2),
-              inset 0 0 30px hsla(var(--accent), 0.1);
+              0 0 50px hsla(var(--primary), 0.2),
+              inset 0 0 50px hsla(var(--accent), 0.1);
+          border-color: hsla(var(--primary), 0.3);
       }
       50% { 
           box-shadow: 
-              0 0 50px hsla(var(--primary), 0.4),
-              inset 0 0 50px hsla(var(--accent), 0.2);
+              0 0 80px hsla(var(--primary), 0.4), /* More intense cyan glow */
+              inset 0 0 80px hsla(var(--accent), 0.2); /* More intense magenta inner glow */
+          border-color: hsla(var(--primary), 0.5);
       }
   }
+
+  /* Gradient text for cyberpunk feel */
+  .text-gradient-cyberpunk {
+    background: linear-gradient(45deg, hsl(var(--primary)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    text-shadow: 0 0 15px hsla(var(--primary), 0.5); /* Subtle matching glow */
+  }
+
+  /* Scanning light effect for Timer Display */
+  .timer-scan-effect::after {
+    content: '';
+    position: absolute;
+    top: 0; /* Align with text top */
+    left: -10%; /* Start off-screen */
+    width: 20%; /* Width of the scanline */
+    height: 100%; /* Cover full height of text */
+    background: linear-gradient(90deg, transparent, hsla(var(--foreground), 0.2), transparent);
+    animation: scanline-anim 3s infinite linear;
+    pointer-events: none;
+    z-index: 1; /* Ensure it's above the text's background-clip if any */
+  }
+
+  @keyframes scanline-anim {
+      0% { transform: translateX(0%) skewX(-30deg); }
+      100% { transform: translateX(500%) skewX(-30deg); } /* Move across 5 times its width */
+  }
+  
+  /* Animated progress bar fill & glow */
+  .progress-fill-animated {
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)));
+    background-size: 200% 200%; /* For animating the gradient itself */
+    animation: progress-gradient-anim 3s ease infinite, progress-glow-anim 1.5s infinite alternate;
+    position: relative; /* For ::after pseudo-element */
+  }
+  
+  @keyframes progress-gradient-anim {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes progress-glow-anim {
+    from { box-shadow: 0 0 5px hsl(var(--primary)/0.5); }
+    to { box-shadow: 0 0 15px hsl(var(--primary)/0.8); }
+  }
+
+  /* Shimmer animation for motivational prompt */
+  .motivational-shimmer {
+    position: relative;
+    overflow: hidden; /* Important for pseudo-element bounds */
+    border-color: hsl(var(--accent)/0.5); /* Magenta border */
+  }
+  .motivational-shimmer::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, hsla(var(--accent), 0.15), transparent);
+    animation: motivation-shimmer-anim 4s infinite linear;
+  }
+
+  @keyframes motivation-shimmer-anim {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+  }
+  
+  /* Light sweep button hover effect */
+  .btn-light-sweep {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)/0.7)); /* Base gradient */
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 0 10px hsla(var(--primary), 0.3);
+  }
+  .btn-light-sweep::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%; /* Start further off-screen */
+    width: 75%; /* Width of the sweep */
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsla(0,0%,100%,0.3), transparent);
+    transform: skewX(-25deg); /* Angled sweep */
+    transition: left 0.6s cubic-bezier(0.23, 1, 0.32, 1); /* Smoother transition */
+  }
+  .btn-light-sweep:hover::before {
+    left: 150%; /* Sweep fully across */
+  }
+   .btn-light-sweep:hover {
+     box-shadow: 0 0 25px hsla(var(--primary), 0.6);
+   }
+
+  .btn-neural-reset {
+    position: relative;
+    overflow: hidden;
+  }
+   .btn-neural-reset::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsla(var(--muted-foreground),0.3), transparent);
+    transform: skewX(-25deg);
+    transition: left 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .btn-neural-reset:hover::before {
+    left: 150%;
+  }
 }
+
+    
