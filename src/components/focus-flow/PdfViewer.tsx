@@ -2,8 +2,9 @@
 'use client';
 
 import type React from 'react';
-import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { FileTextIcon, MaximizeIcon, MinimizeIcon } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useToast } from '@/hooks/use-toast';
@@ -18,19 +19,19 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
   const [fileError, setFileError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
-  const [isPdfFullscreen, setIsPdfFullscreen] = useState(false);
+  const [isPdfItselfFullscreen, setIsPdfItselfFullscreen] = useState(false);
 
   // Effect to clear PDF URL and file input when the component's key changes (external reset)
   useEffect(() => {
     if (pdfUrl) {
       URL.revokeObjectURL(pdfUrl);
-      setPdfUrl(null);
     }
+    setPdfUrl(null);
     setFileError(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
-    setIsPdfFullscreen(false); // Reset PDF fullscreen state on external reset
+    setIsPdfItselfFullscreen(false); // Reset PDF fullscreen state on external reset
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props]); // Rely on key change
 
@@ -65,6 +66,7 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
         }
       }
     } else {
+        // No file selected, or selection cancelled
         if (pdfUrl) {
           URL.revokeObjectURL(pdfUrl);
           setPdfUrl(null);
@@ -82,68 +84,95 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
     };
   }, [pdfUrl]);
 
-  const togglePdfFullscreen = () => {
-    setIsPdfFullscreen(!isPdfFullscreen);
+  const togglePdfItselfFullscreen = () => {
+    setIsPdfItselfFullscreen(!isPdfItselfFullscreen);
   };
 
-  return (
-    <div className={cn(
-      "rounded-lg border bg-card text-card-foreground shadow-sm p-6 pt-3 space-y-3",
-      isPdfFullscreen && "fixed inset-0 z-[60] bg-background flex flex-col" // Fullscreen styles for the entire PDF viewer component
-    )}>
-      <div className={cn(
-          "flex flex-row items-center justify-between pb-2",
-          isPdfFullscreen && "flex-shrink-0" // Ensure header doesn't shrink in fullscreen flex
-        )}>
-        <h3 className={cn(
-          "flex items-center text-xl font-semibold leading-none tracking-tight text-primary",
-          isPdfFullscreen && "hidden" // Hide title in PDF fullscreen
-        )}>
-          <FileTextIcon className="mr-2 h-5 w-5" />
-          View PDF
-        </h3>
-        {pdfUrl && (
-          <Button variant="ghost" size="icon" onClick={togglePdfFullscreen} className={cn(isPdfFullscreen && "ml-auto")}>
-            {isPdfFullscreen ? <MinimizeIcon className="h-5 w-5" /> : <MaximizeIcon className="h-5 w-5" />}
-            <span className="sr-only">{isPdfFullscreen ? 'Exit PDF fullscreen' : 'Enter PDF fullscreen'}</span>
+  // Render the normal card view if not in PDF fullscreen
+  if (!isPdfItselfFullscreen) {
+    return (
+      <Card className="shadow-md rounded-lg flex flex-col">
+        <CardHeader className="pb-3 flex flex-row items-center justify-between">
+          <CardTitle className="flex items-center text-xl font-medium text-primary">
+            <FileTextIcon className="mr-2 h-5 w-5" />
+            View PDF
+          </CardTitle>
+          {pdfUrl && (
+            <Button variant="ghost" size="icon" onClick={togglePdfItselfFullscreen} aria-label="Enter PDF Fullscreen">
+              <MaximizeIcon className="h-5 w-5" />
+            </Button>
+          )}
+        </CardHeader>
+        <CardContent className="space-y-3 flex-grow flex flex-col min-h-0">
+          <Input
+            ref={fileInputRef}
+            type="file"
+            accept="application/pdf"
+            onChange={handleFileChange}
+            className="text-sm flex-shrink-0"
+            aria-label="Upload PDF file"
+          />
+          {fileError && <p className="text-sm text-destructive flex-shrink-0">{fileError}</p>}
+          
+          <div className="mt-2 border rounded-md bg-muted aspect-[4/3] sm:aspect-video relative flex-grow">
+            {pdfUrl ? (
+              <iframe
+                key={pdfUrl + "-normal"} // Unique key for normal mode
+                src={pdfUrl}
+                title="PDF Viewer"
+                type="application/pdf"
+                className="absolute top-0 left-0 w-full h-full block border-0"
+              >
+                <p>Your browser does not support embedded PDFs. You can download the PDF <a href={pdfUrl} download>here</a>.</p>
+              </iframe>
+            ) : (
+              <div className="flex items-center justify-center h-full bg-muted/50 p-4">
+                <p className="text-muted-foreground text-center">Upload a PDF to view. Its content will appear here.</p>
+              </div>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  // Render the PDF-specific fullscreen overlay if isPdfItselfFullscreen is true
+  // This part is only rendered if a PDF is loaded.
+  if (isPdfItselfFullscreen && pdfUrl) {
+    return (
+      <div className="fixed inset-0 z-[60] bg-background flex flex-col p-2 shadow-2xl">
+        <div className="flex-shrink-0 text-right mb-2">
+          <Button variant="ghost" size="icon" onClick={togglePdfItselfFullscreen} aria-label="Exit PDF Fullscreen">
+            <MinimizeIcon className="h-6 w-6" />
           </Button>
-        )}
-      </div>
-      
-      <Input
-        ref={fileInputRef}
-        type="file"
-        accept="application/pdf"
-        onChange={handleFileChange}
-        className={cn("text-sm", isPdfFullscreen && "hidden")} // Hide input in PDF fullscreen
-        aria-label="Upload PDF file"
-      />
-      {fileError && !isPdfFullscreen && <p className="text-sm text-destructive">{fileError}</p>}
-      
-      {/* Container for the iframe */}
-      <div className={cn(
-        "mt-2 border rounded-md bg-muted w-full h-[70vh] relative",
-        isPdfFullscreen && "flex-grow mt-0 border-none rounded-none" // Styles for iframe container in PDF fullscreen
-      )}> 
-        {pdfUrl ? (
+        </div>
+        <div className="flex-grow relative min-h-0"> {/* Ensure this div can properly size its absolute child */}
           <iframe
-            key={pdfUrl} // Force re-render on URL change
+            key={pdfUrl + "-fullscreen"} // Unique key for fullscreen mode
             src={pdfUrl}
-            title="PDF Viewer"
-            type="application/pdf" // Explicitly set type
-            className="w-full h-full block border-0" 
+            title="PDF Viewer Fullscreen"
+            type="application/pdf"
+            className="absolute top-0 left-0 w-full h-full block border-0"
           >
             <p>Your browser does not support embedded PDFs. You can download the PDF <a href={pdfUrl} download>here</a>.</p>
           </iframe>
-        ) : (
-          <div className={cn(
-            "flex items-center justify-center h-full bg-muted/50 p-4",
-            isPdfFullscreen && "hidden" // Hide placeholder in PDF fullscreen if no PDF is loaded (though button won't show then)
-          )}>
-            <p className="text-muted-foreground text-center">Upload a PDF to view. Its content will appear here.</p>
-          </div>
-        )}
+        </div>
       </div>
-    </div>
-  );
+    );
+  }
+  
+  // Fallback: If isPdfItselfFullscreen is true but no pdfUrl (e.g., user clears file while in this state, though unlikely with current flow)
+  // Or if something unexpected happens. This ensures the component always returns something.
+  if (isPdfItselfFullscreen && !pdfUrl) {
+    return (
+         <div className="fixed inset-0 z-[60] bg-background flex flex-col items-center justify-center p-2 shadow-2xl">
+            <Button variant="outline" onClick={togglePdfItselfFullscreen} className="mb-4">
+              Close Viewer
+            </Button>
+            <p className="text-muted-foreground text-center">No PDF loaded to display.</p>
+        </div>
+    );
+  }
+
+  return null; // Should not be reached if logic is correct
 }
