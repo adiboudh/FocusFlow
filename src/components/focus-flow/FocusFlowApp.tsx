@@ -9,7 +9,6 @@ import { SettingsIcon, XIcon, MaximizeIcon, MinimizeIcon, AlertTriangleIcon } fr
 import { useToast } from '@/hooks/use-toast';
 import { useTimer } from '@/hooks/useTimer';
 import { useScreenVisibility } from '@/hooks/useScreenVisibility';
-import { generateMotivationalPrompt, type MotivationalPromptInput } from '@/ai/flows/motivational-prompt';
 import { generateFocusChatResponse, type FocusChatInput } from '@/ai/flows/focus-chat-flow';
 import { cn } from '@/lib/utils';
 
@@ -23,12 +22,45 @@ import { ScreenProctorDisplay } from './ScreenProctorDisplay';
 import { YouTubePlayer } from './YouTubePlayer';
 import { PdfViewer } from './PdfViewer';
 import { FocusChatBox } from './FocusChatBox';
-import { MusicPlayer } from './MusicPlayer';
 
 const DEFAULT_SESSION_DURATION_MINUTES = 25;
-const PROMPT_FETCH_INTERVAL_MINUTES = 5;
+const QUOTE_UPDATE_INTERVAL_MINUTES = 5;
 const MAX_TAB_SWITCHES = 3;
 const MAX_AWAY_DURATION_MS = 2 * 60 * 1000;
+
+const MOTIVATIONAL_QUOTES: string[] = [
+  "The secret of getting ahead is getting started. - Mark Twain",
+  "Focus on being productive instead of busy. - Tim Ferriss",
+  "The key is not to prioritize what's on your schedule, but to schedule your priorities. - Stephen Covey",
+  "You don't have to be great to start, but you have to start to be great. - Zig Ziglar",
+  "The successful warrior is the average man, with laser-like focus. - Bruce Lee",
+  "Concentrate all your thoughts upon the work at hand. The sun's rays do not burn until brought to a focus. - Alexander Graham Bell",
+  "The future depends on what you do today. - Mahatma Gandhi",
+  "Don't watch the clock; do what it does. Keep going. - Sam Levenson",
+  "The only way to do great work is to love what you do. - Steve Jobs",
+  "Your limitation—it's only your imagination.",
+  "Push yourself, because no one else is going to do it for you.",
+  "Great things never come from comfort zones.",
+  "Dream it. Wish it. Do it.",
+  "Success doesn’t just find you. You have to go out and get it.",
+  "The harder you work for something, the greater you’ll feel when you achieve it.",
+  "Dream bigger. Do bigger.",
+  "Don’t stop when you’re tired. Stop when you’re done.",
+  "Wake up with determination. Go to bed with satisfaction.",
+  "Do something today that your future self will thank you for.",
+  "Little things make big days.",
+  "It’s going to be hard, but hard does not mean impossible.",
+  "Don’t wait for an opportunity. Create it.",
+  "Sometimes we’re tested not to show our weaknesses, but to discover our strengths.",
+  "The key to success is to focus on goals, not obstacles.",
+  "Believe you can and you're halfway there. - Theodore Roosevelt",
+  "Stay focused and extra sparkly.",
+  "One focused hour is worth a day of distractions.",
+  "Clear your mind of can't.",
+  "Progress, not perfection.",
+  "Every minute is a fresh beginning.",
+];
+
 
 interface ChatMessage {
   id: string;
@@ -47,12 +79,10 @@ export default function FocusFlowApp(): React.JSX.Element {
   const [sessionDurationMinutes, setSessionDurationMinutes] = useState(DEFAULT_SESSION_DURATION_MINUTES);
 
   const [motivationalMessage, setMotivationalMessage] = useState<string | null>(null);
-  const [isFetchingPrompt, setIsFetchingPrompt] = useState(false);
-  const [promptError, setPromptError] = useState<string | null>(null);
   const [distractionModeEnabled, setDistractionModeEnabled] = useState(false);
   const isTabActive = useScreenVisibility();
   const [showSettings, setShowSettings] = useState(false);
-  const [lastPromptFetchTime, setLastPromptFetchTime] = useState(0);
+  const [lastQuoteSetTime, setLastQuoteSetTime] = useState(0); // Tracks elapsed seconds when last quote was set
 
   const [tabSwitchCount, setTabSwitchCount] = useState(0);
   const [awayStartTime, setAwayStartTime] = useState<number | null>(null);
@@ -74,7 +104,7 @@ export default function FocusFlowApp(): React.JSX.Element {
     });
     setMotivationalMessage("Session Complete! Well done.");
     setTabSwitchCount(0);
-    setIsSessionPrimed(false); // Session is no longer primed
+    setIsSessionPrimed(false); 
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(err => console.error("Error exiting fullscreen on session end:", err));
     }
@@ -82,8 +112,8 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   const {
     timeRemainingSeconds,
-    isActive, // Timer is actually ticking
-    isPaused,
+    isActive, 
+    isPaused, // Timer hook's internal paused state, we primarily rely on isActive for our logic
     elapsedInSessionSeconds,
     startTimer,
     pauseTimer,
@@ -97,15 +127,13 @@ export default function FocusFlowApp(): React.JSX.Element {
   const handleFullReset = useCallback((reason: string, isViolation: boolean = false) => {
     resetTimer(sessionDurationMinutes * 60);
     setMotivationalMessage(null);
-    setPromptError(null);
-    setLastPromptFetchTime(0);
+    setLastQuoteSetTime(0);
     setTabSwitchCount(0);
     setAwayStartTime(null);
     setResetSignal(prev => prev + 1);
     setChatMessages([]);
-    setIsSessionPrimed(false); // Crucial: unprime the session on any full reset
+    setIsSessionPrimed(false); 
     setTimerStatusMessage(null);
-
 
     toast({
       title: isViolation ? "Session Forfeited!" : "Session Reset",
@@ -116,45 +144,48 @@ export default function FocusFlowApp(): React.JSX.Element {
   }, [resetTimer, sessionDurationMinutes, toast]);
 
 
-  // Handle fullscreen changes
+  const setRandomQuote = useCallback(() => {
+    if (MOTIVATIONAL_QUOTES.length > 0) {
+      const randomIndex = Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length);
+      setMotivationalMessage(MOTIVATIONAL_QUOTES[randomIndex]);
+      setLastQuoteSetTime(elapsedInSessionSeconds);
+    }
+  }, [elapsedInSessionSeconds]);
+
   useEffect(() => {
     const handleAppFullscreenChange = () => {
-      setIsInFullscreen(!!document.fullscreenElement);
+      const currentlyFullscreen = !!document.fullscreenElement && document.fullscreenElement === cardRef.current;
+      setIsInFullscreen(currentlyFullscreen);
     };
     document.addEventListener('fullscreenchange', handleAppFullscreenChange);
     return () => document.removeEventListener('fullscreenchange', handleAppFullscreenChange);
   }, []);
 
-  // Core Timer Control Logic
   useEffect(() => {
     if (isSessionPrimed) {
       if (isInFullscreen && isTabActive) {
         startTimer();
         setTimerStatusMessage(null);
-        // Fetch initial prompt only if session just started and conditions met
-        if (elapsedInSessionSeconds === 0 && (!motivationalMessage || promptError) && timeRemainingSeconds === sessionDurationMinutes * 60) {
-          fetchPrompt();
+        if (elapsedInSessionSeconds === 0 && !motivationalMessage) { // Set initial quote
+          setRandomQuote();
         }
       } else {
         pauseTimer();
         if (!isInFullscreen) {
           setTimerStatusMessage("Timer paused. Please enter fullscreen mode to continue.");
         } else if (!isTabActive) {
-           // Footer message might be sufficient, or:
            setTimerStatusMessage("Timer paused. Please return to this tab to continue focus session.");
         }
       }
     } else {
-      pauseTimer(); // Ensure timer is paused if session is not primed
-      setTimerStatusMessage(null);
+      pauseTimer(); 
+      setTimerStatusMessage(null); 
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isSessionPrimed, isInFullscreen, isTabActive, startTimer, pauseTimer, elapsedInSessionSeconds, sessionDurationMinutes, timeRemainingSeconds /* motivationalMessage, promptError, fetchPrompt - these are called from within, avoid circular deps */]);
+  }, [isSessionPrimed, isInFullscreen, isTabActive, startTimer, pauseTimer, elapsedInSessionSeconds, motivationalMessage, setRandomQuote]);
 
 
-  // Tab switching penalty logic
   useEffect(() => {
-    if (!isTabActive && isSessionPrimed) { // Only penalize if session is primed
+    if (!isTabActive && isSessionPrimed) { 
       if (awayStartTime === null) {
         const newSwitchCount = tabSwitchCount + 1;
         setTabSwitchCount(newSwitchCount);
@@ -171,18 +202,16 @@ export default function FocusFlowApp(): React.JSX.Element {
         }
       }
     } else if (isTabActive && isSessionPrimed && awayStartTime) {
-      setAwayStartTime(null); // User returned
+      setAwayStartTime(null); 
       toast({
         title: "Tab Active",
         description: "Welcome back! Focus session conditions will now be re-evaluated.",
         duration: 3000,
       });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isTabActive, isSessionPrimed, tabSwitchCount, awayStartTime, handleFullReset]);
+  }, [isTabActive, isSessionPrimed, tabSwitchCount, awayStartTime, handleFullReset, toast]);
 
 
-  // Check for prolonged away time
   useEffect(() => {
     let awayCheckInterval: NodeJS.Timeout | null = null;
     if (!isTabActive && awayStartTime && isSessionPrimed) {
@@ -201,43 +230,23 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   useEffect(() => {
     setDuration(sessionDurationMinutes * 60);
-    if (!isSessionPrimed) { // If session isn't primed, reset motivational message etc.
+    if (!isSessionPrimed) { 
       setMotivationalMessage(null);
       setChatMessages([]);
+      setLastQuoteSetTime(0);
     }
   }, [sessionDurationMinutes, setDuration, isSessionPrimed]);
 
-  const fetchPrompt = useCallback(async () => {
-    if (isFetchingPrompt || !isSessionPrimed || !isInFullscreen || !isTabActive) return; // Only fetch if conditions met
-    setIsFetchingPrompt(true);
-    setPromptError(null);
-    try {
-      const input: MotivationalPromptInput = {
-        sessionDuration: sessionDurationMinutes,
-        timeElapsed: Math.floor(elapsedInSessionSeconds / 60),
-      };
-      const result = await generateMotivationalPrompt(input);
-      setMotivationalMessage(result.prompt);
-      setLastPromptFetchTime(elapsedInSessionSeconds);
-    } catch (error) {
-      console.error("Failed to fetch motivational prompt:", error);
-      setPromptError("Could not load a prompt. Please try again.");
-      toast({ title: "Error", description: "Failed to fetch motivational prompt.", variant: "destructive" });
-    } finally {
-      setIsFetchingPrompt(false);
-    }
-  }, [sessionDurationMinutes, elapsedInSessionSeconds, isFetchingPrompt, toast, isSessionPrimed, isInFullscreen, isTabActive]);
 
-  // Fetch recurring prompts
   useEffect(() => {
-    if (isSessionPrimed && isInFullscreen && isTabActive && isActive) { // Check isActive from timer too
+    if (isSessionPrimed && isInFullscreen && isTabActive && isActive) { 
       const elapsedMinutes = Math.floor(elapsedInSessionSeconds / 60);
-      const lastFetchElapsedMinutes = Math.floor(lastPromptFetchTime / 60);
-      if (elapsedMinutes > 0 && elapsedMinutes % PROMPT_FETCH_INTERVAL_MINUTES === 0 && elapsedMinutes > lastFetchElapsedMinutes) {
-        fetchPrompt();
+      const lastQuoteElapsedMinutes = Math.floor(lastQuoteSetTime / 60);
+      if (elapsedMinutes > 0 && elapsedMinutes % QUOTE_UPDATE_INTERVAL_MINUTES === 0 && elapsedMinutes > lastQuoteElapsedMinutes) {
+        setRandomQuote();
       }
     }
-  }, [isSessionPrimed, isInFullscreen, isTabActive, isActive, elapsedInSessionSeconds, fetchPrompt, lastPromptFetchTime]);
+  }, [isSessionPrimed, isInFullscreen, isTabActive, isActive, elapsedInSessionSeconds, setRandomQuote, lastQuoteSetTime]);
 
 
   useEffect(() => {
@@ -252,17 +261,14 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   const handleStartSessionClick = () => {
     if (!isSessionPrimed) {
-        // Reset all session-specific states for a fresh start
         resetTimer(sessionDurationMinutes * 60);
         setChatMessages([]);
         setMotivationalMessage(null);
-        setPromptError(null);
-        setLastPromptFetchTime(0);
+        setLastQuoteSetTime(0);
         setTabSwitchCount(0);
         setAwayStartTime(null);
         setTimerStatusMessage(null);
-        // setResetSignal(prev => prev + 1); // Already handled by handleFullReset if called
-
+        
         setIsSessionPrimed(true);
 
         if (!isInFullscreen && cardRef.current) {
@@ -270,42 +276,35 @@ export default function FocusFlowApp(): React.JSX.Element {
                  toast({ title: "Fullscreen Recommended", description: "Could not enter fullscreen automatically. Please enable it manually for the timer to start.", variant: "default", duration: 7000 });
             });
         }
-        // The main useEffect for timer control will take over once fullscreen and tab are active
     }
-    // If session is primed but not active (e.g. waiting for fullscreen), this button might say "Resume"
-    // but the actual resume is handled by the main effect.
   };
 
 
   const handleSessionResetButton = () => {
-    const reason = isSessionPrimed
-      ? "Session manually reset."
-      : "Settings reset before start.";
+    const reason = isActive
+      ? "Session manually reset during active focus."
+      : (isSessionPrimed ? "Session reset before all conditions met." : "Settings reset before start.");
 
     if (isInFullscreen && document.fullscreenElement === cardRef.current) {
       document.exitFullscreen().catch(err => console.error("Error exiting fullscreen on reset:", err));
     }
-    // handleFullReset already sets isSessionPrimed to false.
     handleFullReset(reason, false);
   };
 
   const handleDurationChange = (newDuration: number) => {
     setSessionDurationMinutes(newDuration);
-    if (!isSessionPrimed) { // Only change duration if not primed, otherwise wait for reset
+    if (!isSessionPrimed) { 
         resetTimer(newDuration * 60);
         setMotivationalMessage(null);
-        setPromptError(null);
-        setLastPromptFetchTime(0);
+        setLastQuoteSetTime(0);
         setChatMessages([]);
     }
   };
 
   const toggleSettings = () => {
     if (showSettings && isInFullscreen && isSessionPrimed) {
-        // If closing settings, and session was primed & fullscreen, re-enter fullscreen
         cardRef.current?.requestFullscreen().catch(_ => {});
     } else if (!showSettings && isInFullscreen) {
-        // If opening settings, exit fullscreen
         document.exitFullscreen().catch(_ => {});
     }
     setShowSettings(!showSettings);
@@ -314,18 +313,18 @@ export default function FocusFlowApp(): React.JSX.Element {
   const toggleAppFullscreen = () => {
     if (!cardRef.current) return;
     if (!document.fullscreenElement) {
-      cardRef.current.requestFullscreen().catch(err => {
+      cardRef.current.requestFullscreen().catch(_err => {
         toast({ title: "Fullscreen Error", description: "Could not enter fullscreen mode.", variant: "destructive" });
       });
     } else {
-      document.exitFullscreen().catch(err => {
+      document.exitFullscreen().catch(_err => {
         toast({ title: "Fullscreen Error", description: "Could not exit fullscreen mode.", variant: "destructive" });
       });
     }
   };
 
   const handleSendMessage = async (messageText: string) => {
-    if (!isSessionPrimed || !isInFullscreen || !isTabActive) { // Stricter check for chat
+    if (!isSessionPrimed || !isInFullscreen || !isTabActive) { 
       toast({ title: "Session Not Fully Active", description: "Please ensure session is started, in fullscreen, and tab is active to use chat.", variant: "destructive" });
       return;
     }
@@ -389,7 +388,7 @@ export default function FocusFlowApp(): React.JSX.Element {
             <SessionConfiguration
               sessionDurationMinutes={sessionDurationMinutes}
               onDurationChange={handleDurationChange}
-              disabled={isSessionPrimed} // Disable duration change if session is primed
+              disabled={isSessionPrimed} 
             />
           ) : (
             <div className="space-y-6">
@@ -404,20 +403,20 @@ export default function FocusFlowApp(): React.JSX.Element {
                 timeRemainingSeconds={timeRemainingSeconds}
                 sessionDurationSeconds={sessionDurationMinutes * 60}
               />
-              <MotivationalMessage message={motivationalMessage} isLoading={isFetchingPrompt} error={promptError} />
+              <MotivationalMessage message={motivationalMessage} />
 
-              {(isSessionPrimed || isActive) && ( // Show chat if session is primed or active
+              {(isSessionPrimed || isActive) && ( 
                 <FocusChatBox
                   messages={chatMessages}
                   onSendMessage={handleSendMessage}
                   isResponding={isChatResponding}
-                  disabled={!isSessionPrimed || !isInFullscreen || !isTabActive} // Stricter disable for chat
+                  disabled={!isSessionPrimed || !isInFullscreen || !isTabActive} 
                 />
               )}
 
               <SessionControls
                 isSessionPrimed={isSessionPrimed}
-                isActive={isActive} // Timer actually running
+                isActive={isActive} 
                 onStartSession={handleStartSessionClick}
                 onReset={handleSessionResetButton}
               />
@@ -435,7 +434,6 @@ export default function FocusFlowApp(): React.JSX.Element {
               <div className="space-y-4">
                 <YouTubePlayer key={`youtube-${resetSignal}`} />
                 <PdfViewer key={`pdf-${resetSignal}`} />
-                <MusicPlayer key={`music-${resetSignal}`} />
               </div>
 
             </div>
