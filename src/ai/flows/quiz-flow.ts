@@ -16,8 +16,8 @@ import {z} from 'genkit';
 const MCQQuestionSchema = z.object({
   question: z.string().describe('The quiz question.'),
   options: z.array(z.string()).length(4).describe('An array of exactly 4 distinct multiple-choice options.'),
-  correctAnswer: z.string().describe('The correct answer to the question. This MUST be one of the antd_cdata_0_0an_options.'),
-  questionType: z.literal('multiple-choice').describe("The type of question, which MUST be 'multiple-choice'."),
+  correctAnswer: z.string().describe('The correct answer to the question. This MUST be one of the options.'),
+  questionType: z.string().describe("The type of question. For this quiz, it MUST always be the string 'multiple-choice'."),
 });
 
 const QuizInputSchema = z.object({
@@ -64,7 +64,7 @@ For notes-based quizzes, aim for a {{difficulty}} difficulty level.
 {{/if}}
 
 For ALL questions:
-1.  The questionType MUST be 'multiple-choice'.
+1.  The questionType field MUST be the string 'multiple-choice'.
 2.  You MUST provide exactly 4 distinct multiple-choice options.
 3.  The 'correctAnswer' MUST be one of these 4 options. Ensure the text of the correct answer exactly matches one of the options.
 4.  Ensure questions are clear, unambiguous, and test understanding of the provided content.
@@ -94,10 +94,17 @@ const quizGenerationFlow = ai.defineFlow(
     }
 
     // Validate that the correct answer is among the options for MCQs
-    // Genkit's schema validation should already enforce questionType: 'multiple-choice' and options.length === 4
     output.questions.forEach(q => {
+      if (q.questionType !== 'multiple-choice') {
+        console.warn(`AI Response Warning: questionType was "${q.questionType}" instead of "multiple-choice" for question "${q.question}". Proceeding, but this indicates the LLM deviated from instructions.`);
+        // Optionally, you could try to correct it here or throw an error if strictness is paramount.
+        // q.questionType = 'multiple-choice'; // Example correction
+      }
+      if (!q.options || q.options.length !== 4) {
+         console.error(`AI Response Error: Question "${q.question}" does not have exactly 4 options. Options: [${q.options ? q.options.join(", ") : 'undefined'}]`);
+        throw new Error(`AI generated an invalid MCQ: Question "${q.question}" does not have exactly 4 options. Please try generating the quiz again.`);
+      }
       if (!q.options.includes(q.correctAnswer)) {
-        // Log the problematic question for easier debugging if necessary
         console.error(`AI Response Error: Correct answer "${q.correctAnswer}" not in options for question "${q.question}". Options: [${q.options.join(", ")}]`);
         throw new Error(`AI generated an invalid MCQ: Correct answer for question "${q.question}" is not present in its options. Please try generating the quiz again.`);
       }
