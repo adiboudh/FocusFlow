@@ -2,20 +2,22 @@
 'use server';
 /**
  * @fileOverview Generates quizzes based on a topic or provided notes.
+ * All generated questions will be in Multiple Choice Question (MCQ) format.
  *
  * - generateQuiz - A function to generate quiz questions.
  * - QuizInput - The input type for the generateQuiz function.
- * - QuizOutput - The return type for the generateQuiz function.
+ * - QuizOutput - The return type for the generateQuiz function (all questions are MCQs).
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const QuizQuestionSchema = z.object({
+// Schema for a single Multiple Choice Question
+const MCQQuestionSchema = z.object({
   question: z.string().describe('The quiz question.'),
-  options: z.array(z.string()).optional().describe('An array of 4 multiple-choice options. Required if questionType is multiple-choice.'),
-  correctAnswer: z.string().describe('The correct answer to the question. If multiple-choice, this should be one of the provided options.'),
-  questionType: z.enum(['multiple-choice', 'open-ended']).describe('The type of question.'),
+  options: z.array(z.string()).length(4).describe('An array of exactly 4 distinct multiple-choice options.'),
+  correctAnswer: z.string().describe('The correct answer to the question. This MUST be one of the antd_cdata_0_0an_options.'),
+  questionType: z.literal('multiple-choice').describe("The type of question, which MUST be 'multiple-choice'."),
 });
 
 const QuizInputSchema = z.object({
@@ -26,11 +28,12 @@ const QuizInputSchema = z.object({
 });
 export type QuizInput = z.infer<typeof QuizInputSchema>;
 
-const QuizOutputSchema = z.object({
-  questions: z.array(QuizQuestionSchema).describe('An array of generated quiz questions.'),
+// Output schema ensuring all questions are MCQs
+const MCQQuizOutputSchema = z.object({
+  questions: z.array(MCQQuestionSchema).describe('An array of generated multiple-choice quiz questions.'),
   quizTitle: z.string().describe('A suitable title for the generated quiz.'),
 });
-export type QuizOutput = z.infer<typeof QuizOutputSchema>;
+export type QuizOutput = z.infer<typeof MCQQuizOutputSchema>;
 
 export async function generateQuiz(input: QuizInput): Promise<QuizOutput> {
   return quizGenerationFlow(input);
@@ -44,37 +47,38 @@ const PromptInputSchema = QuizInputSchema.extend({
 
 const prompt = ai.definePrompt({
   name: 'quizGenerationPrompt',
-  input: {schema: PromptInputSchema }, // Use the extended schema
-  output: {schema: QuizOutputSchema},
-  prompt: `You are an expert quiz generator. Your task is to create a {{numQuestions}}-question quiz based on the provided input.
-The quiz should help reinforce learning and recall.
+  input: {schema: PromptInputSchema },
+  output: {schema: MCQQuizOutputSchema}, // Use the strict MCQ output schema
+  prompt: `You are an expert quiz generator. Your task is to create a {{numQuestions}}-question quiz.
+The quiz should help reinforce learning and recall. All questions must be logical and in multiple-choice format.
 
 Input Type: {{inputType}}
 {{#if isTopic}}
 Topic: {{{content}}}
-Please generate questions relevant to this topic.
+Please generate insightful and logical multiple-choice questions relevant to this topic.
 {{else}}
 Notes:
 {{{content}}}
-Please generate questions based on these notes. For notes-based quizzes, aim for a {{difficulty}} difficulty level.
+Please generate insightful and logical multiple-choice questions based *only* on these notes.
+For notes-based quizzes, aim for a {{difficulty}} difficulty level.
 {{/if}}
 
-For each question:
-1.  Determine if it's best as 'multiple-choice' or 'open-ended'.
-2.  If 'multiple-choice', provide exactly 4 distinct options and ensure 'correctAnswer' is one of these options.
-3.  If 'open-ended', 'options' array should be omitted or empty. 'correctAnswer' should be a concise ideal answer.
-4.  Ensure questions are clear and unambiguous.
+For ALL questions:
+1.  The questionType MUST be 'multiple-choice'.
+2.  You MUST provide exactly 4 distinct multiple-choice options.
+3.  The 'correctAnswer' MUST be one of these 4 options. Ensure the text of the correct answer exactly matches one of the options.
+4.  Ensure questions are clear, unambiguous, and test understanding of the provided content.
 
 Also, provide a suitable 'quizTitle' for this set of questions.
-Return the output in the specified JSON format.
+Return the output in the specified JSON format matching the required schema.
 `,
 });
 
 const quizGenerationFlow = ai.defineFlow(
   {
     name: 'quizGenerationFlow',
-    inputSchema: QuizInputSchema, // The flow still accepts the original QuizInput
-    outputSchema: QuizOutputSchema,
+    inputSchema: QuizInputSchema,
+    outputSchema: MCQQuizOutputSchema, // Flow output is also strictly MCQ
   },
   async (input: QuizInput) => {
     const promptData = {
@@ -83,30 +87,19 @@ const quizGenerationFlow = ai.defineFlow(
       isNotes: input.inputType === 'notes',
     };
 
-    const {output} = await prompt(promptData); // Pass the augmented data to the prompt
+    const {output} = await prompt(promptData);
 
     if (!output || !output.questions || output.questions.length === 0) {
-      throw new Error('AI failed to generate quiz questions.');
+      throw new Error('AI failed to generate quiz questions or returned an empty quiz.');
     }
-    // Validate that multiple choice questions have options
+
+    // Validate that the correct answer is among the options for MCQs
+    // Genkit's schema validation should already enforce questionType: 'multiple-choice' and options.length === 4
     output.questions.forEach(q => {
-      if (q.questionType === 'multiple-choice' && (!q.options || q.options.length !== 4)) {
-        // Attempt to fix or mark as open-ended if options are invalid
-        if (q.options && q.options.length > 0 && q.options.length < 4) {
-            // If some options, pad or simplify
-            q.questionType = 'open-ended';
-            q.options = undefined;
-        } else {
-            q.questionType = 'open-ended';
-            q.options = undefined;
-        }
-        // Fallback: or throw new Error(`Multiple choice question "${q.question}" does not have 4 options.`);
-      }
-      if (q.questionType === 'multiple-choice' && q.options && !q.options.includes(q.correctAnswer)) {
-        // If correct answer not in options, default to first option or make open
-         q.questionType = 'open-ended';
-         q.options = undefined;
-         // Fallback: or throw new Error(`Correct answer for "${q.question}" is not in its options.`);
+      if (!q.options.includes(q.correctAnswer)) {
+        // Log the problematic question for easier debugging if necessary
+        console.error(`AI Response Error: Correct answer "${q.correctAnswer}" not in options for question "${q.question}". Options: [${q.options.join(", ")}]`);
+        throw new Error(`AI generated an invalid MCQ: Correct answer for question "${q.question}" is not present in its options. Please try generating the quiz again.`);
       }
     });
     return output;
