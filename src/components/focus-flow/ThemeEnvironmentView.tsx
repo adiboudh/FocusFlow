@@ -42,12 +42,10 @@ export function ThemeEnvironmentView({
     <div
       className={cn(
         'fixed inset-0 z-[100] flex flex-col items-center justify-center p-8 transition-all duration-500 ease-in-out',
-        // Add a very obvious fallback background. themeBackgroundClass should override this if its styles are applied.
-        'bg-pink-500', // Bright pink for easy visibility during debugging
-        themeBackgroundClass, // Apply the specific theme's background class
-        // This fallback is for when themeBackgroundClass itself is undefined/null, which shouldn't happen if a theme is selected.
+        themeBackgroundClass,
         !themeBackgroundClass && 'bg-background-deep-space-end'
       )}
+      style={{ backgroundColor: 'magenta' }} // FORCED DEBUG BACKGROUND
     >
       <div className="absolute top-4 right-4">
         <Button variant="ghost" size="icon" onClick={onExit} className="text-primary hover:bg-primary/20 bg-background/50 rounded-full p-2">
