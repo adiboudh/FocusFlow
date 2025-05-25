@@ -12,7 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import type { QuizOutput } from '@/ai/flows/quiz-flow'; // For onQuizGenerated prop type
 import { processPdfAndGenerateQuiz } from '@/ai/actions/process-pdf-quiz-action';
 
-const MAX_PDF_SIZE_BYTES = 50 * 1024 * 1024; // 50MB
+const MAX_PDF_SIZE_BYTES = 10 * 1024 * 1024; // 10MB limit
 
 interface PdfQuizGeneratorProps {
   onQuizGenerated: (quizData: QuizOutput) => void;
@@ -51,16 +51,25 @@ export function NotesQuizGenerator({ onQuizGenerated }: PdfQuizGeneratorProps) {
         const reader = new FileReader();
         reader.onloadend = () => {
           const result = reader.result as string;
-          const base64String = result.split(',')[1];
-          if (!base64String) {
-            toast({ title: 'Error reading PDF', description: 'Could not extract base64 data from the file.', variant: 'destructive' });
-            setPdfBase64Data(null);
-            setSelectedPdfName(null);
-            setPdfFile(null);
-            if(fileInputRef.current) fileInputRef.current.value = "";
-            return;
+          // Ensure result is a string and split correctly
+          if (typeof result === 'string' && result.includes(',')) {
+            const base64String = result.split(',')[1];
+            if (!base64String) {
+              toast({ title: 'Error reading PDF', description: 'Could not extract base64 data from the file.', variant: 'destructive' });
+              setPdfBase64Data(null);
+              setSelectedPdfName(null);
+              setPdfFile(null);
+              if(fileInputRef.current) fileInputRef.current.value = "";
+              return;
+            }
+            setPdfBase64Data(base64String);
+          } else {
+             toast({ title: 'Error reading PDF', description: 'File content could not be read as a data URL.', variant: 'destructive' });
+             setPdfBase64Data(null);
+             setSelectedPdfName(null);
+             setPdfFile(null);
+             if(fileInputRef.current) fileInputRef.current.value = "";
           }
-          setPdfBase64Data(base64String);
         };
         reader.onerror = () => {
             toast({ title: 'Error reading PDF', description: 'Failed to read the selected PDF file.', variant: 'destructive' });
@@ -144,7 +153,7 @@ export function NotesQuizGenerator({ onQuizGenerated }: PdfQuizGeneratorProps) {
             </Button>
           </div>
           <p className="text-xs text-muted-foreground mt-1.5">
-            For best results, please upload PDFs under {MAX_PDF_SIZE_BYTES / (1024 * 1024)}MB. Large files may take longer to process.
+            Max file size: {MAX_PDF_SIZE_BYTES / (1024 * 1024)}MB. Large files may take longer. (Google Vision API limit for inline content is ~20MB total request size).
           </p>
           {selectedPdfName && !pdfBase64Data && !isGenerating && (
             <p className="text-xs text-yellow-400 mt-1">Processing PDF... please wait.</p>
