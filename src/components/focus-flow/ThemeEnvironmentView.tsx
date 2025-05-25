@@ -9,7 +9,7 @@ import { XIcon } from 'lucide-react';
 
 interface ThemeEnvironmentViewProps {
   themeName: string;
-  backgroundImageUrl: string | null; // Can be from Pexels or a data URL for custom uploads
+  backgroundImageUrl: string | null;
   timeRemainingSeconds: number;
   onExit: () => void;
 }
@@ -21,30 +21,38 @@ export function ThemeEnvironmentView({
   onExit,
 }: ThemeEnvironmentViewProps): React.JSX.Element {
   
-  const backgroundStyle: React.CSSProperties = {
-    width: '100%',
-    height: '100%',
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
-    backgroundRepeat: 'no-repeat',
-    // Apply image if URL exists, otherwise just the fallback color
-    ...(backgroundImageUrl ? { backgroundImage: `url(${backgroundImageUrl})` } : {}),
-    // Always have a base background color from the theme.
-    // This will show if the image is loading or fails, or if no image URL.
-    backgroundColor: 'hsl(var(--background-deep-space-end))',
-  };
+  console.log("ThemeEnvironmentView rendering with backgroundImageUrl:", backgroundImageUrl);
+
+  const isDataUrl = backgroundImageUrl?.startsWith('data:');
 
   return (
     <div
       className={cn(
-        // This component will fill its parent (the fullscreen Card)
+        // This component fills its parent (the fullscreen Card)
         'relative w-full h-full flex flex-col items-center justify-between p-4 sm:p-8 transition-all duration-300 ease-in-out'
       )}
-      style={backgroundStyle}
+      style={{ 
+        backgroundColor: 'hsl(var(--background-deep-space-end))', // Always have a base dark background
+        ...(!isDataUrl && backgroundImageUrl ? { 
+            backgroundImage: `url(${backgroundImageUrl})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+        } : {})
+      }}
       data-testid="immersive-view"
     >
-      {/* Top Section: Exit Button and Theme Name */}
-      <div className="w-full flex justify-between items-start pt-0 px-0 sm:pt-4 sm:px-4">
+      {isDataUrl && backgroundImageUrl && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img 
+          src={backgroundImageUrl} 
+          alt={themeName || "Custom theme background"} 
+          className="absolute inset-0 w-full h-full object-cover z-0" 
+        />
+      )}
+
+      {/* UI Elements on top */}
+      <div className="relative z-10 w-full flex justify-between items-start pt-0 px-0 sm:pt-4 sm:px-4">
         <div className="p-2 rounded-md bg-black/60 backdrop-blur-sm">
           <p className="text-sm text-primary/80">
             Immersed in: {themeName}
@@ -61,11 +69,9 @@ export function ThemeEnvironmentView({
         </Button>
       </div>
 
-      {/* Spacer to push timer to bottom, as justify-between is on the main div */}
-      <div className="flex-grow"></div>
+      <div className="relative z-10 flex-grow"></div> {/* Spacer */}
 
-      {/* Bottom Section: Timer Display */}
-      <div className="w-full max-w-md sm:max-w-lg md:max-w-xl p-4 rounded-lg bg-black/60 backdrop-blur-md shadow-2xl mb-0 sm:mb-10">
+      <div className="relative z-10 w-full max-w-md sm:max-w-lg md:max-w-xl p-4 rounded-lg bg-black/60 backdrop-blur-md shadow-2xl mb-0 sm:mb-10">
         <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
       </div>
     </div>
