@@ -12,7 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import type { QuizOutput } from '@/ai/flows/quiz-flow'; // For onQuizGenerated prop type
 import { processPdfAndGenerateQuiz } from '@/ai/actions/process-pdf-quiz-action';
 
-const MAX_PDF_SIZE_BYTES = 15 * 1024 * 1024; // 15MB
+const MAX_PDF_SIZE_BYTES = 50 * 1024 * 1024; // 50MB
 
 interface PdfQuizGeneratorProps {
   onQuizGenerated: (quizData: QuizOutput) => void;
@@ -144,7 +144,7 @@ export function NotesQuizGenerator({ onQuizGenerated }: PdfQuizGeneratorProps) {
             </Button>
           </div>
           <p className="text-xs text-muted-foreground mt-1.5">
-            For best results, please upload PDFs under {MAX_PDF_SIZE_BYTES / (1024 * 1024)}MB (often around 100 pages or less).
+            For best results, please upload PDFs under {MAX_PDF_SIZE_BYTES / (1024 * 1024)}MB. Large files may take longer to process.
           </p>
           {selectedPdfName && !pdfBase64Data && !isGenerating && (
             <p className="text-xs text-yellow-400 mt-1">Processing PDF... please wait.</p>
@@ -204,3 +204,4 @@ export function NotesQuizGenerator({ onQuizGenerated }: PdfQuizGeneratorProps) {
     </Card>
   );
 }
+

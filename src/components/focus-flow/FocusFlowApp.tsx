@@ -656,38 +656,6 @@ return (
                       onStartSession={handleStartSessionClick}
                       onReset={handleSessionResetButton}
                     />
-                    {showMainFocusUI && ( // Only show these if not in settings and session primed
-                    <>
-                        <div className="text-sm text-center text-muted-foreground my-2 space-y-1">
-                        <div>
-                            Tab Changes: {tabSwitchCount} / {MAX_TAB_SWITCHES}
-                            {awayStartTime &&
-                            !isTabActive &&
-                            isSessionPrimed &&
-                            isActive &&
-                            !isPaused && (
-                                <span className="ml-2 text-destructive font-semibold">
-                                (Warning: Off-grid. Timer active!)
-                                </span>
-                            )}
-                        </div>
-                        </div>
-                        <Separator className="my-4 border-primary/20" />
-                        <FocusChatBox
-                        messages={chatMessages}
-                        onSendMessage={handleSendMessage}
-                        isResponding={isChatResponding}
-                        disabled={!isSessionPrimed || (!isInFullscreen && !isThemeViewActive) || !isTabActive || (isThemeViewActive && !isTabActive)}
-                        />
-                        <Separator className="my-4 border-primary/20" />
-                        <NotesQuizGenerator onQuizGenerated={handleGeneratePdfQuiz} />
-                        <Separator className="my-4 border-primary/20" />
-                        <div className="space-y-4">
-                        <YouTubePlayer key={`youtube-${resetSignal}`} />
-                        <PdfViewer key={`pdf-${resetSignal}`} />
-                        </div>
-                    </>
-                    )}
                     {showImmersiveThemeSelector && (
                       <div className="mt-6 p-4 border-t border-primary/20">
                         <h3 className="text-lg font-semibold text-center text-primary mb-3">
@@ -730,6 +698,39 @@ return (
                         </div>
                       </div>
                     )}
+                    { ( // Only show these if not in settings and session primed
+                    <>
+                        <div className="text-sm text-center text-muted-foreground my-2 space-y-1">
+                        <div>
+                            Tab Changes: {tabSwitchCount} / {MAX_TAB_SWITCHES}
+                            {awayStartTime &&
+                            !isTabActive &&
+                            isSessionPrimed &&
+                            isActive &&
+                            !isPaused && (
+                                <span className="ml-2 text-destructive font-semibold">
+                                (Warning: Off-grid. Timer active!)
+                                </span>
+                            )}
+                        </div>
+                        </div>
+                        <Separator className="my-4 border-primary/20" />
+                        <FocusChatBox
+                        messages={chatMessages}
+                        onSendMessage={handleSendMessage}
+                        isResponding={isChatResponding}
+                        disabled={!isSessionPrimed || (!isInFullscreen && !isThemeViewActive) || !isTabActive || (isThemeViewActive && !isTabActive)}
+                        />
+                        <Separator className="my-4 border-primary/20" />
+                        <NotesQuizGenerator onQuizGenerated={handleGeneratePdfQuiz} />
+                        <Separator className="my-4 border-primary/20" />
+                        <div className="space-y-4">
+                        <YouTubePlayer key={`youtube-${resetSignal}`} />
+                        <PdfViewer key={`pdf-${resetSignal}`} />
+                        </div>
+                    </>
+                    )}
+                    
                     
                     {!isSessionPrimed && !isInFullscreen && (
                       <p className="text-muted-foreground mt-4 text-center">
