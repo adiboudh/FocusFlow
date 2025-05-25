@@ -4,7 +4,7 @@
 @tailwind utilities;
 
 body {
-  font-family: var(--font-orbitron), monospace; /* Changed to Orbitron */
+  font-family: var(--font-roboto-slab), serif; /* Changed to Roboto Slab and added serif fallback */
   background: radial-gradient(ellipse at center, hsl(var(--background-deep-space-start)) 0%, hsl(var(--background-deep-space-end)) 100%);
   color: hsl(var(--foreground));
   overflow-x: hidden; /* Prevent horizontal scroll with potential wide elements */

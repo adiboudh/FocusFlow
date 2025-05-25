@@ -665,9 +665,50 @@ return (
                       isPaused={isPaused}
                       onStartSession={handleStartSessionClick}
                       onReset={handleSessionResetButton}
-                    />
+                    /> {isSessionPrimed && (
+                      <div className="mt-6 p-4 border-t border-primary/20">
+                        <h3 className="text-lg font-semibold text-center text-primary mb-3">
+                         ✨ Enter Immersive Environment
+                        </h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {allDisplayableThemes.map((theme) => (
+                            <ThemeSelectorCard key={theme.id} theme={theme} onSelect={() => handleEnterImmersiveTheme(theme)} />
+                          ))}
+                        </div>
+                        <div className="mt-4 pt-4 border-t border-primary/30">
+                          <h4 className="text-md font-semibold text-center text-primary mb-2">
+                            Upload Your Own Theme (Image)
+                          </h4>
+                          <div className="flex flex-col items-center space-y-2">
+                            <div className="relative w-full max-w-xs">
+                              <Input
+                                ref={customThemeInputRef}
+                                id="custom-theme-upload"
+                                type="file"
+                                accept="image/*"
+                                onChange={handleCustomThemeUpload}
+                                className="hidden"
+                              />
+                              <Button
+                                asChild
+                                variant="outline"
+                                className="w-full btn-light-sweep border-primary/40 hover:bg-primary/10 hover:text-primary"
+                              >
+                                <label htmlFor="custom-theme-upload" className="cursor-pointer flex items-center justify-center">
+                                  <UploadCloudIcon className="mr-2 h-4 w-4" /> Select Image
+                                </label>
+                              </Button>
+                            </div>
+                            <p className="text-xs text-muted-foreground">Select an image for a custom immersive background.</p>
+                            {customUploadedTheme && (
+                              <p className="text-xs text-green-400">Custom theme ready: {customUploadedTheme.description}</p>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    )}
                     
-                    {showMainFocusUI && (
+                    { (
                     <>
                         <div className="text-sm text-center text-muted-foreground my-2 space-y-1">
                         <div>
@@ -699,48 +740,7 @@ return (
                         </div>
                         
                         {/* Immersive Theme Selector - only if session primed and in fullscreen */}
-                        {showImmersiveThemeSelectorUI && (
-                          <div className="mt-6 p-4 border-t border-primary/20">
-                            <h3 className="text-lg font-semibold text-center text-primary mb-3">
-                             ✨ Enter Immersive Environment
-                            </h3>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                              {allDisplayableThemes.map((theme) => (
-                                <ThemeSelectorCard key={theme.id} theme={theme} onSelect={() => handleEnterImmersiveTheme(theme)} />
-                              ))}
-                            </div>
-                            <div className="mt-4 pt-4 border-t border-primary/30">
-                              <h4 className="text-md font-semibold text-center text-primary mb-2">
-                                Upload Your Own Theme (Image)
-                              </h4>
-                              <div className="flex flex-col items-center space-y-2">
-                                <div className="relative w-full max-w-xs">
-                                  <Input
-                                    ref={customThemeInputRef}
-                                    id="custom-theme-upload"
-                                    type="file"
-                                    accept="image/*"
-                                    onChange={handleCustomThemeUpload}
-                                    className="hidden"
-                                  />
-                                  <Button
-                                    asChild
-                                    variant="outline"
-                                    className="w-full btn-light-sweep border-primary/40 hover:bg-primary/10 hover:text-primary"
-                                  >
-                                    <label htmlFor="custom-theme-upload" className="cursor-pointer flex items-center justify-center">
-                                      <UploadCloudIcon className="mr-2 h-4 w-4" /> Select Image
-                                    </label>
-                                  </Button>
-                                </div>
-                                <p className="text-xs text-muted-foreground">Select an image for a custom immersive background.</p>
-                                {customUploadedTheme && (
-                                  <p className="text-xs text-green-400">Custom theme ready: {customUploadedTheme.description}</p>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        )}
+                       
                     </>
                     )}
                     
