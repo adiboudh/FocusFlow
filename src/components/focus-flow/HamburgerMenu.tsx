@@ -12,21 +12,35 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { MenuIcon, HomeIcon, InfoIcon, SettingsIcon, MaximizeIcon, MinimizeIcon, BookOpenTextIcon, LibraryIcon } from "lucide-react";
+import { MenuIcon, HomeIcon, InfoIcon, SettingsIcon, MaximizeIcon, MinimizeIcon, BookOpenTextIcon, LibraryIcon, XIcon } from "lucide-react";
 
 interface HamburgerMenuProps {
   toggleSettings: () => void;
   toggleAppFullscreen: () => void;
   isInFullscreen: boolean;
+  showSettings: boolean; // New prop to indicate if settings are open
 }
 
-export function HamburgerMenu({ toggleSettings, toggleAppFullscreen, isInFullscreen }: HamburgerMenuProps): React.JSX.Element {
+export function HamburgerMenu({ toggleSettings, toggleAppFullscreen, isInFullscreen, showSettings }: HamburgerMenuProps): React.JSX.Element {
+  if (showSettings) {
+    return (
+      <Button 
+        variant="ghost" 
+        size="icon" 
+        onClick={toggleSettings} 
+        className="text-primary hover:bg-primary/10 active:bg-primary/20"
+        aria-label="Close settings"
+      >
+        <XIcon className="h-7 w-7" />
+      </Button>
+    );
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10 active:bg-primary/20">
+        <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10 active:bg-primary/20" aria-label="Open menu">
           <MenuIcon className="h-7 w-7" />
-          <span className="sr-only">Open menu</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56 bg-card/90 backdrop-blur-lg border-primary/30 shadow-xl text-foreground">
