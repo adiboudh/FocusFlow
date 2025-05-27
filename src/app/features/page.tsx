@@ -52,14 +52,14 @@ export default function FeaturesPage() {
       description: 'Load and view your study materials or work documents directly within the app. Includes its own fullscreen mode for PDFs.',
     },
     {
-      icon: VideoIcon, // Replaced YoutubeIcon as it's not in lucide-react
+      icon: VideoIcon, 
       title: 'Integrated YouTube Player',
       description: 'Watch videos (e.g., study music, tutorials) without needing to switch tabs and risk distraction.',
     },
     {
       icon: VenetianMaskIcon,
       title: 'Immersive Visual Themes',
-      description: 'Select from various visual themes (e.g., "Solar System Voyage," "Zen Garden") for a more engaging full-page focus environment, complete with a timer overlay.',
+      description: 'Select from various visual themes (e.g., "T:0 Majestic Crane") for a more engaging full-page focus environment, complete with a timer overlay.',
     },
     {
       icon: ImageIcon,
@@ -72,20 +72,20 @@ export default function FeaturesPage() {
       description: 'Optionally, after your session, generate a 5-question quiz based on the topic you worked on to reinforce learning and recall.',
     },
     {
-      icon: MilestoneIcon, // Using MilestoneIcon as a metaphor for "PDF/Notes based quiz"
+      icon: MilestoneIcon,
       title: 'PDF & Notes-Based Quiz Generator',
-      description: 'Generate comprehension quizzes (MCQ format, logical questions) by uploading a PDF (text extracted via Google Cloud Vision API) or pasting your notes.',
+      description: 'Generate comprehension quizzes (MCQ format, logical questions) by uploading a PDF (text extracted via Google Cloud Vision API).',
     },
     {
-      icon: CheckCircleIcon, // Generic icon for UI/UX
+      icon: CheckCircleIcon,
       title: 'Futuristic 22nd-Century UI/UX',
-      description: 'Experience a sleek, dark interface with cyberpunk-inspired aesthetics, Orbitron font, and engaging animations.',
+      description: 'Experience a sleek, dark interface with cyberpunk-inspired aesthetics, Roboto Slab font, and engaging animations.',
     },
   ];
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-8 selection:bg-primary/30 selection:text-primary">
-      <Card className="w-full max-w-3xl holographic-panel-shadow bg-card/80 backdrop-blur-xl">
+    <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary">
+      <Card className="flex-grow flex flex-col holographic-panel-shadow bg-card/80 backdrop-blur-xl">
         <CardHeader className="border-b border-primary/20 pb-4">
           <div className="flex items-center justify-between">
             <CardTitle className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
@@ -103,7 +103,7 @@ export default function FeaturesPage() {
             Discover the powerful tools designed to enhance your productivity and maintain deep focus.
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-6 max-h-[70vh] overflow-y-auto">
+        <CardContent className="p-6 flex-grow overflow-y-auto">
           <ul className="divide-y divide-border">
             {features.map((feature) => (
               <FeatureItem
@@ -115,7 +115,7 @@ export default function FeaturesPage() {
             ))}
           </ul>
         </CardContent>
-        <CardFooter className="border-t border-primary/20 pt-4 flex justify-center">
+        <CardFooter className="border-t border-primary/20 pt-4 flex justify-center flex-shrink-0">
             <Button asChild variant="outline" className="btn-neural-reset border-primary/40 hover:bg-primary/10 hover:text-primary">
               <Link href="/">
                 <ArrowLeftIcon className="mr-2 h-5 w-5" />

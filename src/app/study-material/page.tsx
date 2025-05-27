@@ -8,8 +8,8 @@ import Link from 'next/link';
 
 export default function StudyMaterialPage() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-8 selection:bg-primary/30 selection:text-primary">
-      <Card className="w-full max-w-3xl holographic-panel-shadow bg-card/80 backdrop-blur-xl">
+    <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary">
+      <Card className="flex-grow flex flex-col holographic-panel-shadow bg-card/80 backdrop-blur-xl">
         <CardHeader className="border-b border-primary/20 pb-4">
           <div className="flex items-center justify-between">
             <CardTitle className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
@@ -27,12 +27,14 @@ export default function StudyMaterialPage() {
             Curated resources and materials to aid your learning and focus sessions. Coming Soon!
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-6 text-center">
-          <p className="text-lg text-muted-foreground">
-            Our study material hub is currently under construction. Check back soon!
+        <CardContent className="p-6 flex-grow flex flex-col items-center justify-center text-center">
+          <LibraryIcon className="w-24 h-24 text-primary/30 mb-6" />
+          <h2 className="text-2xl font-semibold text-foreground/90 mb-3">Resource Assimilation Pending</h2>
+          <p className="text-lg text-muted-foreground max-w-md">
+            Our knowledge compilers are curating vital study materials. This data nexus will be online shortly. Maintain optimal cognitive state!
           </p>
         </CardContent>
-        <CardFooter className="border-t border-primary/20 pt-4 flex justify-center">
+        <CardFooter className="border-t border-primary/20 pt-4 flex justify-center flex-shrink-0">
             <Button asChild variant="outline" className="btn-neural-reset border-primary/40 hover:bg-primary/10 hover:text-primary">
               <Link href="/">
                 <ArrowLeftIcon className="mr-2 h-5 w-5" />
