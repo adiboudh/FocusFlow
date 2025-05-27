@@ -6,7 +6,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
-import { SettingsIcon, XIcon, MaximizeIcon, MinimizeIcon, AlertTriangleIcon, ImageIcon, UploadCloudIcon, SproutIcon, InfoIcon, HomeIcon, BookOpenTextIcon, LibraryIcon, MenuIcon } from 'lucide-react';
+import { SettingsIcon, XIcon, MaximizeIcon, MinimizeIcon, AlertTriangleIcon, ImageIcon, UploadCloudIcon, SproutIcon, InfoIcon, VenetianMaskIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useTimer } from '@/hooks/useTimer';
 import { useScreenVisibility } from '@/hooks/useScreenVisibility';
@@ -16,8 +16,18 @@ import { processPdfAndGenerateQuiz } from '@/ai/actions/process-pdf-quiz-action'
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Label } from "@/components/ui/label";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { useIsMobile } from '@/hooks/use-mobile'; // For responsive header
 
 import { TimerDisplay } from './TimerDisplay';
 import { ProgressDisplay } from './ProgressDisplay';
@@ -102,10 +112,7 @@ const initialThemeOptions: ThemeOption[] = [
 export default function FocusFlowApp(): React.JSX.Element {
   const { toast } = useToast();
   const [sessionDurationMinutes, setSessionDurationMinutes] = useState(DEFAULT_SESSION_DURATION_MINUTES);
-  const [newDurationInput, setNewDurationInput] = useState(sessionDurationMinutes.toString());
-  const [showDurationEditor, setShowDurationEditor] = useState(false);
-
-
+  
   const [motivationalMessage, setMotivationalMessage] = useState<string | null>(MOTIVATIONAL_QUOTES[0]);
   const isTabActive = useScreenVisibility();
   const [showSettings, setShowSettings] = useState(false);
@@ -133,6 +140,8 @@ export default function FocusFlowApp(): React.JSX.Element {
   const [activeQuizData, setActiveQuizData] = useState<QuizOutput | null>(null);
   const [isGeneratingQuiz, setIsGeneratingQuiz] = useState(false);
   const [userQuizAnswers, setUserQuizAnswers] = useState<UserAnswer[]>([]);
+  const [showResetConfirmationDialog, setShowResetConfirmationDialog] = useState(false);
+  const isMobile = useIsMobile();
 
 
   const handleTimerEnd = useCallback(() => {
@@ -164,10 +173,6 @@ export default function FocusFlowApp(): React.JSX.Element {
     onEnd: handleTimerEnd,
   });
 
-  useEffect(() => {
-    setNewDurationInput(sessionDurationMinutes.toString());
-  }, [sessionDurationMinutes]);
-
 
   const handleFullReset = useCallback((reason: string, isViolation: boolean = false) => {
     const wasFullscreen = !!document.fullscreenElement;
@@ -192,7 +197,7 @@ export default function FocusFlowApp(): React.JSX.Element {
     setActiveQuizData(null);
     setIsGeneratingQuiz(false);
     setUserQuizAnswers([]);
-    setShowDurationEditor(false); 
+    setShowResetConfirmationDialog(false);
 
 
     setTimeout(() => {
@@ -222,12 +227,8 @@ export default function FocusFlowApp(): React.JSX.Element {
   const handleAppFullscreenChange = useCallback(() => {
     const appIsCurrentlyFullscreen = !!cardRef.current && !!document.fullscreenElement && document.fullscreenElement === cardRef.current;
     setIsInFullscreen(appIsCurrentlyFullscreen);
-    if (!appIsCurrentlyFullscreen && isSessionPrimed) {
-      // If user exits FS during a primed session, pause it (timer logic will handle this).
-      // Also, if they were in immersive theme view, exit that too.
-      if (isThemeViewActive) {
-        setIsThemeViewActive(false);
-      }
+    if (!appIsCurrentlyFullscreen && isSessionPrimed && !isThemeViewActive ) { // Don't auto-exit theme if fullscreen is lost
+       // If user exits FS during a primed session, pause it (timer logic will handle this).
     }
   }, [isSessionPrimed, isThemeViewActive]);
 
@@ -239,29 +240,29 @@ export default function FocusFlowApp(): React.JSX.Element {
 
 
   useEffect(() => {
-    if (showSettings) return; 
+    if (showSettings || isThemeViewActive || showQuizPromptDialog || isGeneratingQuiz || showResetConfirmationDialog) {
+        if (isActive && !isPaused) pauseTimer();
+        return;
+    }
 
     if (!isSessionPrimed) {
       if (isActive || isPaused) pauseTimer();
-      if (!isThemeViewActive && !activeQuizData && !showDurationEditor) setTimerStatusMessage("Activate session to begin.");
+      setTimerStatusMessage("Activate session to begin.");
       return;
     }
 
-    const shouldTimerRun = isInFullscreen && isTabActive && !showQuizPromptDialog && !isGeneratingQuiz;
+    const shouldTimerRun = isInFullscreen && isTabActive;
 
     if (shouldTimerRun) {
-        if (!isActive && !isPaused) startTimer();
-        else if (isPaused) startTimer(); 
+        if (!isActive && !isPaused) startTimer(); // Start if not already active/paused
+        else if (isPaused) startTimer(); // Resume if paused
         setTimerStatusMessage(null);
     } else {
         if (isActive && !isPaused) pauseTimer(); 
-        if (!isThemeViewActive && !activeQuizData && !showDurationEditor) {
-            if (!isInFullscreen) setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen.");
-            else if (!isTabActive) setTimerStatusMessage("Timer paused. Return to tab.");
-            else if (showQuizPromptDialog || isGeneratingQuiz) setTimerStatusMessage("Timer paused during quiz.");
-        }
+        if (!isInFullscreen) setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen.");
+        else if (!isTabActive) setTimerStatusMessage("Timer paused. Return to tab.");
     }
-  }, [isSessionPrimed, isInFullscreen, isTabActive, isActive, isPaused, startTimer, pauseTimer, isThemeViewActive, activeQuizData, showSettings, showQuizPromptDialog, isGeneratingQuiz, showDurationEditor]);
+  }, [isSessionPrimed, isInFullscreen, isTabActive, isActive, isPaused, startTimer, pauseTimer, showSettings, isThemeViewActive, showQuizPromptDialog, isGeneratingQuiz, showResetConfirmationDialog]);
 
 
   useEffect(() => {
@@ -347,26 +348,25 @@ export default function FocusFlowApp(): React.JSX.Element {
     setIsThemeViewActive(false); 
     setSelectedThemeId(null);
     setSelectedThemeImageUrl(null);
-    setShowSettings(false); // Ensure settings are closed
+    setShowSettings(false);
 
     if (cardRef.current && !document.fullscreenElement) {
       try {
         await cardRef.current.requestFullscreen();
-        // Fullscreen change event listener will set isInFullscreen
-        // The main useEffect will then prime the session if conditions are met after fullscreen
-        setIsSessionPrimed(true); // Prime session AFTER requesting fullscreen
+        setIsSessionPrimed(true);
       } catch (err) {
-        setIsSessionPrimed(true); // Still prime session if fullscreen fails
+        setIsSessionPrimed(true);
         setTimeout(() => {
             toast({ title: "Fullscreen Recommended", description: "FocusFlow operates best in fullscreen. Please enable it manually if auto-request failed.", variant: "default", duration: 7000 });
         },0);
       }
     } else if (cardRef.current && document.fullscreenElement === cardRef.current) {
-      setIsSessionPrimed(true); // Already fullscreen, prime session
+      setIsSessionPrimed(true);
     } else {
-      setIsSessionPrimed(true); // No cardRef, still prime
+      setIsSessionPrimed(true);
     }
   }, [isSessionPrimed, isActive, sessionDurationMinutes, resetTimer, toast]);
+
 
   const handleEnterImmersiveTheme = useCallback((theme: ThemeOption) => {
     if (!isInFullscreen) { 
@@ -383,36 +383,19 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   const handleExitImmersiveTheme = useCallback(() => {
     setIsThemeViewActive(false);
-    // Main app's fullscreen state (isInFullscreen) is handled by handleAppFullscreenChange
   }, []);
-
-  const handleSessionResetButton = () => {
-    const reason = isActive ? "Session manually reset by user during active focus." : "Session manually reset by user.";
-    handleFullReset(reason, false);
-  };
 
   const handleDurationChange = (newDuration: number) => {
     setSessionDurationMinutes(newDuration);
   };
 
-  const handleSetNewDurationFromPopover = () => {
-    const newDur = parseInt(newDurationInput, 10);
-    if (!isNaN(newDur) && newDur > 0) {
-      handleDurationChange(newDur);
-    }
-    setShowDurationEditor(false);
-  };
-
   const toggleSettings = () => {
     const nextShowSettings = !showSettings;
     if (nextShowSettings && isSessionPrimed) {
-      // If opening settings during a primed/active session, pause timer
       if (isActive && !isPaused) pauseTimer();
     }
-    if (nextShowSettings && isInFullscreen && !isThemeViewActive) { 
-        if (document.fullscreenElement === cardRef.current) {
-          document.exitFullscreen().catch(err => console.error("Error exiting fullscreen for settings:", err));
-        }
+     if (nextShowSettings && isInFullscreen && !isThemeViewActive && cardRef.current && document.fullscreenElement === cardRef.current) {
+        document.exitFullscreen().catch(err => console.error("Error exiting fullscreen for settings:", err));
     }
     setShowSettings(nextShowSettings);
   };
@@ -542,6 +525,20 @@ export default function FocusFlowApp(): React.JSX.Element {
       setIsSessionPrimed(false); 
     }
   };
+  
+  const handleTimerClick = () => {
+    if (isSessionPrimed) { // Active or paused session
+      setShowResetConfirmationDialog(true);
+    } else if (isSessionConfigurable) { // No active session, configurable
+      toggleSettings(); // Open settings to change default duration
+    }
+  };
+
+  const confirmResetSession = () => {
+    handleFullReset("Session timer manually reset via click.", false);
+    setShowResetConfirmationDialog(false);
+  };
+
 
   const currentThemeDetails = selectedThemeId
     ? (selectedThemeId === 'custom' && customUploadedTheme)
@@ -551,11 +548,55 @@ export default function FocusFlowApp(): React.JSX.Element {
   
   const allDisplayableThemes = customUploadedTheme ? [...initialThemeOptions, customUploadedTheme] : initialThemeOptions;
   
-  const isSessionConfigurable = !isSessionPrimed && !isActive && !isPaused && !showSettings && !isThemeViewActive && !activeQuizData && !isGeneratingQuiz;
-  const showImmersiveThemeSelector = isSessionPrimed && !showSettings && !isThemeViewActive && !activeQuizData && !isGeneratingQuiz;
-  const showImmersiveViewInsideCard = isSessionPrimed && isThemeViewActive && selectedThemeId && selectedThemeImageUrl && currentThemeDetails;
-  const showMainFocusUI = isSessionPrimed && !showSettings && !isThemeViewActive && !activeQuizData && !isGeneratingQuiz;
+  const isSessionConfigurable = !isSessionPrimed && !isActive && !isPaused && !showSettings && !isThemeViewActive && !activeQuizData && !isGeneratingQuiz && !showResetConfirmationDialog;
+  const showImmersiveThemeSelector = isSessionPrimed && isInFullscreen && !showSettings && !isThemeViewActive && !activeQuizData && !isGeneratingQuiz && !showResetConfirmationDialog;
+  
+  const showMainFocusUI = isSessionPrimed && !showSettings && !isThemeViewActive && !activeQuizData && !isGeneratingQuiz && !showResetConfirmationDialog;
   const showQuizDisplay = !!activeQuizData || isGeneratingQuiz;
+  const showSettingsUI = showSettings && !isThemeViewActive && !activeQuizData && !isGeneratingQuiz && !showResetConfirmationDialog;
+
+  const showImmersiveViewInsideCard = isSessionPrimed && isThemeViewActive && selectedThemeId && selectedThemeImageUrl && currentThemeDetails;
+
+  const renderHeaderControls = () => {
+    if (isMobile) {
+      return (
+        <HamburgerMenu
+          toggleSettings={toggleSettings}
+          toggleAppFullscreen={toggleAppFullscreen}
+          isInFullscreen={isInFullscreen}
+          showSettings={showSettings}
+        />
+      );
+    }
+    // Desktop: individual icons
+    return (
+      <div className="flex items-center space-x-1">
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={toggleAppFullscreen}
+          className="text-primary hover:bg-primary/10"
+          title={isInFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+        >
+          {isInFullscreen ? <MinimizeIcon className="h-6 w-6" /> : <MaximizeIcon className="h-6 w-6" />}
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={toggleSettings}
+          className="text-primary hover:bg-primary/10"
+          title={showSettings ? "Close Settings" : "Open Settings"}
+        >
+          {showSettings ? <XIcon className="h-6 w-6" /> : <SettingsIcon className="h-6 w-6" />}
+        </Button>
+        <Button asChild variant="ghost" size="icon" className="text-primary hover:bg-primary/10">
+          <Link href="/features" title="View Features">
+            <InfoIcon className="h-6 w-6" />
+          </Link>
+        </Button>
+      </div>
+    );
+  };
 
 
 return (
@@ -577,54 +618,30 @@ return (
             />
         ) : (
           <>
-            {(!showQuizDisplay && !showSettings) && (
+            {/* Header: Always show if not in immersive or quiz. Conditionally show "Settings" title or normal title */}
+            {(!isThemeViewActive && !showQuizDisplay) && (
               <CardHeader
                 className={cn(
                   "bg-transparent flex flex-row justify-between items-center p-4 border-b border-primary/20",
-                  (isInFullscreen) && "sticky top-0 z-[51] flex-shrink-0 backdrop-blur-sm bg-background-deep-space-end/50"
+                  isInFullscreen && "sticky top-0 z-[51] flex-shrink-0 backdrop-blur-sm bg-background-deep-space-end/50"
                 )}
               >
                 <CardTitle className="text-3xl font-black tracking-wider text-gradient-cyberpunk">
-                  FocusFlow
+                  {showSettingsUI ? "FocusFlow Settings" : "FocusFlow"}
                 </CardTitle>
-                <div className="flex items-center space-x-1">
-                  <HamburgerMenu
-                    toggleSettings={toggleSettings}
-                    toggleAppFullscreen={toggleAppFullscreen}
-                    isInFullscreen={isInFullscreen}
-                    showSettings={showSettings}
-                  />
-                </div>
-              </CardHeader>
-            )}
-             {showSettings && (
-              <CardHeader
-                className={cn(
-                  "bg-transparent flex flex-row justify-between items-center p-4 border-b border-primary/20",
-                   "sticky top-0 z-[51] flex-shrink-0 backdrop-blur-sm bg-background-deep-space-end/50" 
-                )}
-              >
-                <CardTitle className="text-3xl font-black tracking-wider text-gradient-cyberpunk">
-                  FocusFlow Settings
-                </CardTitle>
-                 <HamburgerMenu
-                    toggleSettings={toggleSettings}
-                    toggleAppFullscreen={toggleAppFullscreen}
-                    isInFullscreen={isInFullscreen}
-                    showSettings={showSettings}
-                  />
+                {renderHeaderControls()}
               </CardHeader>
             )}
             
-            {showSettings ? (
+            {showSettingsUI ? (
                <CardContent className={cn("flex-grow overflow-y-auto min-h-0 p-4 md:p-6", isInFullscreen ? "pt-2" : "pt-6")}>
                  <SessionConfiguration
                     sessionDurationMinutes={sessionDurationMinutes}
                     onDurationChange={handleDurationChange}
-                    disabled={isSessionPrimed || isActive || isPaused}
+                    disabled={isSessionPrimed || isActive || isPaused} // Duration setting is disabled if session is primed/active
                   />
                </CardContent>
-            ) : !showQuizDisplay ? ( 
+            ) : !showQuizDisplay && !isThemeViewActive ? ( 
               <>
                 <CardContent
                   className={cn(
@@ -633,41 +650,14 @@ return (
                     (isInFullscreen) && "pb-0" 
                   )}
                 >
+                  {/* Sticky Timer and Progress for Fullscreen Active Session */}
                   {(isSessionPrimed && isInFullscreen) && (
                     <div className="sticky top-0 z-10 py-2 bg-background/80 backdrop-blur-sm -mx-4 md:-mx-6 px-4 md:px-6 mb-2">
-                       <Popover open={showDurationEditor} onOpenChange={setShowDurationEditor}>
-                        <PopoverTrigger asChild disabled={!isSessionConfigurable}>
-                          <div
-                            className={cn(
-                              "cursor-default",
-                              isSessionConfigurable && "cursor-pointer hover:opacity-80 transition-opacity"
-                            )}
-                            title={isSessionConfigurable ? "Click to change duration" : "Duration cannot be changed during active session or settings"}
-                            onClick={() => isSessionConfigurable && setShowDurationEditor(true)}
-                          >
-                            <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
-                          </div>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-4 bg-card border-primary/30 shadow-xl">
-                          <div className="space-y-2">
-                            <Label htmlFor="duration-popover" className="text-sm font-medium text-primary">
-                              Set Session Duration (minutes)
-                            </Label>
-                            <Input
-                              id="duration-popover"
-                              type="number"
-                              value={newDurationInput}
-                              onChange={(e) => setNewDurationInput(e.target.value)}
-                              className="w-full text-base"
-                              min="1"
-                            />
-                            <div className="flex justify-end space-x-2 pt-2">
-                              <Button variant="ghost" size="sm" onClick={() => setShowDurationEditor(false)}>Cancel</Button>
-                              <Button size="sm" onClick={handleSetNewDurationFromPopover} className="btn-light-sweep">Set</Button>
-                            </div>
-                          </div>
-                        </PopoverContent>
-                      </Popover>
+                      <div onClick={handleTimerClick} className={cn(isSessionPrimed || isSessionConfigurable ? "cursor-pointer hover:opacity-80 transition-opacity" : "cursor-default")}
+                           title={isSessionPrimed ? "Click to reset session timer" : isSessionConfigurable ? "Click to change duration" : undefined}
+                      >
+                        <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
+                      </div>
                       <ProgressDisplay
                         timeRemainingSeconds={timeRemainingSeconds}
                         sessionDurationSeconds={sessionDurationMinutes * 60}
@@ -675,41 +665,14 @@ return (
                     </div>
                   )}
 
+                  {/* Timer and Progress for Normal View or Non-Primed Fullscreen */}
                   {(!isSessionPrimed || !isInFullscreen) && (
                     <>
-                      <Popover open={showDurationEditor} onOpenChange={setShowDurationEditor}>
-                        <PopoverTrigger asChild disabled={!isSessionConfigurable}>
-                          <div
-                            className={cn(
-                              "cursor-default",
-                              isSessionConfigurable && "cursor-pointer hover:opacity-80 transition-opacity"
-                            )}
-                            title={isSessionConfigurable ? "Click to change duration" : "Duration cannot be changed during active session or settings"}
-                            onClick={() => isSessionConfigurable && setShowDurationEditor(true)}
-                          >
-                            <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
-                          </div>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-4 bg-card border-primary/30 shadow-xl">
-                          <div className="space-y-2">
-                            <Label htmlFor="duration-popover-alt" className="text-sm font-medium text-primary">
-                              Set Session Duration (minutes)
-                            </Label>
-                            <Input
-                              id="duration-popover-alt"
-                              type="number"
-                              value={newDurationInput}
-                              onChange={(e) => setNewDurationInput(e.target.value)}
-                              className="w-full text-base"
-                              min="1"
-                            />
-                            <div className="flex justify-end space-x-2 pt-2">
-                              <Button variant="ghost" size="sm" onClick={() => setShowDurationEditor(false)}>Cancel</Button>
-                              <Button size="sm" onClick={handleSetNewDurationFromPopover} className="btn-light-sweep">Set</Button>
-                            </div>
-                          </div>
-                        </PopoverContent>
-                      </Popover>
+                      <div onClick={handleTimerClick} className={cn(isSessionPrimed || isSessionConfigurable ? "cursor-pointer hover:opacity-80 transition-opacity" : "cursor-default")}
+                           title={isSessionPrimed ? "Click to reset session timer" : isSessionConfigurable ? "Click to change duration" : undefined}
+                      >
+                        <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
+                      </div>
                       <ProgressDisplay
                         timeRemainingSeconds={timeRemainingSeconds}
                         sessionDurationSeconds={sessionDurationMinutes * 60}
@@ -717,7 +680,7 @@ return (
                     </>
                   )}
                     
-                    {timerStatusMessage && !showDurationEditor && (
+                    {timerStatusMessage && (
                       <div className="flex items-center justify-center text-sm text-yellow-400 p-2 my-2 bg-yellow-500/10 rounded-md border border-yellow-500/30">
                         <AlertTriangleIcon className="h-5 w-5 mr-2" />
                         {timerStatusMessage}
@@ -731,7 +694,7 @@ return (
                       isActive={isActive}
                       isPaused={isPaused}
                       onStartSession={handleStartSessionClick}
-                      onReset={handleSessionResetButton}
+                      onReset={() => handleFullReset("Session manually reset by user.", false)}
                     />
 
                     <div className="text-sm text-center text-muted-foreground my-2 space-y-1">
@@ -769,7 +732,7 @@ return (
                         <PdfViewer key={`pdf-${resetSignal}`} />
                     </div>
                     
-                    {showImmersiveThemeSelector && isInFullscreen && (
+                    {showImmersiveThemeSelector && (
                       <div className="mt-6 p-4 border-t border-primary/20">
                         <h3 className="text-lg font-semibold text-center text-primary mb-3">
                          ✨ Enter Immersive Environment
@@ -827,7 +790,7 @@ return (
                     )}
                   >
                     <p className="text-xs text-muted-foreground text-center w-full">
-                      {timerStatusMessage && !showDurationEditor
+                      {timerStatusMessage
                         ? timerStatusMessage
                         : isSessionPrimed && (isInFullscreen || isThemeViewActive) && !isPaused && isActive
                         ? "System primed. Focus stream active."
@@ -859,6 +822,20 @@ return (
           userAnswers={userQuizAnswers}
         />
       )}
+      <AlertDialog open={showResetConfirmationDialog} onOpenChange={setShowResetConfirmationDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Reset Session Timer?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will reset your current focus session progress. Are you sure?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmResetSession} className="btn-light-sweep">Reset Timer</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
@@ -899,3 +876,4 @@ const ThemeSelectorCard = ({ theme, onSelect }: ThemeSelectorCardProps) => (
       </CardContent>
   </Card>
 );
+
