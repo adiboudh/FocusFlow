@@ -1,18 +1,22 @@
+
 import type {Metadata} from 'next';
-import { Roboto_Slab } from 'next/font/google'; // Changed from Orbitron
+import Script from 'next/script'; // Import Script component
+import { Roboto_Slab } from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
-const robotoSlab = Roboto_Slab({ // Changed from orbitron
-  variable: '--font-roboto-slab', // Changed variable name
+const robotoSlab = Roboto_Slab({
+  variable: '--font-roboto-slab',
   subsets: ['latin'],
-  weight: ['400', '700', '900'], // Common weights, adjust if needed
+  weight: ['400', '700', '900'],
 });
 
 export const metadata: Metadata = {
   title: 'FocusFlow - Neural Enhancement Suite',
   description: 'Enhance your productivity with FocusFlow.',
 };
+
+const GA_MEASUREMENT_ID = 'G-X7BWBJ2NZ2'; // Your Measurement ID
 
 export default function RootLayout({
   children,
@@ -21,7 +25,28 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${robotoSlab.variable} antialiased`}> {/* Changed to robotoSlab.variable */}
+      <head>
+        {/* Google Analytics Gtag Script */}
+        <Script
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+        />
+        <Script
+          id="google-analytics"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${GA_MEASUREMENT_ID}', {
+                page_path: window.location.pathname,
+              });
+            `,
+          }}
+        />
+      </head>
+      <body className={`${robotoSlab.variable} antialiased`}>
         {children}
         <Toaster />
       </body>
