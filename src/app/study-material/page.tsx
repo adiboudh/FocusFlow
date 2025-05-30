@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -6,16 +7,11 @@ import { ArrowLeftIcon, LibraryIcon } from 'lucide-react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 
-// For a static client page like this, it's better to set metadata in its parent server component (e.g. layout.tsx)
-// or the page.tsx that renders it if it's a distinct route segment.
-// If this were a server component:
-/*
 export const metadata: Metadata = {
-  title: "Study Materials & Exam Prep Resources | AchieveWithFocus",
-  description: "Access study materials and exam preparation resources for JEE, NEET, SAT, ACT, and more. Resources coming soon to boost your learning!",
-  keywords: "study material, exam preparation, JEE notes, NEET resources, SAT prep, ACT study guides, competitive exam tips",
+  title: "Study Materials & Exam Prep Resources | AchieveWithFocus.com",
+  description: "Access curated study materials and exam preparation resources for JEE, NEET, UPSC, SAT, ACT, A-Levels, and other competitive exams. Boost your learning with FocusFlow! Content coming soon.",
+  keywords: "study material, exam preparation, JEE notes, NEET resources, SAT prep, ACT study guides, UPSC materials, A-Levels revision, competitive exam tips, student resources, FocusFlow study aids",
 };
-*/
 
 export default function StudyMaterialPage() {
   return (
@@ -24,7 +20,7 @@ export default function StudyMaterialPage() {
         <CardHeader className="border-b border-primary/20 pb-4">
           <div className="flex items-center justify-between">
             <CardTitle asChild>
-              <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
+              <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center"> {/* Changed to h1 */}
                 <LibraryIcon className="mr-3 h-8 w-8" />
                 Study Material Hub
               </h1>

@@ -40,8 +40,6 @@ import { ThemeEnvironmentView } from './ThemeEnvironmentView';
 import { QuizPromptDialog } from './QuizPromptDialog';
 import { QuizDisplay, type UserAnswer } from './QuizDisplay';
 import { NotesQuizGenerator } from './NotesQuizGenerator';
-// TypingAffirmation is removed as per user request
-// import { TypingAffirmation } from './TypingAffirmation';
 import { HamburgerMenu } from './HamburgerMenu';
 
 
@@ -153,7 +151,7 @@ export default function FocusFlowApp(): React.JSX.Element {
         description: `You've completed a ${sessionDurationMinutes}-minute focus session. Neural recalibration successful!`,
         duration: 7000,
       });
-    }, 0);
+    },0);
     setMotivationalMessage("🎉 Neural enhancement cycle complete! Your mind is now operating at peak efficiency!");
     setTabSwitchCount(0); 
     localStorage.removeItem(LOCAL_STORAGE_TIMER_KEY);
@@ -682,7 +680,7 @@ export default function FocusFlowApp(): React.JSX.Element {
   const stickyHeaderFooterClass = "sticky z-[51] backdrop-blur-sm bg-background-deep-space-end/50";
 
 
-return (
+  return (
     <div className="min-h-screen w-screen selection:bg-primary/30 selection:text-primary">
       <Card
         ref={cardRef}
@@ -708,7 +706,7 @@ return (
                   (isInFullscreen || !isMobile) && `${stickyHeaderFooterClass} top-0`
                 )}
               >
-                <CardTitle className="text-3xl font-black tracking-wider text-gradient-cyberpunk">
+                <CardTitle asChild className="text-3xl font-black tracking-wider text-gradient-cyberpunk">
                   <Link href="/">FocusFlow Settings</Link>
                 </CardTitle>
                 {renderHeaderControls()} 
@@ -723,8 +721,8 @@ return (
                   (isInFullscreen || !isMobile) && `${stickyHeaderFooterClass} top-0`
                 )}
               >
-                <CardTitle className="text-3xl font-black tracking-wider text-gradient-cyberpunk">
-                  <Link href="/">FocusFlow</Link>
+                <CardTitle asChild className="text-3xl font-black tracking-wider text-gradient-cyberpunk">
+                 <Link href="/">FocusFlow</Link>
                 </CardTitle>
                 {renderHeaderControls()}
               </CardHeader>
@@ -960,4 +958,3 @@ const ThemeSelectorCard = ({ theme, onSelect }: ThemeSelectorCardProps) => (
   </Card>
 );
 
-    

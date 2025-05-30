@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -6,17 +7,14 @@ import { ArrowLeftIcon, BotIcon, CheckCircleIcon, ImageIcon, InfoIcon, ListCheck
 import Link from 'next/link';
 import type { Metadata } from 'next';
 
-// Note: Metadata for client components is typically handled in the nearest parent server component (e.g., layout.tsx or page.tsx that renders it)
-// or by exporting a generateMetadata function if this were a dynamic route.
-// For a static client page like this, it's better to set metadata in its parent server component.
-// However, if this were a server component, this is how you'd do it:
-/*
+// Static metadata for client component, Next.js will pick this up if exported from page.tsx
+// However, for dynamic metadata or more complex scenarios, generateMetadata in a parent server component is preferred.
 export const metadata: Metadata = {
-  title: "FocusFlow Features: Timer, PDF Viewer, AI Chat & More | AchieveWithFocus",
-  description: "Explore FocusFlow's features: distraction-free timer, immersive themes, PDF/YouTube integration, AI chat, and quiz generator for enhanced study & productivity.",
-  keywords: "FocusFlow features, productivity tools, focus timer app, AI study assistant, PDF viewer for study, YouTube study tool, immersive study themes, quiz generator",
+  title: "FocusFlow Features: Timer, PDF Viewer, AI Chat & More | AchieveWithFocus.com",
+  description: "Explore FocusFlow's advanced features: distraction-free focus timer, immersive themes, integrated PDF/YouTube viewers, Gemini AI chat, and a powerful quiz generator for enhanced study & productivity.",
+  keywords: "FocusFlow features, productivity tools, focus timer app, AI study assistant, PDF viewer for study, YouTube study tool, immersive study themes, quiz generator, exam preparation app, student productivity, work focus app",
 };
-*/
+
 
 interface FeatureItemProps {
   icon: React.ElementType;
@@ -101,7 +99,7 @@ export default function FeaturesPage() {
         <CardHeader className="border-b border-primary/20 pb-4">
           <div className="flex items-center justify-between">
             <CardTitle asChild>
-              <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
+              <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center"> {/* Changed to h1 */}
                 <InfoIcon className="mr-3 h-8 w-8" />
                 FocusFlow Features
               </h1>
