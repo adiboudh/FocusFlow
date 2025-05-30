@@ -1,13 +1,9 @@
 
-'use client';
-
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeftIcon, BookOpenTextIcon } from 'lucide-react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-
-// Removed: export const metadata: Metadata = { ... }
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
