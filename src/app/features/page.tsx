@@ -1,3 +1,5 @@
+// This is intended to be a Server Component.
+// Do NOT add 'use client'; to this file if you want generateMetadata to work.
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,7 +14,6 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: "FocusFlow features, productivity tools, focus timer app, AI study assistant, PDF viewer for study, YouTube study tool, immersive study themes, quiz generator, exam preparation app, student productivity, work focus app, achievewithfocus.com, best productivity apps for students, study schedule for competitive exams, mindfulness for exam stress relief, last-minute exam preparation tips, JEE/NEET study focus tips, UPSC productivity strategies, CBSE exam time management, SAT/ACT study hacks, GRE/GMAT focus techniques, College exam productivity, A-Levels study strategies, GCSE revision focus tips, UKCAT exam preparation, MCAT study plan, Canadian university exam tips, IELTS focus strategies, ENEM study techniques, Vestibular productivity hacks, Brazilian exam focus tips, How to avoid distractions while studying",
   };
 }
-
 
 interface FeatureItemProps {
   icon: React.ElementType;
@@ -57,7 +58,7 @@ export default function FeaturesPage() {
     {
       icon: FileTextIcon,
       title: 'Integrated PDF Viewer',
-      description: 'Load and view your study materials or work documents directly within the app. Includes its own fullscreen mode for PDFs.',
+      description: 'Load and view your study materials or work documents directly within the app. Includes its own internal fullscreen mode for PDFs.',
     },
     {
       icon: VideoIcon, 

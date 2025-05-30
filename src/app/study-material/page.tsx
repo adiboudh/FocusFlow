@@ -1,3 +1,5 @@
+// This is intended to be a Server Component.
+// Do NOT add 'use client'; to this file if you want generateMetadata to work.
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
