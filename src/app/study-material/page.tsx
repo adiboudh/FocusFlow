@@ -1,10 +1,21 @@
-
 'use client';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeftIcon, LibraryIcon } from 'lucide-react';
 import Link from 'next/link';
+import type { Metadata } from 'next';
+
+// For a static client page like this, it's better to set metadata in its parent server component (e.g. layout.tsx)
+// or the page.tsx that renders it if it's a distinct route segment.
+// If this were a server component:
+/*
+export const metadata: Metadata = {
+  title: "Study Materials & Exam Prep Resources | AchieveWithFocus",
+  description: "Access study materials and exam preparation resources for JEE, NEET, SAT, ACT, and more. Resources coming soon to boost your learning!",
+  keywords: "study material, exam preparation, JEE notes, NEET resources, SAT prep, ACT study guides, competitive exam tips",
+};
+*/
 
 export default function StudyMaterialPage() {
   return (
@@ -12,9 +23,11 @@ export default function StudyMaterialPage() {
       <Card className="flex-grow flex flex-col holographic-panel-shadow bg-card/80 backdrop-blur-xl">
         <CardHeader className="border-b border-primary/20 pb-4">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
-              <LibraryIcon className="mr-3 h-8 w-8" />
-              Study Material Hub
+            <CardTitle asChild>
+              <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
+                <LibraryIcon className="mr-3 h-8 w-8" />
+                Study Material Hub
+              </h1>
             </CardTitle>
             <Button asChild variant="ghost" size="icon" className="text-primary hover:bg-primary/10">
               <Link href="/">
@@ -24,7 +37,7 @@ export default function StudyMaterialPage() {
             </Button>
           </div>
           <CardDescription className="text-foreground/80 pt-1">
-            Curated resources and materials to aid your learning and focus sessions. Coming Soon!
+            Curated resources and materials to aid your learning and focus sessions. Content coming soon!
           </CardDescription>
         </CardHeader>
         <CardContent className="p-6 flex-grow flex flex-col items-center justify-center text-center">

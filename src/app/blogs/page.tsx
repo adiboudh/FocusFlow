@@ -1,10 +1,22 @@
-
 'use client';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeftIcon, BookOpenTextIcon } from 'lucide-react';
 import Link from 'next/link';
+import type { Metadata } from 'next';
+
+// For a static client page like this, it's better to set metadata in its parent server component (e.g. layout.tsx)
+// or the page.tsx that renders it if it's a distinct route segment.
+// If this were a server component:
+/*
+export const metadata: Metadata = {
+  title: "Focus & Productivity Blog | Tips & Strategies | AchieveWithFocus",
+  description: "Discover tips, techniques, and strategies for improving focus, time management, and productivity for exams and work. Content coming soon!",
+  keywords: "focus blog, productivity blog, study tips, time management strategies, exam preparation, mindfulness, student wellness",
+};
+*/
+
 
 export default function BlogsPage() {
   return (
@@ -12,9 +24,11 @@ export default function BlogsPage() {
       <Card className="flex-grow flex flex-col holographic-panel-shadow bg-card/80 backdrop-blur-xl">
         <CardHeader className="border-b border-primary/20 pb-4">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
-              <BookOpenTextIcon className="mr-3 h-8 w-8" />
-              FocusFlow Blogs
+            <CardTitle asChild>
+              <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
+                <BookOpenTextIcon className="mr-3 h-8 w-8" />
+                FocusFlow Blogs
+              </h1>
             </CardTitle>
             <Button asChild variant="ghost" size="icon" className="text-primary hover:bg-primary/10">
               <Link href="/">
@@ -24,7 +38,7 @@ export default function BlogsPage() {
             </Button>
           </div>
           <CardDescription className="text-foreground/80 pt-1">
-            Insights and articles to enhance your focus and productivity. Coming Soon!
+            Insights and articles to enhance your focus and productivity. Content coming soon!
           </CardDescription>
         </CardHeader>
         <CardContent className="p-6 flex-grow flex flex-col items-center justify-center text-center">
