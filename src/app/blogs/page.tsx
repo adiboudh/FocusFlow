@@ -7,12 +7,15 @@ import { ArrowLeftIcon, BookOpenTextIcon } from 'lucide-react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: "FocusFlow Blog: Productivity & Exam Tips | AchieveWithFocus.com",
-  description: "Our FocusFlow blog offers productivity strategies, time management tips, and exam focus techniques for students tackling JEE, NEET, UPSC, SAT, ACT, A-Levels, and more. Content coming soon!",
-  keywords: "FocusFlow blog, productivity blog, exam tips, study strategies, time management, JEE focus, NEET preparation, UPSC study, SAT hacks, ACT tips, A-Levels revision, student wellness, mindfulness for exams",
-};
+// Removed: export const metadata: Metadata = { ... }
 
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "FocusFlow Blog: Productivity & Exam Tips | AchieveWithFocus.com",
+    description: "Our FocusFlow blog offers productivity strategies, time management tips, and exam focus techniques for students tackling JEE, NEET, UPSC, SAT, ACT, A-Levels, and more. Content coming soon!",
+    keywords: "FocusFlow blog, productivity blog, exam tips, study strategies, time management, JEE focus, NEET preparation, UPSC study, SAT hacks, ACT tips, A-Levels revision, student wellness, mindfulness for exams, achievewithfocus.com",
+  };
+}
 
 export default function BlogsPage() {
   return (
@@ -21,7 +24,7 @@ export default function BlogsPage() {
         <CardHeader className="border-b border-primary/20 pb-4">
           <div className="flex items-center justify-between">
             <CardTitle asChild>
-              <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center"> {/* Changed to h1 */}
+              <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
                 <BookOpenTextIcon className="mr-3 h-8 w-8" />
                 FocusFlow Blogs
               </h1>

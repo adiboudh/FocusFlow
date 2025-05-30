@@ -7,11 +7,15 @@ import { ArrowLeftIcon, LibraryIcon } from 'lucide-react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: "Study Materials & Exam Prep Resources | AchieveWithFocus.com",
-  description: "Access curated study materials and exam preparation resources for JEE, NEET, UPSC, SAT, ACT, A-Levels, and other competitive exams. Boost your learning with FocusFlow! Content coming soon.",
-  keywords: "study material, exam preparation, JEE notes, NEET resources, SAT prep, ACT study guides, UPSC materials, A-Levels revision, competitive exam tips, student resources, FocusFlow study aids",
-};
+// Removed: export const metadata: Metadata = { ... }
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "Study Materials & Exam Prep Resources | AchieveWithFocus.com",
+    description: "Access curated study materials and exam preparation resources for JEE, NEET, UPSC, SAT, ACT, A-Levels, and other competitive exams. Boost your learning with FocusFlow! Content coming soon.",
+    keywords: "study material, exam preparation, JEE notes, NEET resources, SAT prep, ACT study guides, UPSC materials, A-Levels revision, competitive exam tips, student resources, FocusFlow study aids",
+  };
+}
 
 export default function StudyMaterialPage() {
   return (
@@ -20,7 +24,7 @@ export default function StudyMaterialPage() {
         <CardHeader className="border-b border-primary/20 pb-4">
           <div className="flex items-center justify-between">
             <CardTitle asChild>
-              <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center"> {/* Changed to h1 */}
+              <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
                 <LibraryIcon className="mr-3 h-8 w-8" />
                 Study Material Hub
               </h1>

@@ -7,13 +7,15 @@ import { ArrowLeftIcon, BotIcon, CheckCircleIcon, ImageIcon, InfoIcon, ListCheck
 import Link from 'next/link';
 import type { Metadata } from 'next';
 
-// Static metadata for client component, Next.js will pick this up if exported from page.tsx
-// However, for dynamic metadata or more complex scenarios, generateMetadata in a parent server component is preferred.
-export const metadata: Metadata = {
-  title: "FocusFlow Features: Timer, PDF Viewer, AI Chat & More | AchieveWithFocus.com",
-  description: "Explore FocusFlow's advanced features: distraction-free focus timer, immersive themes, integrated PDF/YouTube viewers, Gemini AI chat, and a powerful quiz generator for enhanced study & productivity.",
-  keywords: "FocusFlow features, productivity tools, focus timer app, AI study assistant, PDF viewer for study, YouTube study tool, immersive study themes, quiz generator, exam preparation app, student productivity, work focus app",
-};
+// Removed: export const metadata: Metadata = { ... }
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "FocusFlow Features: Timer, PDF Viewer, AI Chat & More | AchieveWithFocus.com",
+    description: "Explore FocusFlow's advanced features: distraction-free focus timer, immersive themes, integrated PDF/YouTube viewers, Gemini AI chat, and a powerful quiz generator for enhanced study & productivity.",
+    keywords: "FocusFlow features, productivity tools, focus timer app, AI study assistant, PDF viewer for study, YouTube study tool, immersive study themes, quiz generator, exam preparation app, student productivity, work focus app, achievewithfocus.com, best productivity apps for students, study schedule for competitive exams, mindfulness for exam stress relief, last-minute exam preparation tips, JEE/NEET study focus tips, UPSC productivity strategies, CBSE exam time management, SAT/ACT study hacks, GRE/GMAT focus techniques, College exam productivity, A-Levels study strategies, GCSE revision focus tips, UKCAT exam preparation, MCAT study plan, Canadian university exam tips, IELTS focus strategies, ENEM study techniques, Vestibular productivity hacks, Brazilian exam focus tips",
+  };
+}
 
 
 interface FeatureItemProps {
@@ -69,7 +71,7 @@ export default function FeaturesPage() {
     {
       icon: VenetianMaskIcon,
       title: 'Immersive Visual Themes',
-      description: 'Select from various visual themes (e.g., "T:0 Majestic Crane") for a more engaging full-page focus environment, complete with a timer overlay.',
+      description: 'Select from various visual themes (e.g., "T:0 Majestic Crane") or upload your own image for a more engaging full-page focus environment, complete with a timer overlay.',
     },
     {
       icon: ImageIcon,
@@ -99,7 +101,7 @@ export default function FeaturesPage() {
         <CardHeader className="border-b border-primary/20 pb-4">
           <div className="flex items-center justify-between">
             <CardTitle asChild>
-              <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center"> {/* Changed to h1 */}
+              <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
                 <InfoIcon className="mr-3 h-8 w-8" />
                 FocusFlow Features
               </h1>
