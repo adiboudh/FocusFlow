@@ -1,5 +1,6 @@
-import * as React from "react"
 
+import * as React from "react"
+import { Slot } from "@radix-ui/react-slot" // Import Slot
 import { cn } from "@/lib/utils"
 
 const Card = React.forwardRef<
@@ -29,20 +30,25 @@ const CardHeader = React.forwardRef<
 ))
 CardHeader.displayName = "CardHeader"
 
+// Modify CardTitle to handle asChild
 const CardTitle = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn(
-      "text-2xl font-semibold leading-none tracking-tight",
-      className
-    )}
-    {...props}
-  />
-))
+  HTMLDivElement, // Still renders a div by default or the child's element
+  React.HTMLAttributes<HTMLDivElement> & { asChild?: boolean } // Add asChild to props type
+>(({ className, asChild = false, ...props }, ref) => {
+  const Comp = asChild ? Slot : "div" // Use Slot if asChild is true
+  return (
+    <Comp // Use Comp (which will be Slot or div)
+      ref={ref}
+      className={cn(
+        "text-2xl font-semibold leading-none tracking-tight", // Default CardTitle styles
+        className
+      )}
+      {...props} // Pass down all props, including children
+    />
+  )
+})
 CardTitle.displayName = "CardTitle"
+
 
 const CardDescription = React.forwardRef<
   HTMLDivElement,
