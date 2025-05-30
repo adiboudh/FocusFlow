@@ -3,27 +3,34 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeftIcon, BookOpenTextIcon, ClockIcon, TargetIcon, CalendarIcon, BrainIcon } from 'lucide-react'; // Corrected import for Clock, Target, etc.
+import { ArrowLeft, BookOpenText, Clock, Target, Calendar, Brain } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import type React from 'react';
 
-const blogPosts = [
+// Define the type for a blog post
+interface BlogPost {
+  id: number;
+  title: string;
+  description: string;
+  readTime: string;
+  category: string;
+  icon: React.ElementType;
+  content: string;
+}
+
+const blogPosts: BlogPost[] = [
   {
     id: 1,
     title: "Proven Time-Management Techniques for Busy Students",
     description: "Master the Pomodoro Technique, time-blocking, Eisenhower Matrix, and digital planning tools to maximize your productivity.",
     readTime: "8 min read",
     category: "Productivity",
-    icon: ClockIcon,
+    icon: Clock,
     content: `<h1>Proven Time-Management Techniques for Busy Students</h1>
-
-Being a student means juggling multiple responsibilities. The key to academic success isn't just working harder—it's working smarter.
-
+<p>Being a student means juggling multiple responsibilities. The key to academic success isn't just working harder—it's working smarter.</p>
 <h2>The Pomodoro Technique: Work in Focused Bursts</h2>
-
-The Pomodoro Technique is one of the most effective methods for maintaining focus and preventing burnout.
-
+<p>The Pomodoro Technique is one of the most effective methods for maintaining focus and preventing burnout.</p>
 <h3>How it works:</h3>
 <ol>
   <li>Choose a specific task to work on</li>
@@ -32,7 +39,6 @@ The Pomodoro Technique is one of the most effective methods for maintaining focu
   <li>Take a 5-minute break</li>
   <li>After every 4 Pomodoros, take a longer 15-30 minute break</li>
 </ol>
-
 <h3>Why it's effective for students:</h3>
 <ul>
   <li>Breaks large assignments into manageable chunks</li>
@@ -40,11 +46,8 @@ The Pomodoro Technique is one of the most effective methods for maintaining focu
   <li>Provides regular breaks to maintain mental freshness</li>
   <li>Makes it easier to track time spent on different subjects</li>
 </ul>
-
 <h2>Time-Blocking: Schedule Your Day Like a CEO</h2>
-
-Time-blocking involves dividing your day into specific blocks of time, each dedicated to particular activities.
-
+<p>Time-blocking involves dividing your day into specific blocks of time, each dedicated to particular activities.</p>
 <h3>Sample time-blocked schedule:</h3>
 <ul>
   <li>7:00-9:00 AM: Deep work (most challenging subject)</li>
@@ -54,17 +57,13 @@ Time-blocking involves dividing your day into specific blocks of time, each dedi
   <li>3:00-4:00 PM: Review notes</li>
   <li>4:00-6:00 PM: Assignments and homework</li>
 </ul>
-
 <h2>The Eisenhower Matrix: Prioritize Like a Pro</h2>
-
-This matrix helps you categorize tasks based on urgency and importance:
-
+<p>This matrix helps you categorize tasks based on urgency and importance:</p>
 <h3>Quadrant 1 (Urgent + Important): Crisis situations</h3>
 <ul>
   <li>Assignments due tomorrow</li>
   <li>Studying for exams this week</li>
 </ul>
-
 <h3>Quadrant 2 (Not Urgent + Important): Prevention and planning</h3>
 <ul>
   <li>Long-term project planning</li>
@@ -72,9 +71,7 @@ This matrix helps you categorize tasks based on urgency and importance:
   <li>Skill development</li>
 </ul>
 <p><strong>Strategy:</strong> Focus most energy on Quadrant 2 to prevent Quadrant 1 crises.</p>
-
 <h2>Digital Planning Tools</h2>
-
 <h3>Essential tools:</h3>
 <ul>
   <li><strong>Google Calendar:</strong> Perfect for time-blocking</li>
@@ -82,11 +79,8 @@ This matrix helps you categorize tasks based on urgency and importance:
   <li><strong>Notion:</strong> All-in-one workspace</li>
   <li><strong>Forest:</strong> Gamifies the Pomodoro technique</li>
 </ul>
-
 <h2>The Two-Minute Rule</h2>
-
 <p>If a task takes less than two minutes, do it immediately rather than adding it to your to-do list.</p>
-
 <h3>Examples:</h3>
 <ul>
   <li>Replying to simple emails</li>
@@ -101,24 +95,18 @@ This matrix helps you categorize tasks based on urgency and importance:
     description: "Step-by-step guide to creating morning vs. evening study blocks, incorporating breaks, and designing effective review sessions.",
     readTime: "10 min read",
     category: "Study Methods",
-    icon: TargetIcon,
+    icon: Target,
     content: `<h1>How to Build a Daily Study Routine That Actually Works</h1>
-
-Creating a sustainable study routine is crucial for academic success. Here's your step-by-step guide.
-
+<p>Creating a sustainable study routine is crucial for academic success. Here's your step-by-step guide.</p>
 <h2>Step 1: Assess Your Natural Rhythms</h2>
-
-Before building your routine, understand when you're naturally most alert.
-
+<p>Before building your routine, understand when you're naturally most alert.</p>
 <h3>Questions to ask yourself:</h3>
 <ul>
   <li>When do you feel most energetic during the day?</li>
   <li>What time do you naturally want to wake up?</li>
   <li>When do you find it easiest to concentrate on difficult material?</li>
 </ul>
-
 <h2>Step 2: Choose Your Study Schedule Style</h2>
-
 <h3>Morning Study Blocks (6:00-10:00 AM)</h3>
 <p><strong>Advantages:</strong></p>
 <ul>
@@ -141,7 +129,6 @@ Before building your routine, understand when you're naturally most alert.
   <li>8:15-9:45 AM: Second priority subject</li>
   <li>9:45-10:00 AM: Review and plan</li>
 </ul>
-
 <h3>Evening Study Blocks (7:00-11:00 PM)</h3>
 <p><strong>Advantages:</strong></p>
 <ul>
@@ -156,48 +143,39 @@ Before building your routine, understand when you're naturally most alert.
   <li>Group projects</li>
   <li>Reading and research</li>
 </ul>
-
 <h2>Step 3: Structure Your Study Sessions</h2>
-
-<h3>The Ideal Study Session:</h3>
-
+<p><strong>The Ideal Study Session:</strong></p>
 <p><strong>Preparation (5 minutes):</strong></p>
 <ul>
   <li>Clear your study space</li>
   <li>Gather materials</li>
   <li>Review session goals</li>
 </ul>
-
 <p><strong>Warm-up (10 minutes):</strong></p>
 <ul>
   <li>Review previous material</li>
   <li>Quick brain dump</li>
   <li>Set specific objectives</li>
 </ul>
-
 <p><strong>Deep Work (25-45 minutes):</strong></p>
 <ul>
   <li>Focus on challenging tasks</li>
   <li>Use active learning techniques</li>
   <li>Take notes by hand</li>
 </ul>
-
 <p><strong>Break (5-15 minutes):</strong></p>
 <ul>
   <li>Step away from study space</li>
   <li>Light physical activity</li>
   <li>Hydrate and snack</li>
 </ul>
-
 <p><strong>Review (10-15 minutes):</strong></p>
 <ul>
   <li>Summarize what you learned</li>
   <li>Connect to existing knowledge</li>
   <li>Note questions or unclear concepts</li>
 </ul>
-
 <h2>Step 4: Different Types of Study Activities</h2>
-
 <h3>Active Recall:</h3>
 <ul>
   <li>Quiz yourself without notes</li>
@@ -205,31 +183,25 @@ Before building your routine, understand when you're naturally most alert.
   <li>Use flashcards</li>
   <li>Write summaries from memory</li>
 </ul>
-
 <h3>Spaced Repetition:</h3>
 <ul>
   <li>Review at increasing intervals</li>
   <li>Use apps like Anki</li>
   <li>Schedule reviews for 1 day, 1 week, 1 month</li>
 </ul>
-
 <h3>Practice and Application:</h3>
 <ul>
   <li>Work through problems</li>
   <li>Complete sample exams</li>
   <li>Apply concepts to real scenarios</li>
 </ul>
-
 <h2>Step 5: Weekly Study Schedule</h2>
 <p><strong>Monday:</strong> Week planning and heavy lifting</p>
 <p><strong>Tuesday-Thursday:</strong> Consistent progress</p>
 <p><strong>Friday:</strong> Review and catch-up</p>
 <p><strong>Weekend:</strong> Deep work and preparation</p>
-
 <h2>Step 6: Build in Flexibility</h2>
-
 <p><strong>The 80/20 Rule:</strong> Stick to routine 80% of the time, allow 20% flexibility.</p>
-
 <h3>Essential self-care:</h3>
 <ul>
   <li>7-9 hours of sleep</li>
@@ -238,7 +210,6 @@ Before building your routine, understand when you're naturally most alert.
   <li>Social connections</li>
   <li>One full rest day per week</li>
 </ul>
-
 <h2>Creating Your Action Plan</h2>
 <p><strong>Week 1:</strong> Foundation building - assess rhythms, choose schedule</p>
 <p><strong>Week 2:</strong> Technique integration - implement Pomodoro, time-blocking</p>
@@ -247,17 +218,6 @@ Before building your routine, understand when you're naturally most alert.
 <p><em>Remember: Consistency over perfection. Start small and build gradually.</em></p>`
   }
 ];
-
-// Define the type for a blog post
-interface BlogPost {
-  id: number;
-  title: string;
-  description: string;
-  readTime: string;
-  category: string;
-  icon: React.ElementType;
-  content: string;
-}
 
 export default function BlogsClient() {
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
@@ -277,7 +237,7 @@ export default function BlogsClient() {
                   className="text-primary hover:bg-primary/10"
                   aria-label="Back to Blogs"
                 >
-                  <ArrowLeftIcon className="h-5 w-5" />
+                  <ArrowLeft className="h-5 w-5" />
                 </Button>
                 <div>
                   <h1 className="text-2xl font-black tracking-wider text-gradient-cyberpunk">
@@ -296,9 +256,10 @@ export default function BlogsClient() {
             </div>
           </CardHeader>
           <CardContent className="p-6 flex-grow overflow-y-auto">
-             {/* Using dangerouslySetInnerHTML to render HTML content from blog posts */}
-            <div className="prose prose-lg max-w-none dark:prose-invert text-foreground leading-relaxed prose-headings:text-gradient-cyberpunk prose-strong:text-primary"
-                 dangerouslySetInnerHTML={{ __html: selectedPost.content }} />
+            <div 
+              className="prose prose-lg max-w-none dark:prose-invert text-foreground leading-relaxed prose-headings:text-gradient-cyberpunk prose-strong:text-primary"
+              dangerouslySetInnerHTML={{ __html: selectedPost.content }} 
+            />
           </CardContent>
           <CardFooter className="border-t border-primary/20 pt-4 flex justify-between sticky bottom-0 bg-card/80 backdrop-blur-md">
             <Button 
@@ -306,7 +267,7 @@ export default function BlogsClient() {
               variant="outline" 
               className="btn-neural-reset border-primary/40 hover:bg-primary/10 hover:text-primary"
             >
-              <ArrowLeftIcon className="mr-2 h-4 w-4" />
+              <ArrowLeft className="mr-2 h-4 w-4" />
               Back to Blogs
             </Button>
           </CardFooter>
@@ -321,12 +282,12 @@ export default function BlogsClient() {
         <CardHeader className="border-b border-primary/20 pb-4">
           <div className="flex items-center justify-between">
              <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
-                <BookOpenTextIcon className="mr-3 h-8 w-8" />
+                <BookOpenText className="mr-3 h-8 w-8" />
                 FocusFlow Blogs
               </h1>
             <Button asChild variant="ghost" size="icon" className="text-primary hover:bg-primary/10">
               <Link href="/">
-                <ArrowLeftIcon className="h-6 w-6" />
+                <ArrowLeft className="h-6 w-6" />
                 <span className="sr-only">Back to FocusFlow</span>
               </Link>
             </Button>
@@ -336,7 +297,7 @@ export default function BlogsClient() {
           </CardDescription>
         </CardHeader>
         
-        <CardContent className="p-6 flex-grow">
+        <CardContent className="p-6 flex-grow overflow-y-auto"> {/* Added overflow-y-auto for scrolling if content exceeds height */}
           <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
             {blogPosts.map((post) => {
               const IconComponent = post.icon;
@@ -374,7 +335,7 @@ export default function BlogsClient() {
                       className="w-full justify-start p-0 h-auto text-primary hover:text-primary group-hover:translate-x-1 transition-transform duration-300 flex items-center"
                     >
                       Read Article
-                      <ArrowLeftIcon className="ml-2 h-4 w-4 rotate-180 transition-transform group-hover:translate-x-1" />
+                      <ArrowLeft className="ml-2 h-4 w-4 rotate-180 transition-transform group-hover:translate-x-1" />
                     </div>
                   </CardFooter>
                 </Card>
@@ -384,7 +345,7 @@ export default function BlogsClient() {
           
           <div className="mt-12 p-6 bg-gradient-to-br from-primary/10 via-primary/5 to-accent/10 rounded-lg border border-primary/20">
             <div className="flex items-center space-x-3 mb-4">
-              <BrainIcon className="h-6 w-6 text-primary" />
+              <Brain className="h-6 w-6 text-primary" />
               <h3 className="text-xl font-semibold text-foreground">
                 Why These Techniques Work
               </h3>
@@ -394,17 +355,17 @@ export default function BlogsClient() {
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
               <div className="text-center p-4 bg-card/60 rounded-lg border border-primary/20">
-                <CalendarIcon className="h-8 w-8 text-primary mx-auto mb-2" />
+                <Calendar className="h-8 w-8 text-primary mx-auto mb-2" />
                 <h4 className="font-semibold text-foreground mb-1">Time Management</h4>
                 <p className="text-sm text-muted-foreground">Proven scheduling techniques</p>
               </div>
               <div className="text-center p-4 bg-card/60 rounded-lg border border-primary/20">
-                <TargetIcon className="h-8 w-8 text-primary mx-auto mb-2" />
+                <Target className="h-8 w-8 text-primary mx-auto mb-2" />
                 <h4 className="font-semibold text-foreground mb-1">Focus Methods</h4>
                 <p className="text-sm text-muted-foreground">Science-backed concentration</p>
               </div>
               <div className="text-center p-4 bg-card/60 rounded-lg border border-primary/20">
-                <BrainIcon className="h-8 w-8 text-primary mx-auto mb-2" />
+                <Brain className="h-8 w-8 text-primary mx-auto mb-2" />
                 <h4 className="font-semibold text-foreground mb-1">Study Strategies</h4>
                 <p className="text-sm text-muted-foreground">Effective learning techniques</p>
               </div>
@@ -415,7 +376,7 @@ export default function BlogsClient() {
         <CardFooter className="border-t border-primary/20 pt-4 flex justify-center flex-shrink-0">
           <Button asChild variant="outline" className="btn-neural-reset border-primary/40 hover:bg-primary/10 hover:text-primary">
             <Link href="/">
-                <ArrowLeftIcon className="mr-2 h-5 w-5" />
+                <ArrowLeft className="mr-2 h-5 w-5" />
                 Return to FocusFlow
             </Link>
           </Button>
