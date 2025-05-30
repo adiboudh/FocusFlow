@@ -1,10 +1,11 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeftIcon, LibraryIcon } from 'lucide-react';
 import Link from 'next/link';
-import type React from 'react'; // Import React for JSX types
+import type React from 'react';
 
 export default function StudyMaterialClient() {
   return (
@@ -12,12 +13,10 @@ export default function StudyMaterialClient() {
       <Card className="flex-grow flex flex-col holographic-panel-shadow bg-card/80 backdrop-blur-xl">
         <CardHeader className="border-b border-primary/20 pb-4">
           <div className="flex items-center justify-between">
-            <CardTitle asChild>
-              <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
+            <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
                 <LibraryIcon className="mr-3 h-8 w-8" />
                 Study Material Hub
-              </h1>
-            </CardTitle>
+            </h1>
             <Button asChild variant="ghost" size="icon" className="text-primary hover:bg-primary/10">
               <Link href="/">
                 <ArrowLeftIcon className="h-6 w-6" />

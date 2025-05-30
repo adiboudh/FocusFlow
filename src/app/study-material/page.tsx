@@ -1,6 +1,7 @@
+
 // src/app/study-material/page.tsx (Server Component)
 import type { Metadata } from 'next';
-import StudyMaterialClient from './StudyMaterialClient';
+import StudyMaterialClient from './StudyMaterialClient'; // Ensure this path is correct
 
 export async function generateMetadata(): Promise<Metadata> {
   return {

@@ -1,6 +1,7 @@
+
 // src/app/blogs/page.tsx (Server Component)
 import type { Metadata } from 'next';
-import BlogsClient from './BlogsClient';
+import BlogsClient from './BlogsClient'; // Ensure this path is correct
 
 export async function generateMetadata(): Promise<Metadata> {
   return {

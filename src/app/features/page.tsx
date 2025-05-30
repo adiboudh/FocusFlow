@@ -1,6 +1,7 @@
+
 // src/app/features/page.tsx (Server Component)
 import type { Metadata } from 'next';
-import FeaturesClient from './FeaturesClient';
+import FeaturesClient from './FeaturesClient'; // Ensure this path is correct
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
