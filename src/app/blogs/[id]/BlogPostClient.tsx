@@ -6,14 +6,15 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import type React from 'react';
-import type { BlogPost } from '@/lib/blogData';
+import type { BlogPost } from '@/lib/blogData'; // iconMap is not needed here if we pass iconName
+import { iconMap } from '@/lib/blogData'; // iconMap for rendering
 
 interface BlogPostClientProps {
   post: BlogPost;
 }
 
 export default function BlogPostClient({ post }: BlogPostClientProps) {
-  const IconComponent = post.icon;
+  const IconComponent = iconMap[post.iconName]; // Look up icon component using the name
 
   return (
     <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary">
@@ -35,6 +36,11 @@ export default function BlogPostClient({ post }: BlogPostClientProps) {
                   {post.title}
                 </h1>
                 <div className="flex items-center space-x-2 sm:space-x-4 mt-1 sm:mt-2">
+                  {IconComponent && ( // Render icon if it exists
+                    <div className="p-1.5 bg-primary/10 rounded-lg">
+                       <IconComponent className="h-4 w-4 text-primary" />
+                    </div>
+                  )}
                   <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 bg-primary/20 text-primary text-xs rounded-full">
                     {post.category}
                   </span>

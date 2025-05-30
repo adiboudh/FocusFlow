@@ -1,19 +1,29 @@
 
 import type React from 'react';
-import { Clock, Target } from 'lucide-react';
+import { Clock, Target, Calendar, BrainIcon, BookOpenText, LibraryIcon } from 'lucide-react';
 
 // Define the type for a blog post
 export interface BlogPost {
   id: number;
-  slug: string; // Added for URL generation
+  slug: string;
   title: string;
   description: string;
   readTime: string;
   category: string;
-  icon: React.ElementType;
+  iconName: keyof typeof iconMap; // Store the name of the icon
   content: string; // HTML content
-  keywords: string[]; // Keywords for individual post SEO
+  keywords: string[];
 }
+
+// Centralized map for icons
+export const iconMap = {
+  Clock,
+  Target,
+  Calendar,
+  Brain: BrainIcon, // Using BrainIcon from lucide-react for consistency
+  BookOpenText,
+  LibraryIcon,
+};
 
 export const blogPosts: BlogPost[] = [
   {
@@ -23,7 +33,7 @@ export const blogPosts: BlogPost[] = [
     description: "Master the Pomodoro Technique, time-blocking, Eisenhower Matrix, and digital planning tools to maximize your productivity for exams like JEE, NEET, SAT.",
     readTime: "8 min read",
     category: "Productivity",
-    icon: Clock,
+    iconName: "Clock",
     keywords: ["time management", "study productivity", "Pomodoro technique", "Eisenhower Matrix", "student tips", "exam preparation", "JEE", "NEET", "SAT"],
     content: `<h1>Proven Time-Management Techniques for Busy Students</h1>
 <p>Being a student means juggling multiple responsibilities. The key to academic success isn't just working harder—it's working smarter, especially when preparing for exams like JEE, NEET, or the SAT.</p>
@@ -94,7 +104,7 @@ export const blogPosts: BlogPost[] = [
     description: "Step-by-step guide to creating effective morning vs. evening study blocks, incorporating breaks, and designing review sessions for exams like UPSC, A-Levels, MCAT.",
     readTime: "10 min read",
     category: "Study Methods",
-    icon: Target,
+    iconName: "Target",
     keywords: ["study routine", "daily study plan", "exam schedule", "revision techniques", "active recall", "spaced repetition", "UPSC", "A-Levels", "MCAT"],
     content: `<h1>How to Build a Daily Study Routine That Actually Works</h1>
 <p>Creating a sustainable study routine is crucial for academic success, especially for demanding exams like UPSC, A-Levels, or the MCAT. Here's your step-by-step guide.</p>

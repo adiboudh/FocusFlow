@@ -3,13 +3,12 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, BookOpenText } from 'lucide-react';
+import { ArrowLeft, BookOpenText, Calendar, BrainIcon, Clock, Target } from 'lucide-react';
 import Link from 'next/link';
 import type React from 'react';
-import { blogPosts, type BlogPost } from '@/lib/blogData'; // Import from shared data file
+import { blogPosts, type BlogPost, iconMap } from '@/lib/blogData';
 
 export default function BlogsClient() {
-  // This component now only lists blogs. Individual post display is handled by /blogs/[id]/page.tsx
   return (
     <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary">
       <Card className="flex-grow flex flex-col holographic-panel-shadow bg-card/80 backdrop-blur-xl">
@@ -34,7 +33,7 @@ export default function BlogsClient() {
         <CardContent className="p-4 sm:p-6 flex-grow overflow-y-auto">
           <div className="grid gap-4 sm:gap-6 md:grid-cols-1 lg:grid-cols-2">
             {blogPosts.map((post) => {
-              const IconComponent = post.icon;
+              const IconComponent = iconMap[post.iconName] || Clock; // Default to Clock if name not found
               return (
                 <Link key={post.id} href={`/blogs/${post.slug}`} passHref legacyBehavior>
                   <Card
