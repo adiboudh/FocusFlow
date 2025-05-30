@@ -40,6 +40,8 @@ import { ThemeEnvironmentView } from './ThemeEnvironmentView';
 import { QuizPromptDialog } from './QuizPromptDialog';
 import { QuizDisplay, type UserAnswer } from './QuizDisplay';
 import { NotesQuizGenerator } from './NotesQuizGenerator';
+// TypingAffirmation is removed as per user request
+// import { TypingAffirmation } from './TypingAffirmation';
 import { HamburgerMenu } from './HamburgerMenu';
 
 
@@ -175,7 +177,7 @@ export default function FocusFlowApp(): React.JSX.Element {
   });
 
 
-  const handleFullReset = useCallback((reason: string, isViolation: boolean = false) => {
+  const handleFullReset = useCallback((reason: string, isViolation: boolean = false, silent: boolean = false) => {
     const wasFullscreen = !!document.fullscreenElement;
 
     localStorage.removeItem(LOCAL_STORAGE_TIMER_KEY);
@@ -202,15 +204,17 @@ export default function FocusFlowApp(): React.JSX.Element {
     setShowResetConfirmationDialog(false);
     setShowSettings(false);
 
-    setTimeout(() => {
-        toast({
-        title: isViolation ? "Session Integrity Compromised!" : "Session Reset",
-        description: reason,
-        variant: isViolation ? "destructive" : "default",
-        duration: 7000,
-        });
-    }, 0);
-
+    if (!silent) {
+        setTimeout(() => {
+            toast({
+            title: isViolation ? "Session Integrity Compromised!" : "Session Reset",
+            description: reason,
+            variant: isViolation ? "destructive" : "default",
+            duration: 7000,
+            });
+        }, 0);
+    }
+    
     if (wasFullscreen && document.fullscreenElement) {
         document.exitFullscreen().catch(err => console.error("Error exiting fullscreen on reset:", err));
     }
@@ -245,25 +249,24 @@ export default function FocusFlowApp(): React.JSX.Element {
       if (savedStateRaw) {
         const savedState = JSON.parse(savedStateRaw);
         if (savedState.isPrimed) {
-          setSessionDurationMinutes(savedState.duration / 60); // Update main duration
-          setDuration(savedState.duration); // Set duration in useTimer
-          resetTimer(savedState.timeRemaining); // Set time remaining
+          setSessionDurationMinutes(savedState.duration / 60); 
+          setDuration(savedState.duration); 
+          resetTimer(savedState.timeRemaining); 
           setIsSessionPrimed(true);
           
           if (savedState.isPaused) {
-            pauseTimer(); // Explicitly pause if it was saved as paused
+            pauseTimer(); 
           }
-          // The main timer logic useEffect will handle actual starting if conditions are met
           setTimerStatusMessage("Session loaded. Resume focus when conditions are met.");
         }
-        localStorage.removeItem(LOCAL_STORAGE_TIMER_KEY); // Clear after loading
+        localStorage.removeItem(LOCAL_STORAGE_TIMER_KEY); 
       }
     } catch (error) {
       console.error("Error loading timer state from localStorage:", error);
-      localStorage.removeItem(LOCAL_STORAGE_TIMER_KEY); // Clear if corrupt
+      localStorage.removeItem(LOCAL_STORAGE_TIMER_KEY); 
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // Run only on mount
+  }, []); 
 
 
   // Effect to save timer state to localStorage on unmount or when navigating away
@@ -274,24 +277,24 @@ export default function FocusFlowApp(): React.JSX.Element {
           LOCAL_STORAGE_TIMER_KEY,
           JSON.stringify({
             timeRemaining: timeRemainingSeconds,
-            isActive, // Save current active state
-            isPaused, // Save current paused state
+            isActive, 
+            isPaused, 
             duration: sessionDurationMinutes * 60,
             isSessionPrimed
           })
         );
       }
     };
-    window.addEventListener('beforeunload', saveState); // For tab/browser close
+    window.addEventListener('beforeunload', saveState); 
     return () => {
-      saveState(); // For component unmount (Next.js Link navigation)
+      saveState(); 
       window.removeEventListener('beforeunload', saveState);
     };
   }, [isSessionPrimed, isActive, isPaused, timeRemainingSeconds, sessionDurationMinutes]);
 
 
   useEffect(() => {
-    if (showSettings || showQuizPromptDialog || isGeneratingQuiz || showResetConfirmationDialog) {
+    if (showSettings || showQuizPromptDialog || isGeneratingQuiz || showResetConfirmationDialog || isThemeViewActive) {
         if (isActive && !isPaused) pauseTimer();
  return;
     }
@@ -327,6 +330,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                  if (isPaused) startTimer();
                 setTimerStatusMessage(null);
              } else if (isPaused) {
+                // Already paused, keep status message if set by fullscreen/tab logic
              } else {
                  pauseTimer();
                  if (!isInFullscreen) setTimerStatusMessage("Timer paused in theme. Re-enter app fullscreen.");
@@ -387,7 +391,7 @@ export default function FocusFlowApp(): React.JSX.Element {
   }, [isTabActive, awayStartTime, isSessionPrimed, isActive, isPaused, handleFullReset, isInFullscreen, isThemeViewActive]);
 
   useEffect(() => {
-    if (!isSessionPrimed) { // Only set duration if session is not primed (or just reset)
+    if (!isSessionPrimed) { 
         setDuration(sessionDurationMinutes * 60);
         setMotivationalMessage(MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]);
         setChatMessages([]);
@@ -408,9 +412,9 @@ export default function FocusFlowApp(): React.JSX.Element {
   const handleStartSessionClick = useCallback(async () => {
     if (isSessionPrimed || isActive) return; 
 
-    handleFullReset("Initializing new focus sequence.", false, true); // Silent reset
+    handleFullReset("Initializing new focus sequence.", false, true); 
     
-    setIsSessionPrimed(true);
+    setIsSessionPrimed(true); 
 
     if (cardRef.current && !document.fullscreenElement) {
       try {
@@ -433,7 +437,7 @@ export default function FocusFlowApp(): React.JSX.Element {
     setSelectedThemeImageUrl(theme.imageUrl || null);
     setIsThemeViewActive(true);
     setTimerStatusMessage(null); 
-  }, [isInFullscreen, toast]);
+  }, [isInFullscreen, toast]); 
 
   const handleExitImmersiveTheme = useCallback(() => {
     setIsThemeViewActive(false);
@@ -441,7 +445,7 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   const handleDurationChange = (newDuration: number) => {
     setSessionDurationMinutes(newDuration);
-    if (!isSessionPrimed && !isActive && !isPaused) { // Update timer if not running
+    if (!isSessionPrimed && !isActive && !isPaused) { 
       resetTimer(newDuration * 60);
     }
   };
@@ -459,6 +463,7 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   const toggleAppFullscreen = useCallback(() => {
     if (!cardRef.current) return;
+    
     if (isSessionPrimed && isActive && !isPaused) {
         setTimeout(() => {
             toast({ title: "Action Restricted", description: "Please pause or reset the active session to exit fullscreen via this button.", variant: "default"});
@@ -653,21 +658,21 @@ export default function FocusFlowApp(): React.JSX.Element {
             asChild
             className="px-3 py-1.5 text-sm text-primary/80 hover:text-primary hover:bg-primary/10 rounded-md transition-all duration-300 ease-in-out transform hover:scale-105"
           >
-            <Link href="/features">Features</Link>
+            <Link href="/features"><span>Features</span></Link>
           </Button>
           <Button
             variant="link"
             asChild
             className="px-3 py-1.5 text-sm text-primary/80 hover:text-primary hover:bg-primary/10 rounded-md transition-all duration-300 ease-in-out transform hover:scale-105"
           >
-            <Link href="/blogs">Blogs</Link>
+            <Link href="/blogs"><span>Blogs</span></Link>
           </Button>
           <Button
             variant="link"
             asChild
             className="px-3 py-1.5 text-sm text-primary/80 hover:text-primary hover:bg-primary/10 rounded-md transition-all duration-300 ease-in-out transform hover:scale-105"
           >
-            <Link href="/study-material">Study Material</Link>
+            <Link href="/study-material"><span>Study Material</span></Link>
           </Button>
         </nav>
         <div className="flex items-center space-x-1">
@@ -757,35 +762,23 @@ return (
                     (!isSessionPrimed && !(isInFullscreen || !isMobile)) && "flex flex-col items-center justify-center"
                   )}
                 >
-                  {(isSessionPrimed && (isInFullscreen || !isMobile)) && ( 
-                    <div className={cn("py-2 -mx-4 md:-mx-6 px-4 md:px-6 mb-2", `${stickyHeaderFooterClass} top-0`)}>
-                      <div onClick={handleTimerClick} className={cn(isSessionPrimed || isSessionConfigurable ? "cursor-pointer hover:opacity-80 transition-opacity" : "cursor-default")}
-                           title={isSessionPrimed ? "Click to reset session timer" : isSessionConfigurable ? "Click to open settings" : undefined}
-                      >
-                        <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
-                      </div>
-                      <ProgressDisplay
+                  <div 
+                      onClick={handleTimerClick} 
+                      className={cn(
+                        "cursor-pointer hover:opacity-80 transition-opacity",
+                        isSessionPrimed ? "my-2" : "my-4", 
+                        (isSessionPrimed && (isInFullscreen || !isMobile)) && `${stickyHeaderFooterClass} top-0 py-2 -mx-4 md:-mx-6 px-4 md:px-6 mb-2 shadow-md`
+                      )}
+                      title={isSessionPrimed ? "Click to reset session timer" : isSessionConfigurable ? "Click to open settings" : undefined}
+                    >
+                      <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
+                       <ProgressDisplay
                         timeRemainingSeconds={timeRemainingSeconds}
                         sessionDurationSeconds={sessionDurationMinutes * 60}
                       />
                     </div>
-                  )}
-
-                  {(!isSessionPrimed || !(isInFullscreen || !isMobile)) && (
-                    <>
-                      <div onClick={handleTimerClick} className={cn(isSessionPrimed || isSessionConfigurable ? "cursor-pointer hover:opacity-80 transition-opacity" : "cursor-default")}
-                           title={isSessionPrimed ? "Click to reset session timer" : isSessionConfigurable ? "Click to open settings" : undefined}
-                      >
-                        <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
-                      </div>
-                      <ProgressDisplay
-                        timeRemainingSeconds={timeRemainingSeconds}
-                        sessionDurationSeconds={sessionDurationMinutes * 60}
-                      />
-                    </>
-                  )}
                     
-                    {timerStatusMessage && (
+                    {timerStatusMessage && !(isSessionPrimed && (isInFullscreen || !isMobile)) && ( 
                       <div className="flex items-center justify-center text-sm text-yellow-400 p-2 my-2 bg-yellow-500/10 rounded-md border border-yellow-500/30">
                         <AlertTriangleIcon className="h-5 w-5 mr-2" />
                         {timerStatusMessage}
@@ -825,7 +818,7 @@ return (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                           {allDisplayableThemes.map((theme) => (
                             <ThemeSelectorCard key={theme.id} theme={theme} onSelect={() => handleEnterImmersiveTheme(theme)} />
-                          ))}\
+                          ))}
                         </div>
                         <div className="mt-4 pt-4 border-t border-primary/30">
                           <h4 className="text-md font-semibold text-center text-primary mb-2">
@@ -845,7 +838,7 @@ return (
                                 asChild
                                 variant="outline"
                                 className="w-full btn-light-sweep border-primary/40 hover:bg-primary/10 hover:text-primary"
-                              >\
+                              >
                                 <label htmlFor="custom-theme-upload" className="cursor-pointer flex items-center justify-center">
                                   <UploadCloudIcon className="mr-2 h-4 w-4" /> Select Image
                                 </label>
@@ -854,7 +847,7 @@ return (
                             <p className="text-xs text-muted-foreground">Select an image for a custom immersive background.</p>
                             {customUploadedTheme && (
                               <p className="text-xs text-green-400">Custom theme ready: {customUploadedTheme.description}</p>
-                            )}\
+                            )}
                           </div>
                         </div>
                       </div>
@@ -878,8 +871,7 @@ return (
                         <YouTubePlayer key={`youtube-${resetSignal}`} />
                         <PdfViewer key={`pdf-${resetSignal}`} />
                     </div>
-                    
-                    
+                                        
                     {!isSessionPrimed && !(isInFullscreen || !isMobile) && ( 
                       <p className="text-muted-foreground mt-4 text-center">
                         Click 'Activate Session' to enter fullscreen and begin your focus journey.
@@ -893,24 +885,27 @@ return (
                       "bg-transparent p-3 border-t border-primary/20 flex-shrink-0",
                       (isInFullscreen || !isMobile) && `${stickyHeaderFooterClass} bottom-0`
                     )}
-                  >\
+                  >
                     <p className="text-xs text-muted-foreground text-center w-full">
-                      {timerStatusMessage
+                      {timerStatusMessage && (isSessionPrimed && (isInFullscreen || !isMobile) && !(isActive && !isPaused)) 
+                        ? timerStatusMessage 
+                        : timerStatusMessage && !isSessionPrimed 
                         ? timerStatusMessage
-                        : isSessionPrimed && (isInFullscreen || isThemeViewActive) && !isPaused && isActive
-                        ? "System primed. Focus stream active."
-                        : isSessionPrimed && ((isInFullscreen || isThemeViewActive) && isPaused)
-                        ? "Session Paused."
-                        : isSessionPrimed && !isInFullscreen && !isThemeViewActive
-                        ? "Session Primed. Enter fullscreen or immersive theme to begin."
-                        : "Initialize neural enhancement protocol."}
+                        : isSessionPrimed && (isInFullscreen || !isMobile) && isActive && !isPaused
+                        ? "System primed. Focus stream active." 
+                        : isSessionPrimed && (isInFullscreen || !isMobile) && isPaused
+                        ? "Session Paused." 
+                        : isSessionPrimed && !isInFullscreen
+                        ? "Session Primed. Enter fullscreen to begin." 
+                        : "Initialize neural enhancement protocol." 
+                      }
                     </p>
                   </CardFooter>
                 )}
               </>
             ) : null }
           </>
-        )}\
+        )}
       </Card>
 
       <QuizPromptDialog
@@ -927,7 +922,7 @@ return (
           userAnswers={userQuizAnswers}
         />
       )}
-      <AlertDialog open={showResetConfirmationDialog} onOpenChange={setShowResetConfirmationDialog}>\
+      <AlertDialog open={showResetConfirmationDialog} onOpenChange={setShowResetConfirmationDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Reset Session Timer?</AlertDialogTitle>
@@ -961,7 +956,7 @@ const ThemeSelectorCard = ({ theme, onSelect }: ThemeSelectorCardProps) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={theme.imageUrl} alt={theme.name} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
             ) : (
-               <Image src={theme.imageUrl} alt={theme.name} fill objectFit="cover" className="transition-transform duration-300 group-hover:scale-105" data-ai-hint="nature landscape" />
+               <Image src={theme.imageUrl} alt={theme.name} layout="fill" objectFit="cover" className="transition-transform duration-300 group-hover:scale-105" data-ai-hint="nature landscape" />
             )
           ) : (
             <div className="w-full h-full bg-muted flex items-center justify-center">
@@ -982,3 +977,4 @@ const ThemeSelectorCard = ({ theme, onSelect }: ThemeSelectorCardProps) => (
   </Card>
 );
 
+  
