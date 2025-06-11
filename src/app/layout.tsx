@@ -3,7 +3,8 @@ import type {Metadata} from 'next';
 import Script from 'next/script'; // Import Script component
 import { Roboto_Slab } from 'next/font/google';
 import './globals.css';
-import { Toaster } from "@/components/ui/toaster"
+import { Toaster } from "@/components/ui/toaster";
+import { ThemeProvider } from '@/contexts/ThemeContext'; // Import ThemeProvider
 
 const robotoSlab = Roboto_Slab({
   variable: '--font-roboto-slab',
@@ -24,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning> {/* Added suppressHydrationWarning */}
       <head>
         {/* Google Analytics Gtag Script */}
         <Script
@@ -47,8 +48,10 @@ export default function RootLayout({
         />
       </head>
       <body className={`${robotoSlab.variable} antialiased`}>
-        {children}
-        <Toaster />
+        <ThemeProvider> {/* Wrap children with ThemeProvider */}
+          {children}
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );
