@@ -1,13 +1,14 @@
 
 'use client';
 
+import React, { useState } from 'react'; // Added useState
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent'; // Import the new header
-import { useIsMobile } from '@/hooks/use-mobile'; // Import useIsMobile
+import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent';
+import { useIsMobile } from '@/hooks/use-mobile';
+import { UpdatesBanner } from '@/components/focus-flow/UpdatesBanner'; // Import UpdatesBanner
 import { ArrowLeftIcon, InfoIcon, SparklesIcon, MaximizeIcon, MonitorPlayIcon, BotIcon, FileTextIcon, VideoIcon, VenetianMaskIcon, ImageIcon, ListChecksIcon, MilestoneIcon, CheckCircleIcon } from 'lucide-react';
 import Link from 'next/link';
-import type React from 'react';
 import { cn } from '@/lib/utils';
 
 interface FeatureItemProps {
@@ -30,6 +31,19 @@ const FeatureItem: React.FC<FeatureItemProps> = ({ icon: Icon, title, descriptio
 
 export default function FeaturesClient() {
   const isMobile = useIsMobile();
+  const [showUpdatesBanner, setShowUpdatesBanner] = useState(true); // State for banner visibility
+
+  const todaysUpdatesList = ["Interface themes (Default, Day, Night) implemented and selectable in settings."];
+  const upcomingFeaturesList = [
+    "Exam-Specific Quizzes (UPSC, NEET, JEE) with Live Events & Leaderboards",
+    "AI-Powered YouTube Video Summarizer & Notes Maker",
+    "AI Study Stream: Live Cam Analysis for Focus Enhancement",
+    "Collaborative Group Focus Sessions with Screen Sharing",
+    "Interactive Mind Mapping Tool with PDF Integration",
+    "Personalized Focus Analytics & Progress Tracking",
+    "Integrated To-Do List & Task Management"
+  ];
+
   const features: FeatureItemProps[] = [
     {
       icon: MaximizeIcon,
@@ -105,6 +119,15 @@ export default function FeaturesClient() {
         </CardHeader>
         
         <CardContent className="p-4 sm:p-6 flex-grow overflow-y-auto">
+          {showUpdatesBanner && (
+            <div className="mb-4 sm:mb-6"> {/* Added margin bottom for spacing */}
+              <UpdatesBanner
+                todaysUpdates={todaysUpdatesList}
+                upcomingFeatures={upcomingFeaturesList}
+                onClose={() => setShowUpdatesBanner(false)}
+              />
+            </div>
+          )}
           <div className="mb-6 text-center">
             <h2 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center justify-center">
                 <InfoIcon className="mr-3 h-8 w-8" />

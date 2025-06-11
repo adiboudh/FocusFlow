@@ -6,7 +6,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
-import { SettingsIcon, XIcon, MaximizeIcon, MinimizeIcon, AlertTriangleIcon, ImageIcon, UploadCloudIcon, SproutIcon, InfoIcon, VideoIcon, FileTextIcon, ListChecksIcon, MilestoneIcon, CheckCircleIcon, VenetianMaskIcon, MenuIcon } from 'lucide-react';
+import { SettingsIcon, XIcon, MaximizeIcon, MinimizeIcon, AlertTriangleIcon, ImageIcon, UploadCloudIcon, SproutIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useTimer } from '@/hooks/useTimer';
 import { useScreenVisibility } from '@/hooks/useScreenVisibility';
@@ -41,7 +41,6 @@ import { QuizPromptDialog } from './QuizPromptDialog';
 import { QuizDisplay, type UserAnswer } from './QuizDisplay';
 import { NotesQuizGenerator } from './NotesQuizGenerator';
 import { AppHeaderContent } from './AppHeaderContent';
-import { UpdatesBanner } from './UpdatesBanner'; // New import
 
 
 const DEFAULT_SESSION_DURATION_MINUTES = 25;
@@ -144,7 +143,6 @@ export default function FocusFlowApp(): React.JSX.Element {
   const [userQuizAnswers, setUserQuizAnswers] = useState<UserAnswer[]>([]);
   const [showResetConfirmationDialog, setShowResetConfirmationDialog] = useState(false);
   const isMobile = useIsMobile();
-  const [showUpdatesBanner, setShowUpdatesBanner] = useState(true);
 
 
   const handleTimerEnd = useCallback(() => {
@@ -204,7 +202,6 @@ export default function FocusFlowApp(): React.JSX.Element {
     setUserQuizAnswers([]);
     setShowResetConfirmationDialog(false);
     setShowSettingsPanel(false); 
-    setShowUpdatesBanner(true); // Show banner on reset
 
 
     if (!silent) {
@@ -448,7 +445,6 @@ export default function FocusFlowApp(): React.JSX.Element {
       setSelectedThemeId(theme.id);
       setSelectedThemeImageUrl(theme.imageUrl || null);
       setIsThemeViewActive(true);
-      setShowUpdatesBanner(false); // Hide banner when entering theme
     };
 
     if (cardRef.current && (!document.fullscreenElement || document.fullscreenElement !== cardRef.current)) {
@@ -467,7 +463,6 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   const handleExitImmersiveTheme = useCallback(() => {
     setIsThemeViewActive(false);
-    setShowUpdatesBanner(true); // Show banner when exiting theme
   }, []);
 
   const handleDurationChange = (newDuration: number) => {
@@ -482,11 +477,8 @@ export default function FocusFlowApp(): React.JSX.Element {
     const nextShowSettingsPanel = !showSettingsPanel;
     if (nextShowSettingsPanel && isThemeViewActive) {
       setIsThemeViewActive(false); 
-      setShowUpdatesBanner(true);
     }
     setShowSettingsPanel(nextShowSettingsPanel);
-    if (nextShowSettingsPanel) setShowUpdatesBanner(false); // Hide banner if settings open
-    else if (!isThemeViewActive && !activeQuizData && !isGeneratingQuiz) setShowUpdatesBanner(true); // Re-show if conditions met
   };
 
   const toggleAppFullscreen = useCallback(() => {
@@ -584,7 +576,6 @@ export default function FocusFlowApp(): React.JSX.Element {
     setShowQuizPromptDialog(false);
     setIsGeneratingQuiz(true);
     setActiveQuizData(null); 
-    setShowUpdatesBanner(false); // Hide banner when quiz starts
     try {
       const quiz = await generateTopicQuiz({ inputType: 'topic', content: topic, numQuestions: 5, difficulty: 'medium' });
       setActiveQuizData(quiz);
@@ -594,14 +585,12 @@ export default function FocusFlowApp(): React.JSX.Element {
        }, 0);
     } finally {
       setIsGeneratingQuiz(false);
-      // Banner visibility will be handled by handleCloseQuizDisplay or other state changes
     }
   };
 
   const handleGeneratePdfQuiz = (quizData: QuizOutput) => {
     setActiveQuizData(quizData);
     setShowQuizPromptDialog(false); 
-    setShowUpdatesBanner(false); // Hide banner if PDF quiz starts
   };
 
 
@@ -610,22 +599,16 @@ export default function FocusFlowApp(): React.JSX.Element {
     setTimeout(() => {
         toast({ title: "Quiz Submitted!", description: "Check your results." });
     },0);
-    // Banner visibility handled by QuizDisplay closing
   };
 
   const handleCloseQuizDisplay = () => {
     setActiveQuizData(null);
     setUserQuizAnswers([]); 
-    // Show banner if conditions met and not in settings or theme view
-    if (!showSettingsPanel && !isThemeViewActive) {
-      setShowUpdatesBanner(true);
-    }
   };
   
   const handleTimerClick = () => {
     if (isSessionPrimed) { 
       setShowResetConfirmationDialog(true);
-      setShowUpdatesBanner(false);
     } else if (!showSettingsPanel) { 
       toggleSettings(); 
     }
@@ -634,14 +617,10 @@ export default function FocusFlowApp(): React.JSX.Element {
   const confirmResetSession = () => {
     handleFullReset("Session timer manually reset via click.", false);
     setShowResetConfirmationDialog(false);
-    // handleFullReset already sets showUpdatesBanner to true
   };
 
   const closeResetDialog = () => {
     setShowResetConfirmationDialog(false);
-    if (!showSettingsPanel && !isThemeViewActive && !activeQuizData && !isGeneratingQuiz) {
-      setShowUpdatesBanner(true);
-    }
   }
 
   const currentThemeDetails = selectedThemeId
@@ -654,25 +633,15 @@ export default function FocusFlowApp(): React.JSX.Element {
   
   const mainUiOverlaysActive = showSettingsPanel || isThemeViewActive || activeQuizData || isGeneratingQuiz || showResetConfirmationDialog;
   
-  const baseShowImmersiveEnvironmentSection = isSessionPrimed && !mainUiOverlaysActive;
+  const showImmersiveEnvironmentSection = isSessionPrimed && !mainUiOverlaysActive;
 
   const showThemeCardsGrid = 
-    baseShowImmersiveEnvironmentSection && 
+    showImmersiveEnvironmentSection && 
     (isInFullscreen || !!customUploadedTheme);
 
 
   const stickyHeaderFooterClass = "sticky z-[51] backdrop-blur-sm bg-background-deep-space-end/50";
 
-  const todaysUpdatesList = ["Interface themes (Default, Day, Night) implemented and selectable in settings."];
-  const upcomingFeaturesList = [
-    "Exam-Specific Quizzes (UPSC, NEET, JEE) with Live Events & Leaderboards",
-    "AI-Powered YouTube Video Summarizer & Notes Maker",
-    "AI Study Stream: Live Cam Analysis for Focus Enhancement",
-    "Collaborative Group Focus Sessions with Screen Sharing",
-    "Interactive Mind Mapping Tool with PDF Integration",
-    "Personalized Focus Analytics & Progress Tracking",
-    "Integrated To-Do List & Task Management"
-  ];
 
   return (
     <div className="min-h-screen w-screen selection:bg-primary/30 selection:text-primary">
@@ -692,13 +661,6 @@ export default function FocusFlowApp(): React.JSX.Element {
             />
         ) : (
           <>
-            {showUpdatesBanner && !mainUiOverlaysActive && (
-                 <UpdatesBanner
-                    todaysUpdates={todaysUpdatesList}
-                    upcomingFeatures={upcomingFeaturesList}
-                    onClose={() => setShowUpdatesBanner(false)}
-                />
-            )}
             <CardHeader
               className={cn(
                 "flex flex-row justify-between items-center p-3 border-b border-primary/20 flex-shrink-0",
@@ -764,7 +726,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                       isActive={isActive}
                       isPaused={isPaused}
                       onStartSession={handleStartSessionClick}
-                      onReset={() => { setShowResetConfirmationDialog(true); setShowUpdatesBanner(false);}}
+                      onReset={() => { setShowResetConfirmationDialog(true);}}
                     />
 
                     <div className="text-sm text-center text-muted-foreground my-2 space-y-1">
@@ -782,7 +744,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                         </div>
                     </div>
 
-                    {baseShowImmersiveEnvironmentSection && (
+                    {showImmersiveEnvironmentSection && (
                       <div className="mt-6 p-4 border-t border-primary/20">
                         <h3 className="text-lg font-semibold text-center text-primary mb-3">
                          ✨ Enter Immersive Environment
