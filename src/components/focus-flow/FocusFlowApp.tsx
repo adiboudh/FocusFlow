@@ -290,7 +290,7 @@ export default function FocusFlowApp(): React.JSX.Element {
   }, [isSessionPrimed, isActive, isPaused, timeRemainingSeconds, sessionDurationMinutes]);
 
   // Main Timer Control Logic
-  useEffect(() => {
+ useEffect(() => {
     if (showSettings || showQuizPromptDialog || isGeneratingQuiz || showResetConfirmationDialog) {
         if (isActive && !isPaused) pauseTimer();
         if (showSettings) setTimerStatusMessage("Settings open. Timer paused.");
@@ -311,7 +311,7 @@ export default function FocusFlowApp(): React.JSX.Element {
 
     const appIsReadyForTimerOverall = isSessionPrimed && isInFullscreen && isTabActive;
 
-    if (isThemeViewActive) {
+    if (isThemeViewActive) { // Immersive theme is active
         if (appIsReadyForTimerOverall) {
             if (!isActive || isPaused) startTimer();
             setTimerStatusMessage(null); 
@@ -327,9 +327,11 @@ export default function FocusFlowApp(): React.JSX.Element {
             setTimerStatusMessage(null);
         } else {
             if (isActive && !isPaused) pauseTimer();
-            if (!isInFullscreen) setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen to operate.");
+            // Provide more specific feedback for why timer is paused
+            if (!isSessionPrimed) setTimerStatusMessage("Activate session to begin.");
+            else if (!isInFullscreen) setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen to operate.");
             else if (!isTabActive) setTimerStatusMessage("Timer paused. Return to tab.");
-            else setTimerStatusMessage("Timer paused. Check conditions.");
+            else setTimerStatusMessage("Timer paused. Ensure all conditions for focus are met.");
         }
     }
   }, [
@@ -424,13 +426,14 @@ export default function FocusFlowApp(): React.JSX.Element {
     if (cardRef.current && !document.fullscreenElement) {
       try {
         await cardRef.current.requestFullscreen();
+        // setIsInFullscreen will be updated by the 'fullscreenchange' event listener
       } catch (err) {
         setTimeout(() => {
             toast({ title: "Fullscreen Recommended", description: "FocusFlow operates best in fullscreen. Please enable it manually if auto-request failed.", variant: "default", duration: 7000 });
         },0);
       }
     } else if (document.fullscreenElement && document.fullscreenElement === cardRef.current) {
-      setIsInFullscreen(true); 
+      setIsInFullscreen(true); // Already in fullscreen
     }
   }, [isSessionPrimed, isActive, handleFullReset, toast]);
 
@@ -440,21 +443,23 @@ export default function FocusFlowApp(): React.JSX.Element {
       toast({ title: "Session Not Primed", description: "Please start a session to enter immersive themes.", variant: "default" });
       return;
     }
-
+  
     const enterThemeAction = () => {
       setSelectedThemeId(theme.id);
       setSelectedThemeImageUrl(theme.imageUrl || null);
       setIsThemeViewActive(true);
     };
-
-    if (isInFullscreen) {
+  
+    if (isInFullscreen && cardRef.current && document.fullscreenElement === cardRef.current) {
       enterThemeAction();
     } else {
       if (cardRef.current) {
         try {
           await cardRef.current.requestFullscreen();
-          // After successful fullscreen request, THEN enter the theme.
-          enterThemeAction(); 
+          // The 'fullscreenchange' event will set isInFullscreen, then the main timer useEffect will re-evaluate.
+          // We can call enterThemeAction here, assuming fullscreen is successful.
+          // The ThemeEnvironmentView will be rendered, and its own timer logic will take over.
+          enterThemeAction();
         } catch (err) {
           toast({ title: "Fullscreen Required", description: "Could not enter fullscreen. Please enable it manually to use immersive themes.", variant: "default" });
         }
@@ -467,6 +472,7 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   const handleExitImmersiveTheme = useCallback(() => {
     setIsThemeViewActive(false);
+    // Main timer logic in useEffect will resume control
   }, []);
 
   const handleDurationChange = (newDuration: number) => {
@@ -633,8 +639,11 @@ export default function FocusFlowApp(): React.JSX.Element {
   
   const showMainFocusUI = !showSettings && !isThemeViewActive && !activeQuizData && !isGeneratingQuiz && !showResetConfirmationDialog;
 
-  const baseShowSelectorCondition = isSessionPrimed && !showSettings && !isThemeViewActive && !activeQuizData && !isGeneratingQuiz && !showResetConfirmationDialog;
-  const showImmersiveThemeSelector = baseShowSelectorCondition && (isInFullscreen || !!customUploadedTheme);
+  // Condition for showing the entire "Immersive Environment" section, including title and upload button
+  const baseShowImmersiveEnvironmentSection = isSessionPrimed && !showSettings && !isThemeViewActive && !activeQuizData && !isGeneratingQuiz && !showResetConfirmationDialog;
+  
+  // Condition for showing the theme *cards* within that section
+  const showThemeCardsGrid = baseShowImmersiveEnvironmentSection && (isInFullscreen || !!customUploadedTheme);
 
 
   const renderHeaderControls = () => {
@@ -710,7 +719,7 @@ export default function FocusFlowApp(): React.JSX.Element {
             isInFullscreen && "fixed inset-0 z-50 flex h-screen min-h-0 w-screen max-w-none flex-col rounded-none border-none"
         )}
       >
-        {isSessionPrimed && isThemeViewActive && selectedThemeId && selectedThemeImageUrl && currentThemeDetails ? ( // Check all relevant states
+        {isSessionPrimed && isThemeViewActive && selectedThemeId && selectedThemeImageUrl && currentThemeDetails ? ( 
             <ThemeEnvironmentView
                 themeName={currentThemeDetails.name}
                 backgroundImageUrl={selectedThemeImageUrl}
@@ -719,7 +728,6 @@ export default function FocusFlowApp(): React.JSX.Element {
             />
         ) : (
           <>
-            {/* Settings Header: Shown only when settings are open */}
             {showSettings && (
               <CardHeader
                 className={cn(
@@ -734,7 +742,6 @@ export default function FocusFlowApp(): React.JSX.Element {
               </CardHeader>
             )}
 
-            {/* Main Header: Shown when not in settings and not in quiz/immersive */}
             {!showSettings && !activeQuizData && !isGeneratingQuiz && !isThemeViewActive && (
               <CardHeader
                 className={cn(
@@ -814,16 +821,22 @@ export default function FocusFlowApp(): React.JSX.Element {
                         </div>
                     </div>
 
-                    {showImmersiveThemeSelector && (
+                    {baseShowImmersiveEnvironmentSection && (
                       <div className="mt-6 p-4 border-t border-primary/20">
                         <h3 className="text-lg font-semibold text-center text-primary mb-3">
                          ✨ Enter Immersive Environment
                         </h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                          {allDisplayableThemes.map((theme) => (
-                            <ThemeSelectorCard key={theme.id} theme={theme} onSelect={() => handleEnterImmersiveTheme(theme)} />
-                          ))}
-                        </div>
+                        
+                        {/* Theme cards grid - visible if in fullscreen OR custom theme uploaded */}
+                        {showThemeCardsGrid && (
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                            {allDisplayableThemes.map((theme) => (
+                                <ThemeSelectorCard key={theme.id} theme={theme} onSelect={() => handleEnterImmersiveTheme(theme)} />
+                            ))}
+                            </div>
+                        )}
+
+                        {/* Custom theme upload UI - always part of this section if base conditions met */}
                         <div className="mt-4 pt-4 border-t border-primary/30">
                           <h4 className="text-md font-semibold text-center text-primary mb-2">
                             Upload Your Own Theme (Image)
@@ -978,6 +991,5 @@ const ThemeSelectorCard = ({ theme, onSelect }: ThemeSelectorCardProps) => (
       </CardContent>
   </Card>
 );
-
 
     
