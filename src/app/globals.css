@@ -3,49 +3,41 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: var(--font-roboto-slab), serif; /* Changed to Roboto Slab and added serif fallback */
-  background: radial-gradient(ellipse at center, hsl(var(--background-deep-space-start)) 0%, hsl(var(--background-deep-space-end)) 100%);
-  color: hsl(var(--foreground));
-  overflow-x: hidden; /* Prevent horizontal scroll with potential wide elements */
-  min-height: 100vh;
-}
-
 @layer base {
-  :root {
-    /* Futuristic "22nd Century" Theme - Inspired by user's CSS */
+  /* Default Theme (22nd Century Dark - Cyberspace Default) */
+  html, html.theme-default {
     --background-deep-space-start: 260 100% 4%; /* #0a0015 */
     --background-deep-space-end: 0 0% 1%;     /* #000005 */
     
-    --background: 260 100% 3%; /* Deep dark base for components if not transparent */
-    --foreground: 180 20% 85%; /* Lighter cyan/off-white for text */
+    --background: 260 100% 3%; 
+    --foreground: 180 20% 85%;
 
-    --card: 260 70% 8%; /* Dark card, slightly lighter than bg, with a hint of purple */
+    --card: 260 70% 8%; 
     --card-foreground: 180 25% 90%;
 
-    --popover: 260 70% 6%; /* Dark popover */
+    --popover: 260 70% 6%; 
     --popover-foreground: 180 25% 90%;
 
     --primary: 180 100% 50%; /* Bright Cyan (#00ffff) */
-    --primary-foreground: 260 100% 5%; /* Dark text on primary for contrast */
+    --primary-foreground: 260 100% 5%; 
 
-    --secondary: 260 60% 15%; /* Darker purple secondary elements */
-    --secondary-foreground: 180 80% 70%; /* Lighter cyan for text on secondary */
+    --secondary: 260 60% 15%; 
+    --secondary-foreground: 180 80% 70%; 
 
-    --muted: 260 50% 12%; /* Dark muted */
-    --muted-foreground: 180 15% 60%; /* Muted text */
+    --muted: 260 50% 12%; 
+    --muted-foreground: 180 15% 60%; 
 
     --accent: 300 100% 50%; /* Vibrant Magenta (#ff00ff) */
-    --accent-foreground: 0 0% 100%; /* White text on accent for contrast */
+    --accent-foreground: 0 0% 100%; 
 
-    --destructive: 0 80% 55%; /* Retain a clear destructive color, slightly brighter */
+    --destructive: 0 80% 55%; 
     --destructive-foreground: 0 0% 98%;
 
-    --border: 180 60% 30%; /* Cyan-tinted border */
-    --input: 260 60% 12%; /* Dark input background */
-    --ring: 180 100% 55%; /* Cyan for focus rings */
+    --border: 180 60% 30%; 
+    --input: 260 60% 12%; 
+    --ring: 180 100% 55%; 
 
-    --radius: 0.75rem; /* Slightly more pronounced radius for a modern feel */
+    --radius: 0.75rem;
 
     --chart-1: 180 80% 50%;
     --chart-2: 300 80% 60%;
@@ -53,7 +45,6 @@ body {
     --chart-4: 330 80% 55%;
     --chart-5: 270 60% 50%;
 
-    /* Sidebar specific vars - can be same as main for this theme */
     --sidebar-background: 260 80% 5%;
     --sidebar-foreground: 180 20% 85%;
     --sidebar-primary: 180 100% 50%;
@@ -62,69 +53,160 @@ body {
     --sidebar-accent-foreground: 180 80% 70%;
     --sidebar-border: 180 50% 15%;
     --sidebar-ring: 180 100% 55%;
+
+    /* Body gradient specific for this theme */
+    --body-gradient-start: hsl(var(--background-deep-space-start));
+    --body-gradient-end: hsl(var(--background-deep-space-end));
   }
 
-  .dark { /* Ensuring .dark mode uses the new theme variables as default */
-    --background-deep-space-start: 260 100% 4%;
-    --background-deep-space-end: 0 0% 1%;
-    --background: 260 100% 3%;
-    --foreground: 180 20% 85%;
-    --card: 260 70% 8%;
-    --card-foreground: 180 25% 90%;
-    --popover: 260 70% 6%;
-    --popover-foreground: 180 25% 90%;
-    --primary: 180 100% 50%;
-    --primary-foreground: 260 100% 5%;
-    --secondary: 260 60% 15%;
-    --secondary-foreground: 180 80% 70%;
-    --muted: 260 50% 12%;
-    --muted-foreground: 180 15% 60%;
-    --accent: 300 100% 50%;
+  /* Day Theme (Light Fade White) */
+  html.theme-day {
+    --background-deep-space-start: 0 0% 98%; /* Very light grey */
+    --background-deep-space-end: 0 0% 95%;   /* Slightly darker light grey */
+
+    --background: 0 0% 100%; /* White */
+    --foreground: 0 0% 10%;  /* Dark grey text */
+
+    --card: 0 0% 96%; 
+    --card-foreground: 0 0% 15%;
+
+    --popover: 0 0% 94%;
+    --popover-foreground: 0 0% 15%;
+
+    --primary: 210 100% 50%; /* Bright Blue */
+    --primary-foreground: 0 0% 100%; /* White text on primary */
+
+    --secondary: 210 80% 90%; 
+    --secondary-foreground: 210 100% 30%;
+
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 250 100% 60%; /* Vibrant Purple */
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 80% 55%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 180 60% 30%;
-    --input: 260 60% 12%;
-    --ring: 180 100% 55%;
-    --chart-1: 180 80% 50%;
-    --chart-2: 300 80% 60%;
+
+    --destructive: 0 100% 50%; /* Red */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 85%;
+    --input: 0 0% 92%;
+    --ring: 210 100% 55%;
+
+    --radius: 0.5rem; /* Standard radius for light theme */
+
+    --chart-1: 210 80% 50%;
+    --chart-2: 250 80% 60%;
+    --chart-3: 180 80% 55%;
+    --chart-4: 30 80% 55%;
+    --chart-5: 270 60% 50%;
+
+    --sidebar-background: 0 0% 97%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 210 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 80% 90%;
+    --sidebar-accent-foreground: 210 100% 30%;
+    --sidebar-border: 0 0% 88%;
+    --sidebar-ring: 210 100% 55%;
+
+    --body-gradient-start: hsl(var(--background-deep-space-start));
+    --body-gradient-end: hsl(var(--background-deep-space-end));
+  }
+
+  /* Night Theme (All Black Background) */
+  html.theme-night {
+    --background-deep-space-start: 0 0% 0%; /* Black */
+    --background-deep-space-end: 0 0% 2%;   /* Very dark grey, almost black */
+
+    --background: 0 0% 4%; 
+    --foreground: 0 0% 80%; /* Light grey text */
+
+    --card: 0 0% 8%; 
+    --card-foreground: 0 0% 85%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 85%;
+
+    --primary: 270 100% 60%; /* Purple */
+    --primary-foreground: 0 0% 100%; 
+
+    --secondary: 270 60% 15%;
+    --secondary-foreground: 0 0% 70%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 50%;
+
+    --accent: 60 100% 50%; /* Yellow */
+    --accent-foreground: 0 0% 0%; /* Black text on accent */
+
+    --destructive: 0 80% 50%; 
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 10%;
+    --ring: 270 100% 65%;
+
+    --radius: 0.75rem;
+
+    --chart-1: 270 80% 50%;
+    --chart-2: 60 80% 60%;
     --chart-3: 210 80% 55%;
     --chart-4: 330 80% 55%;
-    --chart-5: 270 60% 50%;
-    --sidebar-background: 260 80% 5%;
-    --sidebar-foreground: 180 20% 85%;
-    --sidebar-primary: 180 100% 50%;
-    --sidebar-primary-foreground: 260 100% 5%;
-    --sidebar-accent: 260 60% 15%;
-    --sidebar-accent-foreground: 180 80% 70%;
-    --sidebar-border: 180 50% 15%;
-    --sidebar-ring: 180 100% 55%;
-  }
-}
+    --chart-5: 180 60% 50%;
 
-@layer base {
+    --sidebar-background: 0 0% 3%;
+    --sidebar-foreground: 0 0% 80%;
+    --sidebar-primary: 270 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 60% 15%;
+    --sidebar-accent-foreground: 0 0% 70%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 270 100% 65%;
+
+    --body-gradient-start: hsl(var(--background-deep-space-start));
+    --body-gradient-end: hsl(var(--background-deep-space-end));
+  }
+
   * {
     @apply border-border;
   }
+
   body {
-    @apply text-foreground;
+    font-family: var(--font-roboto-slab), serif;
+    background: radial-gradient(ellipse at center, var(--body-gradient-start) 0%, var(--body-gradient-end) 100%);
+    color: hsl(var(--foreground));
+    overflow-x: hidden;
+    min-height: 100vh;
   }
 }
+
 
 @layer utilities {
   /* Enhanced Holographic Shadow for main panel */
   .holographic-panel-shadow {
     box-shadow: 
-      0 0 50px hsla(var(--primary), 0.2), /* Cyan glow */
-      inset 0 0 50px hsla(var(--accent), 0.1); /* Magenta inner glow */
+      0 0 50px hsla(var(--primary), 0.2), /* Primary glow */
+      inset 0 0 50px hsla(var(--accent), 0.1); /* Accent inner glow */
     animation: holographic-panel-pulse 3s infinite ease-in-out;
-    border-color: hsla(var(--primary), 0.3); /* Cyan border */
-    /* Gradient background for the panel */
-    background: linear-gradient(135deg, 
-                hsla(var(--primary), 0.1) 0%, /* Cyan tint */
-                hsla(var(--accent), 0.05) 50%, /* Magenta tint */
-                hsla(var(--primary), 0.1) 100%); /* Cyan tint */
+    border-color: hsla(var(--primary), 0.3); /* Primary border */
   }
+
+  html.theme-day .holographic-panel-shadow {
+     box-shadow: 
+      0 4px 15px hsla(var(--primary), 0.15), /* Softer shadow for light theme */
+      inset 0 2px 8px hsla(var(--accent), 0.08); 
+    animation: none; /* Potentially disable or tone down pulse for light theme */
+    border-color: hsla(var(--primary), 0.2);
+  }
+
+  html.theme-night .holographic-panel-shadow {
+    box-shadow: 
+      0 0 60px hsla(var(--primary), 0.25), 
+      inset 0 0 60px hsla(var(--accent), 0.15);
+    animation: holographic-panel-pulse 3.5s infinite ease-in-out; /* Slightly different pulse */
+    border-color: hsla(var(--primary), 0.35);
+  }
+
 
   @keyframes holographic-panel-pulse {
       0%, 100% { 
@@ -135,8 +217,8 @@ body {
       }
       50% { 
           box-shadow: 
-              0 0 80px hsla(var(--primary), 0.4), /* More intense cyan glow */
-              inset 0 0 80px hsla(var(--accent), 0.2); /* More intense magenta inner glow */
+              0 0 80px hsla(var(--primary), 0.4), 
+              inset 0 0 80px hsla(var(--accent), 0.2); 
           border-color: hsla(var(--primary), 0.5);
       }
   }
@@ -151,33 +233,48 @@ body {
     text-shadow: 0 0 15px hsla(var(--primary), 0.5); /* Subtle matching glow */
   }
 
+  html.theme-day .text-gradient-cyberpunk {
+    background: linear-gradient(45deg, hsl(var(--primary)), hsl(var(--accent))); /* Keep gradient, colors defined by theme */
+    text-shadow: none; /* Remove glow for light theme for clarity */
+  }
+
   /* Scanning light effect for Timer Display */
   .timer-scan-effect::after {
     content: '';
     position: absolute;
-    top: 0; /* Align with text top */
-    left: -10%; /* Start off-screen */
-    width: 20%; /* Width of the scanline */
-    height: 100%; /* Cover full height of text */
+    top: 0; 
+    left: -10%; 
+    width: 20%; 
+    height: 100%; 
     background: linear-gradient(90deg, transparent, hsla(var(--foreground), 0.2), transparent);
     animation: scanline-anim 3s infinite linear;
     pointer-events: none;
-    z-index: 1; /* Ensure it's above the text's background-clip if any */
+    z-index: 1; 
   }
+
+  html.theme-day .timer-scan-effect::after {
+    background: linear-gradient(90deg, transparent, hsla(var(--primary), 0.15), transparent); /* Softer scanline for light theme */
+  }
+
 
   @keyframes scanline-anim {
       0% { transform: translateX(0%) skewX(-30deg); }
-      100% { transform: translateX(500%) skewX(-30deg); } /* Move across 5 times its width */
+      100% { transform: translateX(500%) skewX(-30deg); } 
   }
   
   /* Animated progress bar fill & glow */
   .progress-fill-animated {
     background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)));
-    background-size: 200% 200%; /* For animating the gradient itself */
+    background-size: 200% 200%; 
     animation: progress-gradient-anim 3s ease infinite, progress-glow-anim 1.5s infinite alternate;
-    position: relative; /* For ::after pseudo-element */
+    position: relative; 
   }
   
+  html.theme-day .progress-fill-animated {
+    animation: progress-gradient-anim 3s ease infinite; /* Remove glow for light theme */
+    box-shadow: none;
+  }
+
   @keyframes progress-gradient-anim {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
@@ -192,8 +289,8 @@ body {
   /* Shimmer animation for motivational prompt */
   .motivational-shimmer {
     position: relative;
-    overflow: hidden; /* Important for pseudo-element bounds */
-    border-color: hsl(var(--accent)/0.5); /* Magenta border */
+    overflow: hidden; 
+    border-color: hsl(var(--accent)/0.5); 
   }
   .motivational-shimmer::before {
     content: '';
@@ -206,6 +303,14 @@ body {
     animation: motivation-shimmer-anim 4s infinite linear;
   }
 
+  html.theme-day .motivational-shimmer {
+    border-color: hsl(var(--border)); /* Use standard border for light theme */
+  }
+  html.theme-day .motivational-shimmer::before {
+    background: linear-gradient(45deg, transparent, hsla(var(--primary), 0.1), transparent); /* Softer shimmer */
+  }
+
+
   @keyframes motivation-shimmer-anim {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
@@ -215,7 +320,7 @@ body {
   .btn-light-sweep {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)/0.7)); /* Base gradient */
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)/0.7)); 
     color: hsl(var(--primary-foreground));
     box-shadow: 0 0 10px hsla(var(--primary), 0.3);
   }
@@ -223,19 +328,31 @@ body {
     content: '';
     position: absolute;
     top: 0;
-    left: -150%; /* Start further off-screen */
-    width: 75%; /* Width of the sweep */
+    left: -150%; 
+    width: 75%; 
     height: 100%;
     background: linear-gradient(90deg, transparent, hsla(0,0%,100%,0.3), transparent);
-    transform: skewX(-25deg); /* Angled sweep */
-    transition: left 0.6s cubic-bezier(0.23, 1, 0.32, 1); /* Smoother transition */
+    transform: skewX(-25deg); 
+    transition: left 0.6s cubic-bezier(0.23, 1, 0.32, 1); 
   }
   .btn-light-sweep:hover::before {
-    left: 150%; /* Sweep fully across */
+    left: 150%; 
   }
    .btn-light-sweep:hover {
      box-shadow: 0 0 25px hsla(var(--primary), 0.6);
    }
+
+  html.theme-day .btn-light-sweep {
+    background: hsl(var(--primary)); /* Solid primary for light theme button */
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 2px 5px hsla(var(--primary), 0.2);
+  }
+  html.theme-day .btn-light-sweep::before {
+    background: linear-gradient(90deg, transparent, hsla(0,0%,100%,0.4), transparent); /* Brighter sweep */
+  }
+  html.theme-day .btn-light-sweep:hover {
+    box-shadow: 0 4px 10px hsla(var(--primary), 0.3);
+  }
 
   .btn-neural-reset {
     position: relative;
@@ -255,4 +372,17 @@ body {
   .btn-neural-reset:hover::before {
     left: 150%;
   }
+
+  html.theme-day .btn-neural-reset {
+    border-color: hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+  html.theme-day .btn-neural-reset:hover {
+    background-color: hsl(var(--muted));
+  }
+  html.theme-day .btn-neural-reset::before {
+    background: linear-gradient(90deg, transparent, hsla(var(--foreground),0.1), transparent);
+  }
 }
+
+    
