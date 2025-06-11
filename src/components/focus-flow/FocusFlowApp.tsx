@@ -289,52 +289,82 @@ export default function FocusFlowApp(): React.JSX.Element {
     };
   }, [isSessionPrimed, isActive, isPaused, timeRemainingSeconds, sessionDurationMinutes]);
 
-
+  // Main Timer Control Logic
   useEffect(() => {
-    if (showSettings || showQuizPromptDialog || isGeneratingQuiz || showResetConfirmationDialog || isThemeViewActive) {
+    // Priority conditions for pausing (dialogs, settings, etc. that are NOT immersive theme view)
+    if (showSettings || showQuizPromptDialog || isGeneratingQuiz || showResetConfirmationDialog) {
         if (isActive && !isPaused) pauseTimer();
- return;
+        // Set appropriate status messages if needed for these states
+        // For example: if (showSettings) setTimerStatusMessage("Settings open. Timer paused.");
+        return;
     }
 
     if (!isSessionPrimed) {
-      if (isActive || isPaused) pauseTimer(); 
-      if (timeRemainingSeconds !== sessionDurationMinutes * 60 && !isActive && !isPaused) {
-        resetTimer(sessionDurationMinutes * 60);
-      }
-      setTimerStatusMessage("Activate session to begin.");
-      return;
+        if (isActive || isPaused) pauseTimer(); // Ensure timer is paused if not primed
+        // Reset to full duration if it's not already, and timer isn't active/paused from a loaded state
+        if (timeRemainingSeconds !== sessionDurationMinutes * 60 && !isActive && !isPaused) {
+            resetTimer(sessionDurationMinutes * 60);
+        }
+        setTimerStatusMessage("Activate session to begin.");
+        return;
     }
-    
-    const shouldTimerRun = isSessionPrimed && isInFullscreen && isTabActive && !isThemeViewActive;
 
-    if (shouldTimerRun) {
-        if (!isActive && isPaused) { 
-            startTimer(); 
-        } else if (!isActive && !isPaused) { 
-            startTimer();
+    // --- Core Timer Logic based on session state, fullscreen, tab activity, and theme view ---
+    const appIsReadyForTimerOverall = isSessionPrimed && isInFullscreen && isTabActive;
+
+    if (isThemeViewActive) {
+        // Timer logic WHEN INSIDE AN IMMERSIVE THEME
+        if (appIsReadyForTimerOverall) {
+            if (!isActive || isPaused) startTimer(); // Resume or start if conditions met
+            setTimerStatusMessage(null); // All good, timer running in theme
+        } else {
+            // Conditions not met to run timer in theme
+            if (isActive && !isPaused) pauseTimer(); // Pause if it was running
+            
+            if (!isInFullscreen) {
+                setTimerStatusMessage("Timer paused. Re-enter app fullscreen to continue in theme.");
+            } else if (!isTabActive) {
+                setTimerStatusMessage("Timer paused. Return to tab to continue in theme.");
+            } else {
+                 setTimerStatusMessage("Timer paused in theme. Ensure app is fullscreen and tab active.");
+            }
         }
-        setTimerStatusMessage(null);
-    } else { 
-        if (isActive && !isPaused) { 
-            pauseTimer();
-        }
-        if (!isInFullscreen && isSessionPrimed && !isThemeViewActive) {
-            setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen to operate.");
-        } else if (!isTabActive && isSessionPrimed && !isThemeViewActive) {
-            setTimerStatusMessage("Timer paused. Return to tab.");
-        } else if (isThemeViewActive && isSessionPrimed) {
-             if (isInFullscreen && isTabActive) {
-                 if (isPaused) startTimer();
-                setTimerStatusMessage(null);
-             } else if (isPaused) {
-             } else {
-                 pauseTimer();
-                 if (!isInFullscreen) setTimerStatusMessage("Timer paused in theme. Re-enter app fullscreen.");
-                 else setTimerStatusMessage("Timer paused in theme. Return to tab.");
-             }
+    } else {
+        // Timer logic WHEN NOT IN AN IMMERSIVE THEME (main UI)
+        if (appIsReadyForTimerOverall) {
+            if (!isActive || isPaused) startTimer(); // Resume or start if conditions met
+            setTimerStatusMessage(null); // All good, timer running
+        } else {
+            // Conditions not met to run timer in main UI
+            if (isActive && !isPaused) pauseTimer(); // Pause if it was running
+
+            if (!isInFullscreen) {
+                setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen to operate.");
+            } else if (!isTabActive) {
+                setTimerStatusMessage("Timer paused. Return to tab.");
+            } else {
+                // This case should ideally not be hit if other conditions are well-defined
+                setTimerStatusMessage("Timer paused. Check conditions.");
+            }
         }
     }
-  }, [isSessionPrimed, isInFullscreen, isTabActive, isActive, isPaused, startTimer, pauseTimer, showSettings, isThemeViewActive, showQuizPromptDialog, isGeneratingQuiz, showResetConfirmationDialog, timeRemainingSeconds, sessionDurationMinutes, resetTimer]);
+  }, [
+      isSessionPrimed, 
+      isInFullscreen, 
+      isTabActive, 
+      isActive, 
+      isPaused, 
+      startTimer, 
+      pauseTimer, 
+      showSettings, 
+      isThemeViewActive, 
+      showQuizPromptDialog, 
+      isGeneratingQuiz, 
+      showResetConfirmationDialog, 
+      timeRemainingSeconds, // Important for re-evaluating when timer might have been reset externally
+      sessionDurationMinutes, // For resetting timer duration comparison
+      resetTimer // If reset is called, this effect should re-evaluate
+  ]);
 
 
   useEffect(() => {
@@ -431,10 +461,8 @@ export default function FocusFlowApp(): React.JSX.Element {
     setSelectedThemeId(theme.id);
     setSelectedThemeImageUrl(theme.imageUrl || null);
     setIsThemeViewActive(true);
-    if (isActive && !isPaused) { 
-        pauseTimer();
-    }
-  }, [isInFullscreen, toast, isActive, isPaused, pauseTimer]); 
+    // Removed explicit pauseTimer() call here. The main useEffect will handle state transitions.
+  }, [isInFullscreen, toast]); 
 
   const handleExitImmersiveTheme = useCallback(() => {
     setIsThemeViewActive(false);
@@ -450,9 +478,8 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   const toggleSettings = () => {
     const nextShowSettings = !showSettings;
-    if (nextShowSettings && isActive && !isPaused) {
-      pauseTimer();
-    }
+    // Main useEffect will handle pausing if showSettings becomes true.
+    // No need to explicitly call pauseTimer here anymore.
     if (nextShowSettings && isThemeViewActive) {
       setIsThemeViewActive(false); 
     }
@@ -463,12 +490,7 @@ export default function FocusFlowApp(): React.JSX.Element {
     if (!cardRef.current) return;
 
     if (document.fullscreenElement && document.fullscreenElement === cardRef.current) {
-        if (isSessionPrimed && isActive && !isPaused) {
-            setTimeout(() => {
-                toast({ title: "Active Session", description: "Pause or reset the session to exit fullscreen using this button.", variant: "default" });
-            }, 0);
-            return;
-        }
+        // Allow exiting fullscreen even if timer is active, main useEffect will handle pause.
       if (document.exitFullscreen) {
         document.exitFullscreen().catch(_err => {
           setTimeout(() => {
@@ -483,7 +505,7 @@ export default function FocusFlowApp(): React.JSX.Element {
         },0);
       });
     }
-  }, [toast, isSessionPrimed, isActive, isPaused]);
+  }, [toast]);
 
 
   const handleSendMessage = async (messageText: string) => {
@@ -948,7 +970,7 @@ const ThemeSelectorCard = ({ theme, onSelect }: ThemeSelectorCardProps) => (
       </div>
       <CardHeader className="p-3">
           <CardTitle className="flex items-center text-base sm:text-lg text-gradient-cyberpunk group-hover:text-primary transition-colors">
-              <theme.icon className="mr-2 h-4 w-4 sm:h-5 sm:w-5 text-primary group-hover:text-accent transition-colors" />
+              <theme.icon className="mr-2 h-4 w-4 sm:h-5 sm:h-5 text-primary group-hover:text-accent transition-colors" />
               {theme.name}
           </CardTitle>
       </CardHeader>
