@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { MinusIcon, PlusIcon, ClockIcon } from 'lucide-react';
+import { ThemeSelector } from '@/components/settings/ThemeSelector'; // Import ThemeSelector
 
 interface SessionConfigurationProps {
   sessionDurationMinutes: number;
@@ -90,19 +91,9 @@ export function SessionConfiguration({
           </p>
         </div>
         
-        {/* Placeholder for future settings if any */}
-        {/* 
-        <div className="space-y-3">
-          <Label htmlFor="another-setting" className="text-base flex items-center text-primary">
-            Another Setting
-          </Label>
-          <Input id="another-setting" placeholder="Future setting..." className="text-base" disabled={disabled} />
-           <p className="text-sm text-muted-foreground pt-1">
-            Description for another setting.
-          </p>
-        </div>
-        */}
-
+        {/* Add ThemeSelector here */}
+        <ThemeSelector />
+        
       </CardContent>
     </Card>
   );
