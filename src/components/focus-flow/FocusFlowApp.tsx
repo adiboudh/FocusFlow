@@ -40,8 +40,8 @@ import { ThemeEnvironmentView } from './ThemeEnvironmentView';
 import { QuizPromptDialog } from './QuizPromptDialog';
 import { QuizDisplay, type UserAnswer } from './QuizDisplay';
 import { NotesQuizGenerator } from './NotesQuizGenerator';
-// import { HamburgerMenu } from './HamburgerMenu'; // HamburgerMenu is now used within AppHeaderContent
 import { AppHeaderContent } from './AppHeaderContent';
+import { UpdatesBanner } from './UpdatesBanner'; // New import
 
 
 const DEFAULT_SESSION_DURATION_MINUTES = 25;
@@ -117,7 +117,7 @@ export default function FocusFlowApp(): React.JSX.Element {
   
   const [motivationalMessage, setMotivationalMessage] = useState<string | null>(MOTIVATIONAL_QUOTES[0]);
   const isTabActive = useScreenVisibility();
-  const [showSettingsPanel, setShowSettingsPanel] = useState(false); // Renamed from showSettings
+  const [showSettingsPanel, setShowSettingsPanel] = useState(false);
   const [lastQuoteSetTime, setLastQuoteSetTime] = useState(0);
 
   const [tabSwitchCount, setTabSwitchCount] = useState(0);
@@ -144,6 +144,8 @@ export default function FocusFlowApp(): React.JSX.Element {
   const [userQuizAnswers, setUserQuizAnswers] = useState<UserAnswer[]>([]);
   const [showResetConfirmationDialog, setShowResetConfirmationDialog] = useState(false);
   const isMobile = useIsMobile();
+  const [showUpdatesBanner, setShowUpdatesBanner] = useState(true);
+
 
   const handleTimerEnd = useCallback(() => {
     setTimeout(() => {
@@ -202,6 +204,8 @@ export default function FocusFlowApp(): React.JSX.Element {
     setUserQuizAnswers([]);
     setShowResetConfirmationDialog(false);
     setShowSettingsPanel(false); 
+    setShowUpdatesBanner(true); // Show banner on reset
+
 
     if (!silent) {
         setTimeout(() => {
@@ -241,7 +245,6 @@ export default function FocusFlowApp(): React.JSX.Element {
   }, [handleAppFullscreenChange]);
 
 
-  // Effect to load timer state from localStorage on mount
   useEffect(() => {
     try {
       const savedStateRaw = localStorage.getItem(LOCAL_STORAGE_TIMER_KEY);
@@ -267,7 +270,6 @@ export default function FocusFlowApp(): React.JSX.Element {
   }, []); 
 
 
-  // Effect to save timer state to localStorage on unmount or when navigating away
   useEffect(() => {
     const saveState = () => {
       if (isSessionPrimed && (isActive || isPaused)) {
@@ -290,7 +292,6 @@ export default function FocusFlowApp(): React.JSX.Element {
     };
   }, [isSessionPrimed, isActive, isPaused, timeRemainingSeconds, sessionDurationMinutes]);
 
-  // Main Timer Control Logic
  useEffect(() => {
     if (showSettingsPanel || showQuizPromptDialog || isGeneratingQuiz || showResetConfirmationDialog) {
         if (isActive && !isPaused) pauseTimer();
@@ -309,10 +310,10 @@ export default function FocusFlowApp(): React.JSX.Element {
         setTimerStatusMessage("Activate session to begin.");
         return;
     }
-
+    
     const appIsReadyForTimerOverall = isSessionPrimed && isInFullscreen && isTabActive;
 
-    if (isThemeViewActive) { // Immersive theme is active
+    if (isThemeViewActive) { 
         if (appIsReadyForTimerOverall) {
             if (!isActive || isPaused) startTimer();
             setTimerStatusMessage(null); 
@@ -322,7 +323,7 @@ export default function FocusFlowApp(): React.JSX.Element {
             else if (!isTabActive) setTimerStatusMessage("Timer paused. Return to tab to continue in theme.");
             else setTimerStatusMessage("Timer paused in theme. Ensure app is fullscreen and tab active.");
         }
-    } else { // Main UI (not in immersive theme)
+    } else { 
         if (appIsReadyForTimerOverall) {
             if (!isActive || isPaused) startTimer();
             setTimerStatusMessage(null);
@@ -447,14 +448,12 @@ export default function FocusFlowApp(): React.JSX.Element {
       setSelectedThemeId(theme.id);
       setSelectedThemeImageUrl(theme.imageUrl || null);
       setIsThemeViewActive(true);
+      setShowUpdatesBanner(false); // Hide banner when entering theme
     };
 
     if (cardRef.current && (!document.fullscreenElement || document.fullscreenElement !== cardRef.current)) {
         try {
           await cardRef.current.requestFullscreen();
-          // Fullscreen change listener will update isInFullscreen.
-          // Then, this function will effectively be called again or the state will allow theme view.
-          // For now, assume success and proceed.
           enterThemeAction();
         } catch (err) {
           toast({ title: "Fullscreen Required", description: "Could not enter fullscreen. Please enable it manually for immersive themes.", variant: "default" });
@@ -468,6 +467,7 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   const handleExitImmersiveTheme = useCallback(() => {
     setIsThemeViewActive(false);
+    setShowUpdatesBanner(true); // Show banner when exiting theme
   }, []);
 
   const handleDurationChange = (newDuration: number) => {
@@ -482,8 +482,11 @@ export default function FocusFlowApp(): React.JSX.Element {
     const nextShowSettingsPanel = !showSettingsPanel;
     if (nextShowSettingsPanel && isThemeViewActive) {
       setIsThemeViewActive(false); 
+      setShowUpdatesBanner(true);
     }
     setShowSettingsPanel(nextShowSettingsPanel);
+    if (nextShowSettingsPanel) setShowUpdatesBanner(false); // Hide banner if settings open
+    else if (!isThemeViewActive && !activeQuizData && !isGeneratingQuiz) setShowUpdatesBanner(true); // Re-show if conditions met
   };
 
   const toggleAppFullscreen = useCallback(() => {
@@ -581,6 +584,7 @@ export default function FocusFlowApp(): React.JSX.Element {
     setShowQuizPromptDialog(false);
     setIsGeneratingQuiz(true);
     setActiveQuizData(null); 
+    setShowUpdatesBanner(false); // Hide banner when quiz starts
     try {
       const quiz = await generateTopicQuiz({ inputType: 'topic', content: topic, numQuestions: 5, difficulty: 'medium' });
       setActiveQuizData(quiz);
@@ -590,12 +594,14 @@ export default function FocusFlowApp(): React.JSX.Element {
        }, 0);
     } finally {
       setIsGeneratingQuiz(false);
+      // Banner visibility will be handled by handleCloseQuizDisplay or other state changes
     }
   };
 
   const handleGeneratePdfQuiz = (quizData: QuizOutput) => {
     setActiveQuizData(quizData);
     setShowQuizPromptDialog(false); 
+    setShowUpdatesBanner(false); // Hide banner if PDF quiz starts
   };
 
 
@@ -604,16 +610,22 @@ export default function FocusFlowApp(): React.JSX.Element {
     setTimeout(() => {
         toast({ title: "Quiz Submitted!", description: "Check your results." });
     },0);
+    // Banner visibility handled by QuizDisplay closing
   };
 
   const handleCloseQuizDisplay = () => {
     setActiveQuizData(null);
     setUserQuizAnswers([]); 
+    // Show banner if conditions met and not in settings or theme view
+    if (!showSettingsPanel && !isThemeViewActive) {
+      setShowUpdatesBanner(true);
+    }
   };
   
   const handleTimerClick = () => {
     if (isSessionPrimed) { 
       setShowResetConfirmationDialog(true);
+      setShowUpdatesBanner(false);
     } else if (!showSettingsPanel) { 
       toggleSettings(); 
     }
@@ -622,7 +634,15 @@ export default function FocusFlowApp(): React.JSX.Element {
   const confirmResetSession = () => {
     handleFullReset("Session timer manually reset via click.", false);
     setShowResetConfirmationDialog(false);
+    // handleFullReset already sets showUpdatesBanner to true
   };
+
+  const closeResetDialog = () => {
+    setShowResetConfirmationDialog(false);
+    if (!showSettingsPanel && !isThemeViewActive && !activeQuizData && !isGeneratingQuiz) {
+      setShowUpdatesBanner(true);
+    }
+  }
 
   const currentThemeDetails = selectedThemeId
     ? (selectedThemeId === 'custom' && customUploadedTheme)
@@ -632,15 +652,9 @@ export default function FocusFlowApp(): React.JSX.Element {
   
   const allDisplayableThemes = customUploadedTheme ? [...initialThemeOptions, customUploadedTheme] : initialThemeOptions;
   
-  const showMainFocusUI = !showSettingsPanel && !isThemeViewActive && !activeQuizData && !isGeneratingQuiz && !showResetConfirmationDialog;
-
-  const baseShowImmersiveEnvironmentSection = 
-    isSessionPrimed && 
-    !showSettingsPanel && 
-    !isThemeViewActive && 
-    !activeQuizData && 
-    !isGeneratingQuiz && 
-    !showResetConfirmationDialog;
+  const mainUiOverlaysActive = showSettingsPanel || isThemeViewActive || activeQuizData || isGeneratingQuiz || showResetConfirmationDialog;
+  
+  const baseShowImmersiveEnvironmentSection = isSessionPrimed && !mainUiOverlaysActive;
 
   const showThemeCardsGrid = 
     baseShowImmersiveEnvironmentSection && 
@@ -649,6 +663,16 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   const stickyHeaderFooterClass = "sticky z-[51] backdrop-blur-sm bg-background-deep-space-end/50";
 
+  const todaysUpdatesList = ["Interface themes (Default, Day, Night) implemented and selectable in settings."];
+  const upcomingFeaturesList = [
+    "Exam-Specific Quizzes (UPSC, NEET, JEE) with Live Events & Leaderboards",
+    "AI-Powered YouTube Video Summarizer & Notes Maker",
+    "AI Study Stream: Live Cam Analysis for Focus Enhancement",
+    "Collaborative Group Focus Sessions with Screen Sharing",
+    "Interactive Mind Mapping Tool with PDF Integration",
+    "Personalized Focus Analytics & Progress Tracking",
+    "Integrated To-Do List & Task Management"
+  ];
 
   return (
     <div className="min-h-screen w-screen selection:bg-primary/30 selection:text-primary">
@@ -668,6 +692,13 @@ export default function FocusFlowApp(): React.JSX.Element {
             />
         ) : (
           <>
+            {showUpdatesBanner && !mainUiOverlaysActive && (
+                 <UpdatesBanner
+                    todaysUpdates={todaysUpdatesList}
+                    upcomingFeatures={upcomingFeaturesList}
+                    onClose={() => setShowUpdatesBanner(false)}
+                />
+            )}
             <CardHeader
               className={cn(
                 "flex flex-row justify-between items-center p-3 border-b border-primary/20 flex-shrink-0",
@@ -694,7 +725,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                     disabled={isSessionPrimed || isActive || isPaused} 
                   />
                </CardContent>
-            ) : showMainFocusUI ? ( 
+            ) : !mainUiOverlaysActive ? ( 
               <>
                 <CardContent
                   className={cn(
@@ -733,7 +764,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                       isActive={isActive}
                       isPaused={isPaused}
                       onStartSession={handleStartSessionClick}
-                      onReset={() => handleFullReset("Session manually reset by user.", false)}
+                      onReset={() => { setShowResetConfirmationDialog(true); setShowUpdatesBanner(false);}}
                     />
 
                     <div className="text-sm text-center text-muted-foreground my-2 space-y-1">
@@ -825,7 +856,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                     )}
                 </CardContent>
 
-                {showMainFocusUI && (
+                {!mainUiOverlaysActive && (
                   <CardFooter
                     className={cn(
                       "bg-transparent p-3 border-t border-primary/20 flex-shrink-0",
@@ -865,7 +896,7 @@ export default function FocusFlowApp(): React.JSX.Element {
           userAnswers={userAnswers}
         />
       )}
-      <AlertDialog open={showResetConfirmationDialog} onOpenChange={setShowResetConfirmationDialog}>
+      <AlertDialog open={showResetConfirmationDialog} onOpenChange={ (open) => !open && closeResetDialog() }>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Reset Session Timer?</AlertDialogTitle>
@@ -874,7 +905,7 @@ export default function FocusFlowApp(): React.JSX.Element {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel onClick={closeResetDialog}>Cancel</AlertDialogCancel>
             <AlertDialogAction onClick={confirmResetSession} className="btn-light-sweep">Reset Timer</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -919,3 +950,4 @@ const ThemeSelectorCard = ({ theme, onSelect }: ThemeSelectorCardProps) => (
       </CardContent>
   </Card>
 );
+
