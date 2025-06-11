@@ -3,9 +3,12 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent'; // Import the new header
+import { useIsMobile } from '@/hooks/use-mobile'; // Import useIsMobile
 import { ArrowLeftIcon, InfoIcon, SparklesIcon, MaximizeIcon, MonitorPlayIcon, BotIcon, FileTextIcon, VideoIcon, VenetianMaskIcon, ImageIcon, ListChecksIcon, MilestoneIcon, CheckCircleIcon } from 'lucide-react';
 import Link from 'next/link';
 import type React from 'react';
+import { cn } from '@/lib/utils';
 
 interface FeatureItemProps {
   icon: React.ElementType;
@@ -26,6 +29,7 @@ const FeatureItem: React.FC<FeatureItemProps> = ({ icon: Icon, title, descriptio
 );
 
 export default function FeaturesClient() {
+  const isMobile = useIsMobile();
   const features: FeatureItemProps[] = [
     {
       icon: MaximizeIcon,
@@ -83,28 +87,33 @@ export default function FeaturesClient() {
       description: 'Experience a sleek, dark interface with cyberpunk-inspired aesthetics, Roboto Slab font, and engaging animations.',
     },
   ];
+  const stickyHeaderFooterClass = "sticky z-[51] backdrop-blur-sm bg-background-deep-space-end/50";
 
   return (
     <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary">
       <Card className="flex-grow flex flex-col holographic-panel-shadow bg-card/80 backdrop-blur-xl">
-        <CardHeader className="border-b border-primary/20 pb-4">
-          <div className="flex items-center justify-between">
-            <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center">
+        <CardHeader 
+          className={cn(
+            "flex flex-row justify-between items-center p-3 border-b border-primary/20 flex-shrink-0",
+            !isMobile && `${stickyHeaderFooterClass} top-0` // Sticky only on desktop
+          )}
+        >
+          <CardTitle asChild className="text-2xl sm:text-3xl font-black tracking-wider text-gradient-cyberpunk">
+            <Link href="/">FocusFlow</Link>
+          </CardTitle>
+          <AppHeaderContent isMobile={isMobile} />
+        </CardHeader>
+        
+        <CardContent className="p-4 sm:p-6 flex-grow overflow-y-auto">
+          <div className="mb-6 text-center">
+            <h2 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center justify-center">
                 <InfoIcon className="mr-3 h-8 w-8" />
                 FocusFlow Features
-            </h1>
-            <Button asChild variant="ghost" size="icon" className="text-primary hover:bg-primary/10">
-              <Link href="/">
-                <ArrowLeftIcon className="h-6 w-6" />
-                <span className="sr-only">Back to FocusFlow</span>
-              </Link>
-            </Button>
+            </h2>
+            <p className="text-foreground/80 pt-1 text-sm sm:text-base">
+              Discover the powerful tools designed to enhance your productivity and maintain deep focus.
+            </p>
           </div>
-          <CardDescription className="text-foreground/80 pt-1">
-            Discover the powerful tools designed to enhance your productivity and maintain deep focus.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="p-6 flex-grow overflow-y-auto">
           <ul className="divide-y divide-border">
             {features.map((feature) => (
               <FeatureItem
@@ -116,7 +125,12 @@ export default function FeaturesClient() {
             ))}
           </ul>
         </CardContent>
-        <CardFooter className="border-t border-primary/20 pt-4 flex justify-center flex-shrink-0">
+        <CardFooter 
+          className={cn(
+            "border-t border-primary/20 pt-4 flex justify-center flex-shrink-0",
+            !isMobile && `${stickyHeaderFooterClass} bottom-0` // Sticky only on desktop
+          )}
+        >
             <Button asChild variant="outline" className="btn-neural-reset border-primary/40 hover:bg-primary/10 hover:text-primary">
               <Link href="/">
                 <ArrowLeftIcon className="mr-2 h-5 w-5" />

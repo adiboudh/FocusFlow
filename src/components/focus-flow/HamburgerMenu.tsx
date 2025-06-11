@@ -1,7 +1,7 @@
 
 'use client';
 
-import type React from 'react';
+import React from 'react';
 import Link from 'next/link';
 import {
   DropdownMenu,
@@ -12,26 +12,51 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { MenuIcon, HomeIcon, InfoIcon, SettingsIcon, MaximizeIcon, MinimizeIcon, BookOpenTextIcon, LibraryIcon, XIcon } from "lucide-react";
+import { MenuIcon, HomeIcon, InfoIcon, SettingsIcon, MaximizeIcon, MinimizeIcon, BookOpenTextIcon, LibraryIcon, XIcon, type LucideIcon, type LucideProps } from "lucide-react";
 
-interface HamburgerMenuProps {
-  toggleSettings: () => void;
-  toggleAppFullscreen: () => void;
-  isInFullscreen: boolean;
-  showSettings: boolean; // New prop to indicate if settings are open
+// Define a type for navLink items
+interface NavLinkItem {
+  href: string;
+  label: string;
+  iconName: keyof typeof HamburgerIconMap; // Use names for icons
 }
 
-export function HamburgerMenu({ toggleSettings, toggleAppFullscreen, isInFullscreen, showSettings }: HamburgerMenuProps): React.JSX.Element {
-  if (showSettings) {
+// Map icon names to actual Lucide components
+const HamburgerIconMap: { [key: string]: LucideIcon } = {
+  HomeIcon,
+  InfoIcon,
+  BookOpenTextIcon,
+  LibraryIcon,
+};
+
+
+interface HamburgerMenuProps {
+  navLinks: NavLinkItem[];
+  showControls: boolean;
+  toggleSettings?: () => void;
+  toggleAppFullscreen?: () => void;
+  isInFullscreen?: boolean;
+  showSettingsPanel?: boolean;
+}
+
+export function HamburgerMenu({
+  navLinks,
+  showControls,
+  toggleSettings,
+  toggleAppFullscreen,
+  isInFullscreen,
+  showSettingsPanel,
+}: HamburgerMenuProps): React.JSX.Element {
+  if (showSettingsPanel && showControls) { // Only show X if controls are active and settings panel is open
     return (
       <Button 
         variant="ghost" 
         size="icon" 
         onClick={toggleSettings} 
-        className="text-primary hover:bg-primary/10 active:bg-primary/20"
+        className="text-primary hover:bg-primary/10 active:bg-primary/20 h-9 w-9"
         aria-label="Close settings"
       >
-        <XIcon className="h-7 w-7" />
+        <XIcon className="h-5 w-5" />
       </Button>
     );
   }
@@ -39,8 +64,8 @@ export function HamburgerMenu({ toggleSettings, toggleAppFullscreen, isInFullscr
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10 active:bg-primary/20" aria-label="Open menu">
-          <MenuIcon className="h-7 w-7" />
+        <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10 active:bg-primary/20 h-9 w-9" aria-label="Open menu">
+          <MenuIcon className="h-5 w-5" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56 bg-card/90 backdrop-blur-lg border-primary/30 shadow-xl text-foreground">
@@ -52,35 +77,33 @@ export function HamburgerMenu({ toggleSettings, toggleAppFullscreen, isInFullscr
             FocusFlow Home
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15">
-          <Link href="/features" className="flex items-center w-full">
-            <InfoIcon className="mr-2 h-4 w-4 text-accent" />
-            App Features
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15">
-          <Link href="/blogs" className="flex items-center w-full">
-            <BookOpenTextIcon className="mr-2 h-4 w-4 text-accent" />
-            Blogs
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15">
-          <Link href="/study-material" className="flex items-center w-full">
-            <LibraryIcon className="mr-2 h-4 w-4 text-accent" />
-            Study Material
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuSeparator className="bg-primary/20" />
-        <DropdownMenuLabel className="text-primary font-semibold">Controls</DropdownMenuLabel>
-        <DropdownMenuSeparator className="bg-primary/20" />
-        <DropdownMenuItem onClick={toggleSettings} className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15 flex items-center">
-          <SettingsIcon className="mr-2 h-4 w-4 text-accent" />
-          Settings
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={toggleAppFullscreen} className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15 flex items-center">
-          {isInFullscreen ? <MinimizeIcon className="mr-2 h-4 w-4 text-accent" /> : <MaximizeIcon className="mr-2 h-4 w-4 text-accent" />}
-          {isInFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
-        </DropdownMenuItem>
+        {navLinks.map(link => {
+           const IconComponent = HamburgerIconMap[link.iconName] || InfoIcon; // Default icon
+          return (
+            <DropdownMenuItem key={link.href} asChild className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15">
+              <Link href={link.href} className="flex items-center w-full">
+                <IconComponent className="mr-2 h-4 w-4 text-accent" />
+                {link.label}
+              </Link>
+            </DropdownMenuItem>
+          );
+        })}
+        
+        {showControls && toggleSettings && toggleAppFullscreen && (
+          <>
+            <DropdownMenuSeparator className="bg-primary/20" />
+            <DropdownMenuLabel className="text-primary font-semibold">Controls</DropdownMenuLabel>
+            <DropdownMenuSeparator className="bg-primary/20" />
+            <DropdownMenuItem onClick={toggleSettings} className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15 flex items-center">
+              <SettingsIcon className="mr-2 h-4 w-4 text-accent" />
+              Settings
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={toggleAppFullscreen} className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15 flex items-center">
+              {isInFullscreen ? <MinimizeIcon className="mr-2 h-4 w-4 text-accent" /> : <MaximizeIcon className="mr-2 h-4 w-4 text-accent" />}
+              {isInFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+            </DropdownMenuItem>
+          </>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );
