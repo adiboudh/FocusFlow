@@ -748,7 +748,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                       onClick={handleTimerClick} 
                       className={cn(
                         "cursor-pointer hover:opacity-80 transition-opacity",
-                        isSessionPrimed && isInFullscreen && "sticky top-0 z-10 bg-background-deep-space-end/80 backdrop-blur-sm py-2 -mx-4 md:-mx-6 px-4 md:px-6 mb-4 shadow-md", // Sticky styling
+                        isSessionPrimed && isInFullscreen && "sticky top-0 z-[55] bg-background-deep-space-end/80 backdrop-blur-sm py-2 -mx-4 md:-mx-6 px-4 md:px-6 mb-4 shadow-md", // Sticky styling
                         isSessionPrimed && !isInFullscreen && "my-2", // Normal margin when not sticky
                         !isSessionPrimed && "my-4" // Margin before session start
                       )}

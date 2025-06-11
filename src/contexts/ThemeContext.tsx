@@ -21,7 +21,7 @@ const availableThemes: { id: Theme; name: string }[] = [
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const [currentTheme, setCurrentThemeInternal] = useState<Theme>(() => {
+  const [currentThemeState, setCurrentThemeStateInternal] = useState<Theme>(() => {
     if (typeof window !== 'undefined') {
       const storedTheme = localStorage.getItem('focusflow-theme') as Theme | null;
       return storedTheme && availableThemes.some(t => t.id === storedTheme) ? storedTheme : defaultTheme;
@@ -31,25 +31,26 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
   const applyThemeToDocument = useCallback((themeToApply: Theme) => {
     const root = document.documentElement;
-    availableThemes.forEach(t => root.classList.remove(t.id)); // Remove all known theme classes
+    // Remove all known theme classes before adding the new one
+    availableThemes.forEach(t => root.classList.remove(t.id));
     root.classList.add(themeToApply);
   }, []);
 
   useEffect(() => {
-    applyThemeToDocument(currentTheme);
-  }, [currentTheme, applyThemeToDocument]);
+    applyThemeToDocument(currentThemeState);
+  }, [currentThemeState, applyThemeToDocument]);
 
   const setTheme = (newTheme: Theme) => {
     if (availableThemes.some(t => t.id === newTheme)) {
       localStorage.setItem('focusflow-theme', newTheme);
-      setCurrentThemeInternal(newTheme);
+      setCurrentThemeStateInternal(newTheme);
     } else {
       console.warn(`Attempted to set an invalid theme: ${newTheme}`);
     }
   };
 
   return (
-    <ThemeContext.Provider value={{ theme: currentTheme, setTheme, availableThemes }}>
+    <ThemeContext.Provider value={{ theme: currentThemeState, setTheme, availableThemes }}>
       {children}
     </ThemeContext.Provider>
   );
@@ -62,5 +63,3 @@ export const useTheme = (): ThemeContextType => {
   }
   return context;
 };
-
-    

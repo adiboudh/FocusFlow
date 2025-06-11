@@ -5,12 +5,12 @@ import React from 'react';
 import { useTheme, type Theme } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { MoonIcon, SunIcon, SparklesIcon, PaletteIcon } from 'lucide-react'; // Added PaletteIcon
+import { MoonIcon, SunIcon, SparklesIcon, PaletteIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const themeIcons: Record<Theme, React.ElementType> = {
   'theme-default': SparklesIcon,
-  'theme-day': SunIcon,
+  'theme-day': SunIcon, // Added SunIcon for Day theme
   'theme-night': MoonIcon,
 };
 
@@ -30,7 +30,7 @@ export function ThemeSelector(): React.JSX.Element {
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {availableThemes.map((themeOption) => {
+          {availableThemes.map((themeOption) => { // Removed filter, show all available themes
             const Icon = themeIcons[themeOption.id];
             const isActive = theme === themeOption.id;
             return (
@@ -41,8 +41,8 @@ export function ThemeSelector(): React.JSX.Element {
                 className={cn(
                   "flex flex-col items-center justify-center h-24 sm:h-28 text-sm p-3 transition-all duration-200 ease-in-out transform hover:scale-105",
                   isActive ? 'btn-light-sweep shadow-lg shadow-primary/30' : 'border-primary/40 hover:bg-primary/10 hover:text-primary active:bg-primary/20',
-                  themeOption.id === 'theme-day' && isActive && 'bg-blue-500 hover:bg-blue-600 text-white',
-                  themeOption.id === 'theme-night' && isActive && 'bg-indigo-700 hover:bg-indigo-800 text-white'
+                  themeOption.id === 'theme-night' && isActive && 'bg-indigo-700 hover:bg-indigo-800 text-white', // Special style for active night theme
+                  themeOption.id === 'theme-day' && isActive && 'bg-sky-500 hover:bg-sky-600 text-white' // Example style for active day theme
                 )}
                 aria-pressed={isActive}
                 aria-label={`Select ${themeOption.name} theme`}
@@ -60,5 +60,3 @@ export function ThemeSelector(): React.JSX.Element {
     </Card>
   );
 }
-
-    
