@@ -25,9 +25,10 @@ export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
   const showInteractiveControls = !!toggleSettings && !!toggleAppFullscreen;
 
   const navLinks = [
-    { href: "/features", label: "Features", icon: 'InfoIcon' }, // Added icon for HamburgerMenu
-    { href: "/blogs", label: "Blogs", icon: 'BookOpenTextIcon' },
-    { href: "/study-material", label: "Study Material", icon: 'LibraryIcon' },
+    { href: "/features", label: "Features", iconName: 'InfoIcon' },
+    { href: "/blogs", label: "Blogs", iconName: 'BookOpenTextIcon' },
+    { href: "/study-material", label: "Study Material", iconName: 'LibraryIcon' },
+    { href: "/games", label: "Games", iconName: 'Gamepad2Icon' },
   ];
 
   if (isMobile) {

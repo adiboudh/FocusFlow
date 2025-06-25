@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { MenuIcon, HomeIcon, InfoIcon, SettingsIcon, MaximizeIcon, MinimizeIcon, BookOpenTextIcon, LibraryIcon, XIcon, type LucideIcon, type LucideProps } from "lucide-react";
+import { MenuIcon, HomeIcon, InfoIcon, SettingsIcon, MaximizeIcon, MinimizeIcon, BookOpenTextIcon, LibraryIcon, XIcon, Gamepad2Icon, type LucideIcon, type LucideProps } from "lucide-react";
 
 // Define a type for navLink items
 interface NavLinkItem {
@@ -27,6 +27,7 @@ const HamburgerIconMap: { [key: string]: LucideIcon } = {
   InfoIcon,
   BookOpenTextIcon,
   LibraryIcon,
+  Gamepad2Icon,
 };
 
 
