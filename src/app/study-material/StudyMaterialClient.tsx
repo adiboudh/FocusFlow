@@ -1,13 +1,13 @@
 
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent'; // Import the new header
-import { useIsMobile } from '@/hooks/use-mobile'; // Import useIsMobile
-import { ArrowLeftIcon, LibraryIcon } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent';
+import { useIsMobile } from '@/hooks/use-mobile';
+import { ArrowLeft, LibraryIcon } from 'lucide-react';
 import Link from 'next/link';
 import type React from 'react';
+import { studyMaterials, studyMaterialIconMap } from '@/lib/studyMaterialsData';
 import { cn } from '@/lib/utils';
 
 export default function StudyMaterialClient() {
@@ -20,7 +20,7 @@ export default function StudyMaterialClient() {
         <CardHeader 
           className={cn(
             "flex flex-row justify-between items-center p-3 border-b border-primary/20 flex-shrink-0",
-            !isMobile && `${stickyHeaderFooterClass} top-0` // Sticky only on desktop
+            !isMobile && `${stickyHeaderFooterClass} top-0`
           )}
         >
           <CardTitle asChild className="text-2xl sm:text-3xl font-black tracking-wider text-gradient-cyberpunk">
@@ -28,22 +28,56 @@ export default function StudyMaterialClient() {
           </CardTitle>
           <AppHeaderContent isMobile={isMobile} />
         </CardHeader>
-
-        <CardContent className="p-6 flex-grow flex flex-col items-center justify-center text-center">
-           <div className="mb-6 text-center">
+        
+        <CardContent className="p-4 sm:p-6 flex-grow overflow-y-auto">
+          <div className="mb-6 text-center">
             <h2 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center justify-center">
                 <LibraryIcon className="mr-3 h-8 w-8" />
                 Study Material Hub
             </h2>
             <p className="text-foreground/80 pt-1 text-sm sm:text-base">
-                Curated resources and materials to aid your learning and focus sessions. Content coming soon!
+              Curated resources and materials to aid your learning for major global exams.
             </p>
           </div>
-          <LibraryIcon className="w-24 h-24 text-primary/30 mb-6" />
-          <h2 className="text-2xl font-semibold text-foreground/90 mb-3">Resource Assimilation Pending</h2>
-          <p className="text-lg text-muted-foreground max-w-md">
-            Our knowledge compilers are curating vital study materials. This data nexus will be online shortly. Maintain optimal cognitive state!
-          </p>
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
+            {studyMaterials.map((material) => {
+              const IconComponent = studyMaterialIconMap[material.iconName] || LibraryIcon; 
+              return (
+                <Link key={material.id} href={`/study-material/${material.slug}`} passHref legacyBehavior>
+                  <Card
+                    className="group cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-1 bg-card/60 backdrop-blur-sm border-primary/20 hover:border-primary/40 flex flex-col h-full"
+                  >
+                    <CardHeader className="pb-3 sm:pb-4">
+                      <div className="flex items-start justify-between mb-2 sm:mb-3">
+                        <div className="flex items-center space-x-2 sm:space-x-3">
+                          <div className="p-1.5 sm:p-2 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
+                            <IconComponent className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
+                          </div>
+                          <span className="px-2 sm:px-2.5 py-1 bg-accent/10 text-accent text-xs rounded-full group-hover:bg-accent/20 transition-colors">
+                            {material.region}
+                          </span>
+                        </div>
+                      </div>
+                      <CardTitle className="text-lg sm:text-xl font-bold group-hover:text-primary transition-colors duration-300">
+                        {material.title}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="pt-0 pb-3 sm:pb-4 flex-grow flex flex-col justify-between">
+                      <CardDescription className="text-sm text-foreground/70 leading-relaxed line-clamp-3">
+                        {material.description}
+                      </CardDescription>
+                       <div
+                        className="mt-4 w-full justify-start p-0 h-auto text-primary hover:text-primary group-hover:translate-x-1 transition-transform duration-300 flex items-center text-sm font-semibold"
+                      >
+                        View Resources
+                        <ArrowLeft className="ml-1.5 sm:ml-2 h-3 w-3 sm:h-4 sm:w-4 rotate-180 transition-transform group-hover:translate-x-0.5" />
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
         </CardContent>
       </Card>
     </div>

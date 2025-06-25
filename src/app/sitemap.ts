@@ -1,5 +1,7 @@
+
 import { MetadataRoute } from 'next'
 import { blogPosts } from '@/lib/blogData';
+import { studyMaterials } from '@/lib/studyMaterialsData'; // Import study materials
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = 'https://achievewithfocus.com';
@@ -27,8 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
      {
       url: `${siteUrl}/study-material`,
       lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
+      changeFrequency: 'weekly', // Increased frequency as it's now a hub
+      priority: 0.9, // Increased priority
     },
     {
       url: `${siteUrl}/games`,
@@ -41,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic blog post routes
   const blogPostRoutes = blogPosts.map((post) => ({
     url: `${siteUrl}/blogs/${post.slug}`,
-    lastModified: new Date(), // Ideally this would come from post data if available
+    lastModified: new Date(),
     changeFrequency: 'never',
     priority: 0.6,
   }));
@@ -61,10 +63,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.5,
       }
   ];
+  
+  // Dynamic study material routes
+  const studyMaterialRoutes = studyMaterials.map((material) => ({
+    url: `${siteUrl}/study-material/${material.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
 
   return [
     ...staticRoutes,
     ...blogPostRoutes,
     ...gameRoutes,
+    ...studyMaterialRoutes, // Add new routes to the sitemap
   ];
 }
