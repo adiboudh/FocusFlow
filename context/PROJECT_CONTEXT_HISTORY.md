@@ -99,3 +99,30 @@ This history aims to capture the evolution and current state of the FocusFlow pr
 **Project Management**:
 
 *   **Context Persistence System**: Initiated the use of the context persistence system (`/context/PROJECT_CONTEXT_HISTORY.md` and `/context/PROJECT_PROGRESS.md`) to maintain session continuity. This interaction marks the first update to these files.
+
+## Session: Blog Content Integration & Session Extension Feature (Current Interaction - Tue Jul 30 2024 10:14:48 GMT-0700 (Pacific Daylight Time))
+
+**Features & Enhancements**:
+
+*   **Localized Blog Content Integration**:
+    *   Replaced the existing blog data in `src/lib/blogData.ts` with three new, detailed, publication-ready blog posts for China, Japan, and Korea.
+    *   The content for each post was converted from a mixed text/markdown format into structured, semantic HTML, including headings, lists, and tables.
+    *   The `BlogPost` interface was updated to include an optional `faqSchema` property.
+    *   The provided JSON-LD FAQ schema for each post was parsed and included in the respective blog data object.
+
+*   **Session Extension Prompt**:
+    *   Implemented a new feature to prompt the user to extend their focus session when the timer reaches 5% of its total duration.
+    *   **`useTimer.ts` Hook**: Enhanced with a new `extendTimer` method to add time to the current session and `durationSeconds` state to track the total session length accurately.
+    *   **`SessionExtensionPrompt.tsx` Component**: Created a new, self-contained component to display the extension prompt. It appears in the middle-right of the screen, includes an input for the number of minutes, and automatically dismisses after a timeout if ignored.
+    *   **`FocusFlowApp.tsx` Integration**:
+        *   Added logic to `FocusFlowApp` to track when the 5% threshold is crossed and trigger the prompt's visibility.
+        *   The prompt is correctly rendered within the main fullscreen element (`cardRef`) to ensure it's visible in all modes.
+        *   Implemented handler functions (`handleSessionExtend`, `handleDeclineExtension`) to connect the prompt's actions back to the timer logic.
+        *   Refined the UI so that the main timer remains visible when the extension prompt is active.
+
+**Bug Fixes & Refinements**:
+
+*   **Fullscreen Scrolling Behavior**: Addressed multiple user requests to refine scrolling in fullscreen mode. The final, stable implementation ensures that the `CardHeader` is sticky at the top, while all other content below it (including the `TimerDisplay`, `ProgressDisplay`, and all tools) scrolls together as a single block.
+*   **Timer Visibility during Immersive Theme**: Fixed a bug where the session timer would pause upon entering an immersive theme. The timer now correctly continues to run, reflecting its state in the `ThemeEnvironmentView` overlay.
+*   **Timer Reset Click**: Confirmed that the timer reset confirmation dialog appears correctly when the timer is clicked in an active session, regardless of fullscreen status.
+*   **`ReferenceError` Fix**: Corrected a typo (`my-2` instead of `'my-2'`) in `FocusFlowApp.tsx` that was causing a `ReferenceError: my is not defined`.

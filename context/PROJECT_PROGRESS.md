@@ -7,16 +7,14 @@
     - Configurable session duration via settings panel.
     - Strict tab switching rules (max 3 switches, 2-min away limit, auto-reset).
     - Manual "Neural Reset" button.
+    - **Session Extension Prompt**: Prompts user to extend session when timer reaches 5% remaining. Includes auto-decline timeout.
 - **UI & Styling**:
     - Futuristic "22nd Century" dark theme established (Roboto Slab font, deep space gradient, cyan/magenta accents).
     - Main application interface and ancillary pages styled for a full-page spread.
     - Holographic panel effects, gradient text, animated progress bar, shimmer effects, light sweep button animations, timer scanline.
-    - **Unified & Responsive `AppHeader.tsx`**:
-        - Consistent navbar across all pages with reduced height.
-        - "FocusFlow" title links to homepage.
-        - Desktop: Text links for Features, Blogs, Study Material + Fullscreen/Settings icons (interactive on main app page).
-        - Mobile: `HamburgerMenu` with conditional controls section.
+    - **Unified & Responsive `AppHeader.tsx`**: Consistent navbar across all pages.
     - Clickable timer for reset (active session) or opening settings (inactive session).
+    - **Fullscreen Scrolling**: The main header is sticky; all content below it scrolls as a single unit.
 - **Integrated Tools**:
     - `MotivationalMessage` (from predefined internal list).
     - `FocusChatBox` (Gemini AI assistant).
@@ -24,30 +22,27 @@
     - `YouTubePlayer`.
 - **Immersive Themes**:
     - Selection UI for themes (visible when session primed & app fullscreen).
-    - Three predefined image-based themes ("T:0 Majestic Crane," "T:1 Autumn Calm," "T:2 Forest Light").
-    - Custom theme image upload functionality ("My Theme").
-    - `ThemeEnvironmentView` rendering selected theme image full-page (inside main fullscreen card) with timer & exit button.
+    - Predefined and custom image-based themes.
+    - `ThemeEnvironmentView` renders selected theme full-page inside the main fullscreen card.
+    - Timer correctly continues to run during immersive theme view.
 - **Quiz System**:
     - `QuizPromptDialog` for post-session topic-based quiz.
-    - `NotesQuizGenerator` for PDF-based quizzes (via Google Vision API for text extraction & Genkit for MCQ generation).
-        - Client-side PDF upload limit set to 10MB.
-        - Genkit prompt refined for logical MCQs and distinct questions.
+    - `NotesQuizGenerator` for PDF-based quizzes (via Google Vision API & Genkit).
     - `QuizDisplay` for presenting questions and results.
-- **Ancillary Pages**:
-    - `/features`, `/blogs`, `/study-material` created as styled, full-page placeholders, now using the unified `AppHeader`.
+- **Ancillary Pages & Blog**:
+    - `/features`, `/blogs`, `/study-material` created as styled, full-page placeholders using the unified `AppHeader`.
+    - **Localized Blog Content**: Integrated three detailed, publication-ready blog posts (for China, Japan, Korea) with structured HTML content and FAQ schema into `blogData.ts`.
 - **Technical Setup & Bug Fixes**:
-    - Google Analytics integration (`G-X7BWBJ2NZ2`).
-    - `firebase.json` configured for Cloud Run instance/CPU limits.
-    - Numerous bug fixes (React rendering, parsing, state management, API call errors, Genkit flow issues, PDF viewer visibility, immersive theme rendering).
-    - Resolved `FocusFlowApp.tsx` parsing error ("Unexpected token `div`").
-    - Debug `console.log` statements removed.
+    - Google Analytics integration.
+    - `firebase.json` configured.
+    - Numerous bug fixes (React rendering, parsing, state management, API errors, Genkit flows, PDF viewer, immersive theme rendering).
+    - Resolved `FocusFlowApp.tsx` parsing error and a `ReferenceError: my is not defined` typo.
 
 ## WORKING / RECENTLY UPDATED
 
-- **Context Persistence System**: Actively using and updating `PROJECT_CONTEXT_HISTORY.md` and `PROJECT_PROGRESS.md`.
-- Ensuring stability and smooth UX for the custom theme upload and display within immersive mode.
-- Verifying consistency of UI elements and interactions after recent refactoring (e.g., unified header controls, timer click behavior).
-- PDF Quiz generation: Monitoring Vision API and Genkit flow reliability.
+- **Session Extension Feature**: Finalized the logic and UI for the session extension prompt, including its visibility in fullscreen mode.
+- **Fullscreen UI/UX**: Solidified the scrolling behavior in fullscreen mode to meet the specified requirements (header sticky, all other content scrolls).
+- **Blog Data Management**: Ensured the new localized blog data is correctly structured and rendered.
 
 ## NEXT
 
