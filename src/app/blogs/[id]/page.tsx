@@ -127,7 +127,7 @@ export default function BlogPostPage({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(post.faqSchema) }}
         />
       )}
-      <BlogPostClient post={post} />
+      <BlogPostClient post={post} allPosts={blogPosts.map(p => ({ ...p, content: ''}))} />
     </>
   );
 }

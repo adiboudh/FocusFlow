@@ -42,26 +42,71 @@ export const studyMaterials: StudyMaterial[] = [
     iconName: 'Satellite',
     description: 'Comprehensive guide for the Joint Entrance Examination for admission to top engineering colleges in India, including IITs and NITs.',
     syllabus: `
-      <p>The syllabus covers three subjects: Physics, Chemistry, and Mathematics, based on the 11th and 12th-grade curriculum of the CBSE board.</p>
+      <h3>Exam Structure Overview</h3>
+      <p>The JEE is a two-tiered examination. Success in JEE Main is required to be eligible for JEE Advanced.</p>
+      
+      <img src="https://placehold.co/600x300.png" alt="Pie chart showing subject weightage for JEE: Physics, Chemistry, Maths" class="w-full rounded-lg shadow-md my-4" data-ai-hint="pie chart data">
+
+      <h4>JEE Main</h4>
       <ul>
-        <li><strong>Physics:</strong> Mechanics, Electrodynamics, Optics, Modern Physics, Thermodynamics.</li>
-        <li><strong>Chemistry:</strong> Physical, Organic, and Inorganic Chemistry. Key topics include Chemical Bonding, p-block elements, Coordination Compounds, and Organic reaction mechanisms.</li>
-        <li><strong>Mathematics:</strong> Algebra, Trigonometry, Calculus, Coordinate Geometry, Vectors & 3D Geometry.</li>
+        <li><strong>Mode:</strong> Computer-Based Test (CBT).</li>
+        <li><strong>Papers:</strong> Paper 1 for B.E./B.Tech, Paper 2A for B.Arch, Paper 2B for B.Planning.</li>
+        <li><strong>Subjects (Paper 1):</strong> Physics, Chemistry, and Mathematics.</li>
+        <li><strong>Question Type:</strong> Multiple Choice Questions (MCQs) and Numerical Value Questions.</li>
       </ul>
+
+      <h4>JEE Advanced</h4>
+      <ul>
+        <li><strong>Mode:</strong> Computer-Based Test (CBT).</li>
+        <li><strong>Papers:</strong> Two compulsory papers (Paper 1 and Paper 2).</li>
+        <li><strong>Subjects:</strong> Physics, Chemistry, and Mathematics.</li>
+        <li><strong>Question Type:</strong> A variety of formats including MCQs with single or multiple correct answers, numerical value questions, and matching lists.</li>
+      </ul>
+
+      <h3>Detailed Subject-wise Syllabus</h3>
+      <p>The syllabus is extensive, primarily covering the CBSE curriculum for Classes 11 and 12.</p>
+      <div class="overflow-x-auto my-4">
+        <table class="min-w-full border-collapse border border-gray-300">
+          <thead class="bg-muted">
+            <tr>
+              <th class="border border-gray-300 px-4 py-2 text-left">Subject</th>
+              <th class="border border-gray-300 px-4 py-2 text-left">Key Topics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-gray-300 px-4 py-2"><strong>Physics</strong></td>
+              <td class="border border-gray-300 px-4 py-2">Mechanics, Electrodynamics, Thermodynamics, Optics, Modern Physics, Kinematics, Rotational Motion.</td>
+            </tr>
+            <tr>
+              <td class="border border-gray-300 px-4 py-2"><strong>Chemistry</strong></td>
+              <td class="border border-gray-300 px-4 py-2">Physical (Stoichiometry, Equilibrium, Kinetics), Organic (Hydrocarbons, GOC, Reaction Mechanisms), Inorganic (Chemical Bonding, p,d,f-block elements, Coordination Compounds).</td>
+            </tr>
+            <tr>
+              <td class="border border-gray-300 px-4 py-2"><strong>Mathematics</strong></td>
+              <td class="border border-gray-300 px-4 py-2">Algebra, Trigonometry, Calculus (Differential and Integral), Coordinate Geometry, Vectors & 3D Geometry, Probability.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <blockquote><p>Based on analysis of past papers, topics like Rotational Motion in Physics, Organic Chemistry mechanisms, and Calculus in Mathematics consistently carry high weightage. A balanced approach is crucial.</p></blockquote>
     `,
     requirements: `
+      <h3>Eligibility Criteria</h3>
       <ul>
-        <li><strong>Eligibility:</strong> Candidates must have passed their Class 12 or equivalent examination.</li>
+        <li><strong>JEE Main:</strong> Candidates must have passed their Class 12 or equivalent examination with Physics and Mathematics as compulsory subjects, along with one of Chemistry/Biotechnology/Biology/Technical Vocational subject.</li>
+        <li><strong>JEE Advanced:</strong> Candidates must be among the top 250,000 successful candidates (including all categories) in JEE Main.</li>
+        <li><strong>Age Limit:</strong> There is no age limit for JEE Main. For JEE Advanced, candidates must not have been born before a specified date (changes annually).</li>
         <li><strong>Attempts:</strong> A candidate can attempt JEE Main for three consecutive years. JEE Advanced can be attempted a maximum of two times in two consecutive years.</li>
-        <li><strong>Subjects in 12th:</strong> Must have Physics, Chemistry, and Mathematics as compulsory subjects.</li>
       </ul>
     `,
     resources: [
       { name: 'Official JEE Advanced Website', url: 'https://jeeadv.ac.in/', description: 'Official source for syllabus, past papers, and announcements.' },
       { name: 'NTA JEE Main Website', url: 'https://jeemain.nta.nic.in/', description: 'Official source for JEE Main information by the National Testing Agency.' },
-      { name: 'NPTEL Video Lectures', url: 'https://nptel.ac.in/', description: 'High-quality engineering lectures from IIT professors.' },
+      { name: 'NPTEL Video Lectures', url: 'https://nptel.ac.in/', description: 'High-quality engineering and science lectures from IIT professors.' },
+      { name: 'Physics Galaxy by Ashish Arora', url: 'https://www.physicsgalaxy.com/', description: 'A highly respected resource for in-depth Physics concepts.' },
     ],
-    keywords: ["JEE Main", "JEE Advanced", "IIT", "Engineering", "India"],
+    keywords: ["JEE Main", "JEE Advanced", "IIT", "Engineering", "India", "Exam Pattern", "Syllabus"],
   },
   {
     id: 2,

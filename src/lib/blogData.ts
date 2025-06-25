@@ -188,12 +188,12 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   {
     id: 6,
     slug: "sat-act-focus-strategies",
-    title: "Mastering the SAT & ACT: Advanced Focus Strategies",
-    description: "A guide to building the mental stamina and focus required for the SAT and ACT. Learn advanced techniques for time management, concentration, and using digital tools for peak performance.",
+    title: "Mastering the SAT & ACT: Advanced Focus & Stamina Strategies",
+    description: "A comprehensive guide to building the mental stamina and focus required for peak performance on the SAT and ACT. Learn advanced techniques for time management, concentration, and using digital tools to unlock your highest score.",
     readTime: "11 min read",
     category: "Standardized Tests",
     iconName: "Brain",
-    keywords: ["SAT prep", "ACT tips", "standardized tests", "study focus", "time management", "FocusFlow", "test stamina"],
+    keywords: ["SAT prep", "ACT tips", "standardized tests", "study focus", "time management", "FocusFlow", "test stamina", "cognitive endurance", "neuroscience of focus", "test preparation schedule"],
     locale: "en-US",
     faqSchema: {
       "@context": "https://schema.org",
@@ -203,7 +203,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
         "name": "What is 'focus stamina' and how do I build it for the SAT/ACT?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Focus stamina is the ability to maintain high concentration for extended periods, like the 3+ hours of the SAT or ACT. Build it by taking full, timed practice tests and gradually increasing your study session lengths using methods like the Pomodoro Technique."
+          "text": "Focus stamina is the ability to maintain high concentration for extended periods, like the 3+ hours of the SAT or ACT. Build it by taking full, timed practice tests and gradually increasing your study session lengths using methods like the Pomodoro Technique with a tool like FocusFlow."
         }
       },{
         "@type": "Question",
