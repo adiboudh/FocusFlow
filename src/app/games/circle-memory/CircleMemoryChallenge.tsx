@@ -229,7 +229,7 @@ export default function CircleMemoryChallenge() {
                          <p className="text-foreground/80 mt-2 text-xl font-bold">{statusText}</p>
                     </div>
 
-                    <div className="relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] my-8 rounded-full overflow-hidden flex items-center justify-center bg-background-deep-space-start">
+                    <div className="relative w-[350px] h-[350px] sm:w-[500px] sm:h-[500px] my-8 rounded-full overflow-hidden flex items-center justify-center bg-background-deep-space-start">
                         <div className="absolute w-full h-full rounded-full">{renderSlices()}</div>
                         <div className="w-1/3 h-1/3 bg-card rounded-full z-10 shadow-inner"></div>
                     </div>
@@ -248,4 +248,3 @@ export default function CircleMemoryChallenge() {
     </div>
   );
 }
-
