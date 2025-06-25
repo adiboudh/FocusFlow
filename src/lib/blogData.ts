@@ -65,7 +65,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     description: "共通テストまであと数か月！ポモドーロ法×FocusFlowで得点力を最大化する勉強術と生活習慣を解説します。",
     readTime: "10 min read",
     category: "大学入学共通テスト",
-    iconName: "BrainIcon",
+    iconName: "Brain",
     keywords: ["大学入学共通テスト", "集中力 高める", "生産性 向上", "ポモドーロ", "自己成長"],
     locale: "ja-JP",
     faqSchema: {
@@ -151,6 +151,66 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "While coaching provides structure and guidance, it's not strictly essential. Many successful candidates rely on self-study and online resources. Focus on understanding concepts thoroughly."
+        }
+      }]
+    }
+  },
+  {
+    id: 5,
+    slug: "digitales-lernen-abitur",
+    title: "Digitales Lernen für das Abitur: Fokus und Effizienz",
+    description: "Erfahren Sie, wie Sie mit modernen Tools wie FocusFlow und Techniken wie Pomodoro die Herausforderungen des digitalen Lernens für das Abitur meistern und Ihre Konzentration schärfen.",
+    readTime: "9 min read",
+    category: "Abitur-Vorbereitung",
+    iconName: "BookOpenText",
+    keywords: ["Abitur", "Lernstrategien", "digitale Werkzeuge", "Produktivität", "FocusFlow", "Pomodoro"],
+    locale: "de-DE",
+    faqSchema: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "Wie viele Stunden pro Tag sollte ich für das Abitur digital lernen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Qualität ist wichtiger als Quantität. Planen Sie 4-6 fokussierte Stunden pro Tag, aufgeteilt in Pomodoro-Einheiten, anstatt 8 unkonzentrierte Stunden. Nutzen Sie Pausen effektiv zur Erholung."
+        }
+      },{
+        "@type": "Question",
+        "name": "Was kann ich gegen ständige Ablenkungen am Computer tun?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nutzen Sie spezielle Fokus-Anwendungen wie FocusFlow, die den Bildschirm sperren und ablenkende Webseiten blockieren. Schalten Sie außerdem alle nicht notwendigen Benachrichtigungen auf Ihrem Computer und Smartphone aus."
+        }
+      }]
+    }
+  },
+  {
+    id: 6,
+    slug: "sat-act-focus-strategies",
+    title: "Mastering the SAT & ACT: Advanced Focus Strategies",
+    description: "A guide to building the mental stamina and focus required for the SAT and ACT. Learn advanced techniques for time management, concentration, and using digital tools for peak performance.",
+    readTime: "11 min read",
+    category: "Standardized Tests",
+    iconName: "Brain",
+    keywords: ["SAT prep", "ACT tips", "standardized tests", "study focus", "time management", "FocusFlow", "test stamina"],
+    locale: "en-US",
+    faqSchema: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "What is 'focus stamina' and how do I build it for the SAT/ACT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Focus stamina is the ability to maintain high concentration for extended periods, like the 3+ hours of the SAT or ACT. Build it by taking full, timed practice tests and gradually increasing your study session lengths using methods like the Pomodoro Technique."
+        }
+      },{
+        "@type": "Question",
+        "name": "How can I avoid running out of time on a section?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Time management is key. During practice, strictly time every section. Develop a pacing strategy and a rule for not getting stuck on any single question for too long. Mark it and return to it if you have time at the end."
         }
       }]
     }

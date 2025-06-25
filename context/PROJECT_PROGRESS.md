@@ -36,7 +36,9 @@
     - Implemented "Circle Memory Challenge".
 - **Ancillary Pages & Blog**:
     - `/features`, `/blogs`, `/study-material` created as styled, full-page placeholders using the unified `AppHeader`.
-    - **Localized Blog Content**: Integrated three detailed, publication-ready blog posts (for China, Japan, Korea) with structured HTML content and FAQ schema into `blogData.ts`.
+    - **Blog Content Architecture**: All blog content is now managed in individual HTML files under `src/lib/blog-content/` for better organization.
+    - **Professional Blog Styling**: Integrated `@tailwindcss/typography` plugin for clean, consistent, and automatic styling of all blog posts.
+    - **Expanded Blog Content**: Added new, publication-ready posts for German (Abitur) and US (SAT/ACT) audiences.
 - **Technical Setup & Bug Fixes**:
     - Google Analytics integration.
     - `firebase.json` configured.
@@ -46,8 +48,7 @@
 
 ## WORKING / RECENTLY UPDATED
 
-- **Sitemap**: Finalized sitemap generation to include all static and dynamic routes.
-- **"Mind Arena" Games**: Finalized implementation of Speed Math and Circle Memory challenges.
+- **Blog Content Management**: Finalized the migration to a file-based system and added new international content.
 
 ## NEXT
 

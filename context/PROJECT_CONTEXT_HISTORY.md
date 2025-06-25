@@ -137,10 +137,29 @@ This history aims to capture the evolution and current state of the FocusFlow pr
     *   **"Speed Math Challenge"**: Implemented a new game at `/games/speed-math`. This features three escalating levels of difficulty, timed rounds, a scoring system, and a UI consistent with the FocusFlow futuristic theme.
     *   **"Circle Memory Challenge"**: Implemented a second game at `/games/circle-memory`. This memory game features multiple levels with increasing pattern length and speed, and includes a one-time replay option per task. The game's interactive circle was enlarged for better usability.
 
+*   **Sitemap Generation**:
+    *   Created `src/app/sitemap.ts` to automatically generate a `sitemap.xml` for improved SEO.
+    *   The sitemap includes all static pages (`/`, `/features`, `/blogs`, etc.), dynamic blog post pages, and the new game pages (`/games`, `/games/speed-math`, `/games/circle-memory`).
+
 **Bug Fixes & Refinements**:
 
 *   **Footer Removal**: Removed footer elements from the cards on the `/blogs` and `/games` list pages for a cleaner, more streamlined design. The "Read Article" / "Play Game" links are now integrated directly into the card content.
 
-*   **Sitemap Generation**:
-    *   Created `src/app/sitemap.ts` to automatically generate a `sitemap.xml` for improved SEO.
-    *   The sitemap includes all static pages (`/`, `/features`, `/blogs`, etc.), dynamic blog post pages, and the new game pages (`/games`, `/games/speed-math`, `/games/circle-memory`).
+## Session: Blog Content Refactor & Expansion (Current Interaction - Tue Jul 30 2024 14:00:00 GMT-0700 (Pacific Daylight Time))
+
+**Features & Enhancements**:
+
+*   **Blog Content Architecture**:
+    *   Migrated all blog post content from `blogData.ts` into individual, semantic HTML files located in `src/lib/blog-content/`. This improves content management and organization.
+    *   Updated the page generation logic in `src/app/blogs/[id]/page.tsx` to read from these new static HTML files using `fs.readFileSync`.
+*   **Blog Styling**:
+    *   Installed and configured the `@tailwindcss/typography` plugin to provide professional, consistent styling for blog post content.
+    *   Applied the `prose` classes in `BlogPostClient.tsx` to automatically style the HTML content, ensuring proper formatting for headings, lists, tables, and paragraphs that match the site's theme.
+*   **New Blog Content**:
+    *   Added a new blog post targeting a **German audience**: "Digitales Lernen für das Abitur," providing study strategies for German high school students.
+    *   Added a new blog post targeting a **US audience**: "Mastering the SAT & ACT," offering advanced focus and stamina-building techniques for standardized tests.
+    *   Updated `blogData.ts` with metadata and FAQ schemas for the new articles.
+
+**Bug Fixes & Refinements**:
+
+*   **Blog Post Layout**: Removed a redundant sticky sub-header from the individual blog post pages (`BlogPostClient.tsx`) to create a cleaner and more immersive reading experience.
