@@ -91,6 +91,7 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
             src={pdfUrl}
             title="PDF Viewer Fullscreen"
             type="application/pdf"
+            loading="lazy"
             className="absolute top-0 left-0 w-full h-full block border-0"
           >
             <p>Your browser does not support embedded PDFs. You can download the PDF <a href={pdfUrl} download>here</a>.</p>
@@ -133,6 +134,7 @@ export function PdfViewer(props: PdfViewerProps): React.JSX.Element {
               src={pdfUrl}
               title="PDF Viewer"
               type="application/pdf"
+              loading="lazy"
               className="w-full h-full block border-0" // Iframe fills its fixed-height parent
             >
               <p>Your browser does not support embedded PDFs. You can download the PDF <a href={pdfUrl} download>here</a>.</p>

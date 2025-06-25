@@ -21,7 +21,12 @@ export const metadata: Metadata = {
     template: '%s | FocusFlow - AchieveWithFocus.com',
   },
   description: 'Master focus with FocusFlow! Your ultimate productivity app with study timer, AI assistant, PDF/YouTube integration, and quiz generator for students preparing for JEE, NEET, SAT, ACT, UPSC, A-Levels, and more. Achieve your academic and work goals!',
-  keywords: "FocusFlow, productivity app, exam focus, study timer, JEE, NEET, SAT, ACT, UPSC, A-Levels, GMAT, GRE, MCAT, ENEM, time management, study hacks, mindfulness for focus, achieve daily goals, achievewithfocus.com, productivity strategies, how to stay focused, goal-setting techniques, time management tips, achieve daily goals, mindfulness for focus, JEE/NEET study focus tips, UPSC productivity strategies, CBSE exam time management, SAT/ACT study hacks, GRE/GMAT focus techniques, College exam productivity, A-Levels study strategies, GCSE revision focus tips, UKCAT exam preparation, MCAT study plan, Canadian university exam tips, IELTS focus strategies, ENEM study techniques, Vestibular productivity hacks, Brazilian exam focus tips, How to avoid distractions while studying, Best productivity apps for students",
+  keywords: "FocusFlow, productivity app, exam focus, study timer, JEE, NEET, SAT, ACT, UPSC, A-Levels, GMAT, GRE, MCAT, ENEM, time management, study hacks, mindfulness for focus, achieve daily goals, achievewithfocus.com, productivity strategies, how to stay focused, goal-setting techniques, time management tips, achieve daily goals, mindfulness for focus, JEE/NEET study focus tips, UPSC productivity strategies, CBSE exam time management, SAT/ACT study hacks, GRE/GMAT focus techniques, College exam productivity, A-Levels study strategies, GCSE revision focus tips, UKCAT exam preparation, MCAT study plan, Canadian university exam tips, IELTS focus strategies, ENEM study techniques, Vestibular productivity hacks, How to avoid distractions while studying, Best productivity apps for students",
+  applicationName: 'FocusFlow',
+  authors: [{ name: 'FocusFlow Team', url: siteUrl }],
+  creator: 'FocusFlow Team',
+  publisher: 'FocusFlow',
+  category: 'Productivity',
   openGraph: {
     title: 'FocusFlow: Boost Productivity & Exam Focus',
     description: 'Master focus with FocusFlow! Your ultimate productivity app for students and professionals.',
@@ -79,18 +84,31 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const organizationSchema = {
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "FocusFlow",
-    "url": siteUrl,
-    "logo": `${siteUrl}/focusflow-logo.png`, // Replace with your actual logo URL
-    "sameAs": [ // Replace with actual social media URLs
-      "https://www.facebook.com/FocusFlowApp",
-      "https://www.twitter.com/FocusFlowApp",
-      "https://www.linkedin.com/company/FocusFlowApp"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "FocusFlow",
+        "url": siteUrl,
+        "logo": `${siteUrl}/focusflow-logo.png`,
+        "sameAs": [
+          "https://www.facebook.com/FocusFlowApp",
+          "https://www.twitter.com/FocusFlowApp",
+          "https://www.linkedin.com/company/FocusFlowApp"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "url": siteUrl,
+        "name": "FocusFlow",
+        "description": "Master focus with FocusFlow! Your ultimate productivity app with a study timer, AI assistant, and integrated learning tools.",
+        "publisher": { "@type": "Organization", "name": "FocusFlow" },
+        "inLanguage": "en-US"
+      }
     ]
   };
+
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -116,7 +134,7 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <link rel="alternate" hreflang="x-default" href={siteUrl} />
         <link rel="alternate" hreflang="en" href={siteUrl} />
