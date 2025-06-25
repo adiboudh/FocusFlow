@@ -2,10 +2,10 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { ArrowLeft, Gamepad2Icon, BrainCircuitIcon } from 'lucide-react';
+import { ArrowLeft, Gamepad2Icon, BrainCircuitIcon, ZapIcon } from 'lucide-react';
 import Link from 'next/link';
 import type React from 'react';
 import { cn } from '@/lib/utils';
@@ -17,6 +17,13 @@ const games = [
         description: 'Test your arithmetic agility against the clock. Solve increasingly complex problems and climb the levels.',
         icon: BrainCircuitIcon,
         category: 'Calculation'
+    },
+    {
+        slug: 'circle-memory',
+        title: 'Circle Memory Challenge',
+        description: 'Memorize an ever-increasing sequence of flashing lights. A classic test of short-term memory and focus.',
+        icon: ZapIcon,
+        category: 'Memory'
     }
 ];
 
@@ -76,15 +83,13 @@ export default function GamesClient() {
                       <CardDescription className="text-sm text-foreground/70 leading-relaxed line-clamp-3">
                         {game.description}
                       </CardDescription>
-                    </CardContent>
-                    <CardFooter className="pt-2 pb-3 sm:pb-4">
-                      <div
-                        className="w-full justify-start p-0 h-auto text-primary hover:text-primary group-hover:translate-x-1 transition-transform duration-300 flex items-center text-sm"
+                       <div
+                        className="mt-4 w-full justify-start p-0 h-auto text-primary hover:text-primary group-hover:translate-x-1 transition-transform duration-300 flex items-center text-sm font-semibold"
                       >
                         Play Game
                         <ArrowLeft className="ml-1.5 sm:ml-2 h-3 w-3 sm:h-4 sm:w-4 rotate-180 transition-transform group-hover:translate-x-0.5" />
                       </div>
-                    </CardFooter>
+                    </CardContent>
                   </Card>
                 </Link>
               );

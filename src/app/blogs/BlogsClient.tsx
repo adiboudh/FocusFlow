@@ -67,19 +67,17 @@ export default function BlogsClient() {
                         {post.title}
                       </CardTitle>
                     </CardHeader>
-                    <CardContent className="pt-0 flex-grow">
+                    <CardContent className="pt-0 pb-3 sm:pb-4 flex-grow flex flex-col justify-between">
                       <CardDescription className="text-sm text-foreground/70 leading-relaxed line-clamp-3">
                         {post.description}
                       </CardDescription>
-                    </CardContent>
-                    <CardFooter className="pt-2 pb-3 sm:pb-4">
-                      <div
-                        className="w-full justify-start p-0 h-auto text-primary hover:text-primary group-hover:translate-x-1 transition-transform duration-300 flex items-center text-sm"
+                       <div
+                        className="mt-4 w-full justify-start p-0 h-auto text-primary hover:text-primary group-hover:translate-x-1 transition-transform duration-300 flex items-center text-sm font-semibold"
                       >
                         Read Article
                         <ArrowLeft className="ml-1.5 sm:ml-2 h-3 w-3 sm:h-4 sm:w-4 rotate-180 transition-transform group-hover:translate-x-0.5" />
                       </div>
-                    </CardFooter>
+                    </CardContent>
                   </Card>
                 </Link>
               );
