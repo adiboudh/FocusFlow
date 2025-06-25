@@ -21,33 +21,32 @@ const availableThemes: { id: Theme; name: string }[] = [
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const [currentThemeState, setCurrentThemeStateInternal] = useState<Theme>(() => {
-    if (typeof window !== 'undefined') {
-      const storedTheme = localStorage.getItem('focusflow-theme') as Theme | null;
-      return storedTheme && availableThemes.some(t => t.id === storedTheme) ? storedTheme : defaultTheme;
-    }
-    return defaultTheme;
-  });
+  // Always initialize with the default theme on the server and for the first client render
+  const [currentThemeState, setCurrentThemeStateInternal] = useState<Theme>(defaultTheme);
 
-  const applyThemeToDocument = useCallback((themeToApply: Theme) => {
-    const root = document.documentElement;
-    // Remove all known theme classes before adding the new one
-    availableThemes.forEach(t => root.classList.remove(t.id));
-    root.classList.add(themeToApply);
+  // This effect runs only on the client, after hydration
+  useEffect(() => {
+    const storedTheme = localStorage.getItem('focusflow-theme') as Theme | null;
+    if (storedTheme && availableThemes.some(t => t.id === storedTheme)) {
+      setCurrentThemeStateInternal(storedTheme);
+    }
   }, []);
 
-  useEffect(() => {
-    applyThemeToDocument(currentThemeState);
-  }, [currentThemeState, applyThemeToDocument]);
-
-  const setTheme = (newTheme: Theme) => {
+  const setTheme = useCallback((newTheme: Theme) => {
     if (availableThemes.some(t => t.id === newTheme)) {
       localStorage.setItem('focusflow-theme', newTheme);
       setCurrentThemeStateInternal(newTheme);
     } else {
       console.warn(`Attempted to set an invalid theme: ${newTheme}`);
     }
-  };
+  }, []);
+
+  // This effect applies the theme class to the document whenever the state changes.
+  useEffect(() => {
+    const root = document.documentElement;
+    availableThemes.forEach(t => root.classList.remove(t.id));
+    root.classList.add(currentThemeState);
+  }, [currentThemeState]);
 
   return (
     <ThemeContext.Provider value={{ theme: currentThemeState, setTheme, availableThemes }}>

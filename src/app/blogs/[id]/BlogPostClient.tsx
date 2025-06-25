@@ -7,7 +7,7 @@ import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { ArrowLeft, BookOpenText } from 'lucide-react';
 import Link from 'next/link';
-import type React from 'react';
+import React, { useState, useEffect } from 'react';
 import type { BlogPost } from '@/lib/blogData'; 
 import { iconMap } from '@/lib/blogData'; 
 import { cn } from '@/lib/utils';
@@ -22,11 +22,17 @@ export default function BlogPostClient({ post, allPosts }: BlogPostClientProps) 
   const isMobile = useIsMobile();
   const IconComponent = iconMap[post.iconName]; 
   const stickyHeaderFooterClass = "sticky z-[51] backdrop-blur-sm bg-background-deep-space-end/50";
+  const [relatedPosts, setRelatedPosts] = useState<Omit<BlogPost, 'content'>[]>([]);
 
-  const relatedPosts = allPosts
-    .filter(p => p.id !== post.id) // Exclude the current post
-    .sort(() => 0.5 - Math.random()) // Shuffle to get variety
-    .slice(0, 2); // Take the first 2
+  useEffect(() => {
+      // This shuffling runs only on the client, after hydration, to prevent mismatch
+      const shuffled = allPosts
+        .filter(p => p.id !== post.id)
+        .sort(() => 0.5 - Math.random())
+        .slice(0, 2);
+      setRelatedPosts(shuffled);
+  }, [allPosts, post.id]);
+
 
   return (
     <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary">
