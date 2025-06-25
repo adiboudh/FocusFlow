@@ -173,6 +173,7 @@ export function NotesQuizGenerator({ onQuizGenerated }: PdfQuizGeneratorProps) {
             onValueChange={(value) => setNumQuestions(value[0])}
             disabled={isGenerating}
             className="my-3"
+            aria-label="Number of questions"
           />
         </div>
         

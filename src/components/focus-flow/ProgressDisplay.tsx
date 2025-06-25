@@ -19,6 +19,7 @@ export function ProgressDisplay({ timeRemainingSeconds, sessionDurationSeconds }
         value={Math.max(0, Math.min(100, progressPercent))} 
         className="h-3 bg-primary/10" // Adjusted background for better contrast with fill
         indicatorClassName="progress-fill-animated" // Custom class for animated fill
+        aria-label="Session progress"
       />
       <div className="flex justify-between text-xs text-muted-foreground mt-1">
         <span>{Math.floor(progressPercent)}% complete</span>
