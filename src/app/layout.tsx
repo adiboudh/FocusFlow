@@ -136,10 +136,10 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <link rel="alternate" hreflang="x-default" href={siteUrl} />
-        <link rel="alternate" hreflang="en" href={siteUrl} />
-        <link rel="alternate" hreflang="en-US" href={siteUrl} />
-        <link rel="alternate" hreflang="en-GB" href={siteUrl} />
+        <link rel="alternate" hrefLang="x-default" href={siteUrl} />
+        <link rel="alternate" hrefLang="en" href={siteUrl} />
+        <link rel="alternate" hrefLang="en-US" href={siteUrl} />
+        <link rel="alternate" hrefLang="en-GB" href={siteUrl} />
       </head>
       <body className={`${robotoSlab.variable} antialiased`}>
         <ThemeProvider>
