@@ -15,6 +15,7 @@
     - **Unified & Responsive `AppHeader.tsx`**: Consistent navbar across all pages.
     - Clickable timer for reset (active session) or opening settings (inactive session).
     - **Fullscreen Scrolling**: The main header is sticky; all content below it scrolls as a single unit.
+    - **Card Footer Cleanup**: Removed extraneous footers from cards on list pages (Blogs, Games) for a cleaner UI.
 - **Integrated Tools**:
     - `MotivationalMessage` (from predefined internal list).
     - `FocusChatBox` (Gemini AI assistant).
@@ -29,6 +30,10 @@
     - `QuizPromptDialog` for post-session topic-based quiz.
     - `NotesQuizGenerator` for PDF-based quizzes (via Google Vision API & Genkit).
     - `QuizDisplay` for presenting questions and results.
+- **"Mind Arena" Game Section**:
+    - Created `/games` hub page.
+    - Implemented "Speed Math Challenge".
+    - Implemented "Circle Memory Challenge".
 - **Ancillary Pages & Blog**:
     - `/features`, `/blogs`, `/study-material` created as styled, full-page placeholders using the unified `AppHeader`.
     - **Localized Blog Content**: Integrated three detailed, publication-ready blog posts (for China, Japan, Korea) with structured HTML content and FAQ schema into `blogData.ts`.
@@ -37,12 +42,12 @@
     - `firebase.json` configured.
     - Numerous bug fixes (React rendering, parsing, state management, API errors, Genkit flows, PDF viewer, immersive theme rendering).
     - Resolved `FocusFlowApp.tsx` parsing error and a `ReferenceError: my is not defined` typo.
+    - **Sitemap Generation**: Added `sitemap.ts` to dynamically generate `sitemap.xml` for all static and dynamic pages.
 
 ## WORKING / RECENTLY UPDATED
 
-- **Session Extension Feature**: Finalized the logic and UI for the session extension prompt, including its visibility in fullscreen mode.
-- **Fullscreen UI/UX**: Solidified the scrolling behavior in fullscreen mode to meet the specified requirements (header sticky, all other content scrolls).
-- **Blog Data Management**: Ensured the new localized blog data is correctly structured and rendered.
+- **Sitemap**: Finalized sitemap generation to include all static and dynamic routes.
+- **"Mind Arena" Games**: Finalized implementation of Speed Math and Circle Memory challenges.
 
 ## NEXT
 
