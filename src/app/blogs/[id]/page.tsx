@@ -4,6 +4,8 @@ import { blogPosts, type BlogPost } from '@/lib/blogData';
 import BlogPostClient from './BlogPostClient';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
+import fs from 'fs';
+import path from 'path';
 
 type Props = {
   params: { id: string };
@@ -12,7 +14,28 @@ type Props = {
 const siteUrl = 'https://achievewithfocus.com';
 
 function getPost(id: string): BlogPost | undefined {
-  return blogPosts.find(post => post.slug === id || post.id.toString() === id);
+  const postMetadata = blogPosts.find(post => post.slug === id || post.id.toString() === id);
+
+  if (!postMetadata) {
+    return undefined;
+  }
+  
+  const filePath = path.join(process.cwd(), 'src', 'lib', 'blog-content', `${postMetadata.slug}.html`);
+  
+  try {
+    const content = fs.readFileSync(filePath, 'utf8');
+    return {
+      ...postMetadata,
+      content,
+    };
+  } catch (error) {
+    console.error(`Could not read blog post file for slug: ${postMetadata.slug}`, error);
+    // Return post data with an error message in the content
+    return {
+        ...postMetadata,
+        content: '<h1>Error</h1><p>Could not load blog content. Please try again later.</p>',
+    }
+  }
 }
 
 export async function generateMetadata(
@@ -97,6 +120,13 @@ export default function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
+      {post.faqSchema && (
+         <Script
+          id={`faq-schema-${post.id}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(post.faqSchema) }}
+        />
+      )}
       <BlogPostClient post={post} />
     </>
   );

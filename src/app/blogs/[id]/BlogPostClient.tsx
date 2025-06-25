@@ -66,7 +66,7 @@ export default function BlogPostClient({ post }: BlogPostClientProps) {
                     <h1 className="text-lg sm:text-xl font-black tracking-wider text-gradient-cyberpunk truncate" title={post.title}>
                     {post.title}
                     </h1>
-                    <div className="flex items-center space-x-2 sm:space-x-4 mt-1">
+                    <div className="flex items-center space-x-2 sm:space-4 mt-1">
                     {IconComponent && ( 
                         <div className="p-1 bg-primary/10 rounded-lg">
                         <IconComponent className="h-3 w-3 sm:h-4 sm:w-4 text-primary" />
@@ -87,7 +87,7 @@ export default function BlogPostClient({ post }: BlogPostClientProps) {
 
         <CardContent className="p-4 sm:p-6 flex-grow overflow-y-auto">
           <article
-            className="prose prose-lg max-w-none dark:prose-invert text-foreground leading-relaxed prose-headings:text-gradient-cyberpunk prose-strong:text-primary prose-a:text-primary hover:prose-a:text-primary/80 prose-img:rounded-md prose-img:shadow-md"
+            className="prose prose-lg max-w-none dark:prose-invert text-foreground leading-relaxed prose-headings:text-gradient-cyberpunk prose-strong:text-primary prose-a:text-primary hover:prose-a:text-primary/80 prose-img:rounded-md prose-img:shadow-md prose-table:border-primary/30 prose-thead:border-b-primary/30 prose-tr:border-b-primary/20"
             dangerouslySetInnerHTML={{ __html: post.content }} 
           />
         </CardContent>
