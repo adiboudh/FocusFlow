@@ -1,6 +1,6 @@
 
 import type React from 'react';
-import { GraduationCap, Landmark, Satellite, Globe, Target, University, Microscope, BookMark, Globe2 } from 'lucide-react';
+import { GraduationCap, Landmark, Satellite, Globe, Target, University, Microscope, Bookmark, Globe2 } from 'lucide-react';
 
 export interface StudyResource {
   name: string;
@@ -29,7 +29,7 @@ export const studyMaterialIconMap = {
   Target,
   University,
   Microscope,
-  BookMark,
+  Bookmark,
   Globe2
 };
 
@@ -168,7 +168,7 @@ export const studyMaterials: StudyMaterial[] = [
     slug: 'abitur',
     title: 'Abitur',
     region: 'Germany',
-    iconName: 'BookMark',
+    iconName: 'Bookmark',
     description: 'The qualification granted at the end of secondary education in Germany, required for university admission. The final exams are known as Abiturprüfungen.',
     syllabus: `
       <p>The syllabus is determined by each German state (Bundesland) but generally includes a broad range of subjects from which students choose their examination subjects (Prüfungsfächer).</p>
