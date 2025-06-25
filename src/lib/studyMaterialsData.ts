@@ -45,7 +45,7 @@ export const studyMaterials: StudyMaterial[] = [
       <h3>Exam Structure Overview</h3>
       <p>The JEE is a two-tiered examination. Success in JEE Main is required to be eligible for JEE Advanced.</p>
       
-      <img src="https://placehold.co/600x300.png" alt="Pie chart showing subject weightage for JEE: Physics, Chemistry, Maths" class="w-full rounded-lg shadow-md my-4" data-ai-hint="pie chart data">
+      <img src="https://thedigitaleducation.org/wp-content/uploads/2023/10/jee-neet-exams.jpg" alt="Informational graphic about JEE and NEET exams" class="w-full rounded-lg shadow-md my-4">
 
       <h4>JEE Main</h4>
       <ul>
