@@ -26,7 +26,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { useIsMobile } from '@/hooks/use-mobile';
+import { useIsMobile } from '@/hooks/use-is-mobile';
 
 import { TimerDisplay } from './TimerDisplay';
 import { ProgressDisplay } from './ProgressDisplay';
@@ -41,6 +41,7 @@ import { QuizPromptDialog } from './QuizPromptDialog';
 import { QuizDisplay, type UserAnswer } from './QuizDisplay';
 import { NotesQuizGenerator } from './NotesQuizGenerator';
 import { AppHeaderContent } from './AppHeaderContent';
+import { SessionExtensionPrompt } from './SessionExtensionPrompt';
 
 
 const DEFAULT_SESSION_DURATION_MINUTES = 25;
@@ -143,7 +144,8 @@ export default function FocusFlowApp(): React.JSX.Element {
   const [userQuizAnswers, setUserQuizAnswers] = useState<UserAnswer[]>([]);
   const [showResetConfirmationDialog, setShowResetConfirmationDialog] = useState(false);
   const isMobile = useIsMobile();
-
+  const [showExtensionPrompt, setShowExtensionPrompt] = useState(false);
+  const [extensionPromptTriggered, setExtensionPromptTriggered] = useState(false);
 
   const handleTimerEnd = useCallback(() => {
     setTimeout(() => {
@@ -166,14 +168,31 @@ export default function FocusFlowApp(): React.JSX.Element {
     isActive,
     isPaused,
     elapsedInSessionSeconds,
+    durationSeconds,
     startTimer,
     pauseTimer,
     resetTimer,
     setDuration,
+    extendTimer,
   } = useTimer({
     initialDurationSeconds: sessionDurationMinutes * 60,
     onEnd: handleTimerEnd,
   });
+
+  // Handle session extension prompt
+  useEffect(() => {
+    const shouldShowPrompt =
+      isActive &&
+      !isPaused &&
+      !showExtensionPrompt &&
+      !extensionPromptTriggered &&
+      timeRemainingSeconds <= durationSeconds * 0.05; // 5% threshold
+
+    if (shouldShowPrompt) {
+      setShowExtensionPrompt(true);
+      setExtensionPromptTriggered(true); // Ensure it only triggers once per session segment
+    }
+  }, [timeRemainingSeconds, isActive, isPaused, durationSeconds, showExtensionPrompt, extensionPromptTriggered]);
 
 
   const handleFullReset = useCallback((reason: string, isViolation: boolean = false, silent: boolean = false) => {
@@ -202,6 +221,8 @@ export default function FocusFlowApp(): React.JSX.Element {
     setUserQuizAnswers([]);
     setShowResetConfirmationDialog(false);
     setShowSettingsPanel(false); 
+    setShowExtensionPrompt(false);
+    setExtensionPromptTriggered(false);
 
 
     if (!silent) {
@@ -220,6 +241,21 @@ export default function FocusFlowApp(): React.JSX.Element {
     }
     setIsInFullscreen(false); 
   }, [resetTimer, sessionDurationMinutes, toast]);
+
+  const handleSessionExtend = (minutes: number) => {
+    extendTimer(minutes);
+    setShowExtensionPrompt(false);
+     setTimeout(() => {
+      toast({
+        title: 'Session Extended!',
+        description: `Added ${minutes} minutes to your focus session. Keep going!`,
+      });
+    }, 0);
+  };
+
+  const handleDeclineExtension = () => {
+    setShowExtensionPrompt(false);
+  };
 
 
  const setRandomQuote = useCallback(() => {
@@ -290,12 +326,13 @@ export default function FocusFlowApp(): React.JSX.Element {
   }, [isSessionPrimed, isActive, isPaused, timeRemainingSeconds, sessionDurationMinutes]);
 
  useEffect(() => {
-    if (showSettingsPanel || showQuizPromptDialog || isGeneratingQuiz || showResetConfirmationDialog) {
+    if (showSettingsPanel || showQuizPromptDialog || isGeneratingQuiz || showResetConfirmationDialog || showExtensionPrompt) {
         if (isActive && !isPaused) pauseTimer();
         if (showSettingsPanel) setTimerStatusMessage("Settings open. Timer paused.");
         else if (showQuizPromptDialog) setTimerStatusMessage("Quiz prompt open. Timer paused.");
         else if (isGeneratingQuiz) setTimerStatusMessage("Generating quiz... Timer paused.");
         else if (showResetConfirmationDialog) setTimerStatusMessage("Confirming reset... Timer paused.");
+        else if (showExtensionPrompt) setTimerStatusMessage("Extend session? Timer paused.");
         return;
     }
 
@@ -347,7 +384,8 @@ export default function FocusFlowApp(): React.JSX.Element {
       showResetConfirmationDialog, 
       timeRemainingSeconds,
       sessionDurationMinutes,
-      resetTimer 
+      resetTimer,
+      showExtensionPrompt
   ]);
 
 
@@ -607,9 +645,9 @@ export default function FocusFlowApp(): React.JSX.Element {
   };
   
   const handleTimerClick = () => {
-    if (isSessionPrimed) { 
+    if (isSessionPrimed && isActive) { 
       setShowResetConfirmationDialog(true);
-    } else if (!showSettingsPanel) { 
+    } else if (!isSessionPrimed && !showSettingsPanel) { 
       toggleSettings(); 
     }
   };
@@ -631,7 +669,7 @@ export default function FocusFlowApp(): React.JSX.Element {
   
   const allDisplayableThemes = customUploadedTheme ? [...initialThemeOptions, customUploadedTheme] : initialThemeOptions;
   
-  const mainUiOverlaysActive = showSettingsPanel || isThemeViewActive || activeQuizData || isGeneratingQuiz || showResetConfirmationDialog;
+  const mainUiOverlaysActive = showSettingsPanel || isThemeViewActive || activeQuizData || isGeneratingQuiz || showResetConfirmationDialog || showExtensionPrompt;
   
   const showImmersiveEnvironmentSection = isSessionPrimed && !mainUiOverlaysActive;
 
@@ -645,6 +683,12 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   return (
     <div className="min-h-screen w-screen selection:bg-primary/30 selection:text-primary">
+       <SessionExtensionPrompt
+        isVisible={showExtensionPrompt}
+        onExtend={handleSessionExtend}
+        onDecline={handleDeclineExtension}
+        onClose={() => setShowExtensionPrompt(false)}
+      />
       <Card
         ref={cardRef}
         className={cn(
@@ -664,7 +708,7 @@ export default function FocusFlowApp(): React.JSX.Element {
             <CardHeader
               className={cn(
                 "flex flex-row justify-between items-center p-3 border-b border-primary/20 flex-shrink-0",
-                 (isInFullscreen || !isMobile || showSettingsPanel) && `${stickyHeaderFooterClass} top-0`
+                 (isInFullscreen && !isMobile) || showSettingsPanel ? `${stickyHeaderFooterClass} top-0` : 'sticky top-0 z-50'
               )}
             >
               <CardTitle asChild className="text-2xl sm:text-3xl font-black tracking-wider text-gradient-cyberpunk">
@@ -699,16 +743,14 @@ export default function FocusFlowApp(): React.JSX.Element {
                       onClick={handleTimerClick} 
                       className={cn(
                         "cursor-pointer hover:opacity-80 transition-opacity",
-                        isSessionPrimed && isInFullscreen && "sticky top-0 z-[55] bg-background-deep-space-end/80 backdrop-blur-sm py-2 -mx-4 md:-mx-6 px-4 md:px-6 mb-4 shadow-md", 
-                        isSessionPrimed && !isInFullscreen && "my-2", 
-                        !isSessionPrimed && "my-4" 
+                        isSessionPrimed && 'my-2'
                       )}
-                      title={isSessionPrimed ? "Click to reset session timer" : "Click to open settings & change duration"}
+                      title={isSessionPrimed && isActive ? "Click to reset session timer" : "Click to open settings & change duration"}
                     >
                       <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
                       <ProgressDisplay
                         timeRemainingSeconds={timeRemainingSeconds}
-                        sessionDurationSeconds={sessionDurationMinutes * 60}
+                        sessionDurationSeconds={durationSeconds}
                       />
                     </div>
                    
@@ -822,7 +864,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                   <CardFooter
                     className={cn(
                       "bg-transparent p-3 border-t border-primary/20 flex-shrink-0",
-                      (isInFullscreen || !isMobile) && `${stickyHeaderFooterClass} bottom-0`
+                      (isInFullscreen && !isMobile) && `${stickyHeaderFooterClass} bottom-0`
                     )}
                   >
                     <p className="text-xs text-muted-foreground text-center w-full">
@@ -855,7 +897,7 @@ export default function FocusFlowApp(): React.JSX.Element {
           onQuizComplete={handleQuizComplete}
           onCancel={handleCloseQuizDisplay}
           isLoading={isGeneratingQuiz}
-          userAnswers={userAnswers}
+          userAnswers={userQuizAnswers}
         />
       )}
       <AlertDialog open={showResetConfirmationDialog} onOpenChange={ (open) => !open && closeResetDialog() }>
@@ -912,4 +954,3 @@ const ThemeSelectorCard = ({ theme, onSelect }: ThemeSelectorCardProps) => (
       </CardContent>
   </Card>
 );
-

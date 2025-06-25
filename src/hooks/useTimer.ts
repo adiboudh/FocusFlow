@@ -11,10 +11,12 @@ interface UseTimerReturn {
   isActive: boolean;
   isPaused: boolean;
   elapsedInSessionSeconds: number;
+  durationSeconds: number;
   startTimer: () => void;
   pauseTimer: () => void;
   resetTimer: (newDurationSeconds?: number) => void;
   setDuration: (newDurationSeconds: number) => void;
+  extendTimer: (minutes: number) => void;
 }
 
 export function useTimer({
@@ -99,15 +101,27 @@ export function useTimer({
     }
   }, [isActive]);
 
+  const extendTimer = useCallback((minutes: number) => {
+    const secondsToAdd = minutes * 60;
+    setTimeRemainingSeconds(prev => prev + secondsToAdd);
+    setDurationSeconds(prev => prev + secondsToAdd); // Also extend total duration for progress bar accuracy
+    // If timer was paused by the prompt, resume it
+    if (isPaused) {
+      setIsPaused(false);
+    }
+  }, [isPaused]);
+
 
   return {
     timeRemainingSeconds,
     isActive,
     isPaused,
     elapsedInSessionSeconds,
+    durationSeconds,
     startTimer,
     pauseTimer,
     resetTimer,
     setDuration: setTimerDuration,
+    extendTimer,
   };
 }

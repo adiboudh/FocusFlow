@@ -27,5 +27,3 @@ export function ProgressDisplay({ timeRemainingSeconds, sessionDurationSeconds }
     </div>
   );
 }
-
-    
