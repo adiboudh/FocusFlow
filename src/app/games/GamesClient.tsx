@@ -91,20 +91,6 @@ export default function GamesClient() {
             })}
           </div>
         </CardContent>
-        
-        <CardFooter
-          className={cn(
-            "border-t border-primary/20 pt-4 flex justify-center flex-shrink-0",
-            !isMobile && `${stickyHeaderFooterClass} bottom-0`
-          )}
-        >
-          <Button asChild variant="outline" className="btn-neural-reset border-primary/40 hover:bg-primary/10 hover:text-primary">
-            <Link href="/">
-                <ArrowLeft className="mr-2 h-5 w-5" />
-                Return to FocusFlow
-            </Link>
-          </Button>
-        </CardFooter>
       </Card>
     </div>
   );

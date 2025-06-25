@@ -44,9 +44,7 @@ export default function BlogPostClient({ post }: BlogPostClientProps) {
             {/* The above calc needs --header-height to be set or estimated. For p-3 header, it's roughly 40px+ borders. Let's use a fixed pixel value for now or rely on actual height if possible.
             Given p-3 for header, total height ~ 2.25rem (36px) + border. Say 40-45px.
             Let's adjust this sticky top position. Default height for header elements are typically around 60-70px.
-            The CardHeader has p-3 (0.75rem). Text is text-2xl/3xl. Icons are h-5/w-5.
-            A p-3 header is likely around 40-50px tall. So sticky top value might be top-[45px] or top-[50px]
-             Let's use a more robust fixed value for now. The AppHeaderContent has icons h-5 w-5 (20px), CardTitle is 3xl. Total header height ~50px.
+            The CardHeader has p-3 (0.75rem). Text is text-2xl/3xl. Icons are h-5/w-5 (20px), CardTitle is 3xl. Total header height ~50px.
             */}
             <style jsx>{`
               :root { /* Or a more specific parent if needed */
@@ -93,24 +91,6 @@ export default function BlogPostClient({ post }: BlogPostClientProps) {
             dangerouslySetInnerHTML={{ __html: post.content }} 
           />
         </CardContent>
-        <CardFooter 
-          className={cn(
-            "border-t border-primary/20 pt-4 flex justify-center flex-shrink-0",
-             // Apply sticky class to CardFooter
-            `${stickyHeaderFooterClass} bottom-0`
-          )}
-        >
-          <Button 
-            asChild
-            variant="outline" 
-            className="btn-neural-reset border-primary/40 hover:bg-primary/10 hover:text-primary"
-          >
-            <Link href="/blogs">
-              <ArrowLeft className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-              Back to All Blogs
-            </Link>
-          </Button>
-        </CardFooter>
       </Card>
     </div>
   );
