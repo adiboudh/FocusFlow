@@ -214,5 +214,125 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
         }
       }]
     }
+  },
+  {
+    id: 7,
+    slug: "neuroscience-of-focus",
+    title: "The Neuroscience of Deep Focus: How to Train Your Brain",
+    description: "Unlock your brain's potential by understanding the science behind deep work. Learn how to train your prefrontal cortex, manage neurotransmitters, and build systems for peak performance.",
+    readTime: "14 min read",
+    category: "Productivity Science",
+    iconName: "Brain",
+    keywords: ["neuroscience", "deep focus", "productivity", "brain training", "cognitive performance", "prefrontal cortex"],
+    locale: "en-US",
+    faqSchema: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "What is the single most effective way to improve focus?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Consistent mindfulness meditation is widely considered one of the most effective long-term strategies. It directly trains your brain's attention networks, much like exercising a muscle."
+        }
+      },{
+        "@type": "Question",
+        "name": "How does sleep affect concentration?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sleep is critical. During sleep, your brain clears out metabolic waste and consolidates memories. A lack of quality sleep severely impairs the function of the prefrontal cortex, leading to poor focus and decision-making."
+        }
+      }]
+    }
+  },
+  {
+    id: 8,
+    slug: "a-level-revision-plan",
+    title: "A-Level Exam Domination: A 3-Month Strategic Revision Plan",
+    description: "A comprehensive, phased 3-month revision strategy for A-Level students. Move from content consolidation to active mastery with this actionable guide.",
+    readTime: "12 min read",
+    category: "A-Levels",
+    iconName: "Calendar",
+    keywords: ["A-Levels", "revision plan", "study guide", "exam preparation", "time management", "UK students"],
+    locale: "en-GB",
+    faqSchema: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "What is the 'Blurting Method' for revision?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Blurting Method is an active recall technique where you study a topic for a short period, then close the book and write down ('blurt') everything you can remember. You then use a different color pen to correct and add missed information, creating a powerful, personalized study guide."
+        }
+      },{
+        "@type": "Question",
+        "name": "How many past papers should I do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Aim for at least 10 full past papers per subject. Quality over quantity is key. It's more important to thoroughly analyze your mistakes on 10 papers than to carelessly complete 20."
+        }
+      }]
+    }
+  },
+  {
+    id: 9,
+    slug: "advanced-time-management",
+    title: "Beyond Pomodoro: Advanced Time Management Techniques",
+    description: "Ready to level up your productivity? This guide explores advanced systems like Time Blocking, the Eisenhower Matrix, and Parkinson's Law to help you achieve ambitious goals.",
+    readTime: "10 min read",
+    category: "Productivity",
+    iconName: "Clock",
+    keywords: ["time management", "productivity systems", "time blocking", "eisenhower matrix", "parkinsons law", "advanced pomodoro"],
+    locale: "en-US",
+    faqSchema: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "What is Time Blocking?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Time Blocking is the practice of scheduling your entire day into specific blocks of time dedicated to particular tasks. Instead of a to-do list, your calendar becomes a concrete action plan."
+        }
+      },{
+        "@type": "Question",
+        "name": "What is the most important quadrant in the Eisenhower Matrix?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Quadrant 2 (Important but Not Urgent) is the most critical for long-term success. These are activities like planning, exercising, and skill-building that don't have immediate deadlines but provide the greatest return."
+        }
+      }]
+    }
+  },
+  {
+    id: 10,
+    slug: "managing-cognitive-load",
+    title: "Managing Cognitive Load: Learn More Without Burning Out",
+    description: "Feeling overwhelmed by information? Learn about the three types of cognitive load and discover practical strategies to reduce mental strain, improve retention, and learn more effectively.",
+    readTime: "11 min read",
+    category: "Learning Science",
+    iconName: "BookOpenText",
+    keywords: ["cognitive load", "learning theory", "study smart", "burnout", "working memory", "effective learning"],
+    locale: "en-US",
+    faqSchema: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "What is the difference between good and bad cognitive load?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "'Bad' (Extraneous) cognitive load is mental effort wasted on distractions or poor instructions. 'Good' (Germane) cognitive load is the effort used to actually process and understand new information. The goal is to minimize the bad to maximize the good."
+        }
+      },{
+        "@type": "Question",
+        "name": "How can I reduce cognitive load when studying a complex topic?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Break the topic into its smallest possible components and master each one before moving on. Also, use pre-training to learn key vocabulary beforehand. This manages the topic's inherent (Intrinsic) difficulty."
+        }
+      }]
+    }
   }
 ];
