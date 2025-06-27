@@ -24,19 +24,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteUrl}/blogs`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
-      priority: 0.7,
+      priority: 0.9,
     },
      {
       url: `${siteUrl}/study-material`,
       lastModified: new Date(),
-      changeFrequency: 'weekly', // Increased frequency as it's now a hub
-      priority: 0.9, // Increased priority
+      changeFrequency: 'weekly',
+      priority: 0.9,
     },
     {
       url: `${siteUrl}/games`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
-      priority: 0.6,
+      priority: 0.7,
+    },
+    {
+      url: `${siteUrl}/visualizations`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
     }
   ];
 
@@ -44,8 +50,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogPostRoutes = blogPosts.map((post) => ({
     url: `${siteUrl}/blogs/${post.slug}`,
     lastModified: new Date(),
-    changeFrequency: 'never',
-    priority: 0.6,
+    changeFrequency: 'monthly',
+    priority: 0.8,
   }));
 
   // Dynamic game routes
@@ -54,13 +60,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: `${siteUrl}/games/speed-math`,
         lastModified: new Date(),
         changeFrequency: 'monthly',
-        priority: 0.5,
+        priority: 0.6,
       },
       {
         url: `${siteUrl}/games/circle-memory`,
         lastModified: new Date(),
         changeFrequency: 'monthly',
-        priority: 0.5,
+        priority: 0.6,
       }
   ];
   
@@ -72,10 +78,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  // Dynamic visualization routes
+  const visualizationRoutes = [
+      {
+        url: `${siteUrl}/visualizations/zen-garden`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      },
+       {
+        url: `${siteUrl}/visualizations/solar-system`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      },
+       {
+        url: `${siteUrl}/visualizations/data-stream`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      },
+  ];
+
+
   return [
     ...staticRoutes,
     ...blogPostRoutes,
     ...gameRoutes,
-    ...studyMaterialRoutes, // Add new routes to the sitemap
+    ...studyMaterialRoutes,
+    ...visualizationRoutes,
   ];
 }

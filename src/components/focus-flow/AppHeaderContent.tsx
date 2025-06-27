@@ -29,6 +29,7 @@ export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
     { href: "/blogs", label: "Blogs", iconName: 'BookOpenTextIcon' },
     { href: "/study-material", label: "Study Material", iconName: 'LibraryIcon' },
     { href: "/games", label: "Games", iconName: 'Gamepad2Icon' },
+    { href: "/visualizations", label: "Visualizations", iconName: 'ViewIcon' },
   ];
 
   if (isMobile) {
