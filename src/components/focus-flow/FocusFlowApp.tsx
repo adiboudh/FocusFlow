@@ -744,7 +744,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                       className={cn(
                         "cursor-pointer hover:opacity-80 transition-opacity",
                         // When in fullscreen, make it sticky with a blurry background, just below the header.
-                        isInFullscreen && "sticky top-0 z-40 bg-card/80 backdrop-blur-md py-2 rounded-b-lg"
+                        isInFullscreen && isSessionPrimed && isActive && "sticky top-[61px] sm:top-[61px] z-40 bg-card/80 backdrop-blur-md py-2 rounded-b-lg"
                       )}
                       title={isSessionPrimed && isActive ? "Click to reset session timer" : "Click to open settings & change duration"}
                     >

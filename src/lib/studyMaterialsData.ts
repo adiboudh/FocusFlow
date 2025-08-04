@@ -45,7 +45,7 @@ export const studyMaterials: StudyMaterial[] = [
       <h3>Exam Structure Overview</h3>
       <p>The JEE is a two-tiered examination designed to test a candidate's analytical and problem-solving skills in Physics, Chemistry, and Mathematics. Success in JEE Main is a prerequisite to appear for JEE Advanced, the gateway to the prestigious Indian Institutes of Technology (IITs).</p>
       
-      <img src="https://images.pexels.com/photos/5940721/pexels-photo-5940721.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="A student focused on solving complex math problems on a whiteboard, representing JEE preparation" class="w-full rounded-lg shadow-md my-4">
+      <img src="https://placehold.co/800x400.png" alt="A student focused on solving complex math problems on a whiteboard, representing JEE preparation" class="w-full rounded-lg shadow-md my-4" data-ai-hint="student whiteboard">
 
       <h4>JEE Main</h4>
       <ul>
@@ -117,7 +117,7 @@ export const studyMaterials: StudyMaterial[] = [
     iconName: 'Microscope',
     description: 'The National Eligibility cum Entrance Test is the sole medical entrance examination in India for students aspiring to study medicine (MBBS/BDS) and other related courses.',
     syllabus: `
-      <img src="https://images.pexels.com/photos/3825586/pexels-photo-3825586.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="A scientist looking into a microscope in a modern lab, representing medical and biological studies for NEET." class="w-full rounded-lg shadow-md my-4">
+      <img src="https://placehold.co/800x400.png" alt="A scientist looking into a microscope in a modern lab, representing medical and biological studies for NEET." class="w-full rounded-lg shadow-md my-4" data-ai-hint="scientist microscope">
       <h3>Exam Structure</h3>
       <p>NEET-UG is a pen-and-paper, single-day examination. It is crucial to manage time effectively across the sections.</p>
       <ul>
@@ -155,7 +155,7 @@ export const studyMaterials: StudyMaterial[] = [
     iconName: 'Landmark',
     description: 'A nationwide competitive examination for recruitment to various premier Civil Services of the Government of India, including the prestigious IAS, IFS, and IPS.',
     syllabus: `
-      <img src="https://images.pexels.com/photos/10155523/pexels-photo-10155523.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="The Parliament of India, representing the goal of the UPSC Civil Services Exam." class="w-full rounded-lg shadow-md my-4">
+      <img src="https://placehold.co/800x400.png" alt="The Parliament of India, representing the goal of the UPSC Civil Services Exam." class="w-full rounded-lg shadow-md my-4" data-ai-hint="parliament india">
       <p>The exam is a year-long process consisting of three stages, each designed to test different abilities.</p>
       <ul>
         <li><strong>Stage 1: Preliminary Exam (Objective):</strong> An elimination round. It consists of two papers:
@@ -199,7 +199,7 @@ export const studyMaterials: StudyMaterial[] = [
     iconName: 'Target',
     description: 'A standardized test widely used for college admissions in the United States. It is designed to assess a student\'s readiness for college.',
     syllabus: `
-      <img src="https://images.pexels.com/photos/207692/pexels-photo-207692.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="A diverse group of high school students collaborating, representing the demographic for the SAT." class="w-full rounded-lg shadow-md my-4">
+      <img src="https://placehold.co/800x400.png" alt="A diverse group of high school students collaborating, representing the demographic for the SAT." class="w-full rounded-lg shadow-md my-4" data-ai-hint="students collaborating">
       <p>As of early 2024, the SAT has transitioned to a fully digital, adaptive format. The test is shorter and tailored to the student's performance.</p>
       <ul>
         <li><strong>Format:</strong> The test is divided into two sections, each with two modules. A student's performance on the first module determines the difficulty of the second module.</li>
@@ -225,7 +225,7 @@ export const studyMaterials: StudyMaterial[] = [
     iconName: 'University',
     description: 'The National College Entrance Examination in China, known for its high stakes and intensity, which serves as the primary determinant for university admission.',
     syllabus: `
-      <img src="https://images.pexels.com/photos/267507/pexels-photo-267507.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="A large university lecture hall, symbolizing higher education in China, the goal of the Gaokao." class="w-full rounded-lg shadow-md my-4">
+      <img src="https://placehold.co/800x400.png" alt="A large university lecture hall, symbolizing higher education in China, the goal of the Gaokao." class="w-full rounded-lg shadow-md my-4" data-ai-hint="lecture hall university">
       <h3>Structure and Subjects</h3>
       <p>The Gaokao is not a single national test but varies by province. However, a common format is the "3+X" model.</p>
       <ul>
@@ -256,7 +256,7 @@ export const studyMaterials: StudyMaterial[] = [
     iconName: 'Bookmark',
     description: 'The qualification granted at the end of secondary education in Germany, required for university admission. The final exams are known as Abiturprüfungen.',
     syllabus: `
-      <img src="https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="A classic library or bookstore setting, representing the academic rigor of the German Abitur." class="w-full rounded-lg shadow-md my-4">
+      <img src="https://placehold.co/800x400.png" alt="A classic library or bookstore setting, representing the academic rigor of the German Abitur." class="w-full rounded-lg shadow-md my-4" data-ai-hint="library books">
       <h3>Structure and Subjects</h3>
       <p>The Abitur system is decentralized, with each of the 16 German states (Bundesländer) defining its own specifics. However, the core structure is similar.</p>
       <ul>
@@ -284,7 +284,7 @@ export const studyMaterials: StudyMaterial[] = [
     iconName: 'Globe2',
     description: 'A subject-based qualification conferred as part of the General Certificate of Education in the UK, and a common requirement for university entrance worldwide.',
     syllabus: `
-      <img src="https://images.pexels.com/photos/256417/pexels-photo-256417.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="The exterior of a classic British university, such as Oxford or Cambridge, a common goal for A-Level students." class="w-full rounded-lg shadow-md my-4">
+      <img src="https://placehold.co/800x400.png" alt="The exterior of a classic British university, such as Oxford or Cambridge, a common goal for A-Level students." class="w-full rounded-lg shadow-md my-4" data-ai-hint="university building">
       <h3>Structure and Subjects</h3>
       <p>A-Levels are known for their depth and specialization. Students typically choose 3 or 4 subjects to study in-depth over two years (Year 12 and Year 13).</p>
       <ul>
