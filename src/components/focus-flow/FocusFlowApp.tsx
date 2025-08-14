@@ -27,6 +27,8 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useIsMobile } from '@/hooks/use-mobile';
+import { useAuth } from '@/contexts/AuthContext';
+import { logFocusSession } from '@/lib/firebase/firestore';
 
 import { TimerDisplay } from './TimerDisplay';
 import { ProgressDisplay } from './ProgressDisplay';
@@ -49,6 +51,7 @@ const QUOTE_UPDATE_INTERVAL_MINUTES = 5;
 const MAX_TAB_SWITCHES = 3;
 const MAX_AWAY_DURATION_MS = 2 * 60 * 1000; // 2 minutes
 const LOCAL_STORAGE_TIMER_KEY = 'focusflow_timer_state';
+const SESSION_LOG_THRESHOLD_SECONDS = 60; // Log session if at least 60 seconds have passed
 
 
 const MOTIVATIONAL_QUOTES: string[] = [
@@ -113,6 +116,7 @@ const initialThemeOptions: ThemeOption[] = [
 
 export default function FocusFlowApp(): React.JSX.Element {
   const { toast } = useToast();
+  const { user } = useAuth();
   const [sessionDurationMinutes, setSessionDurationMinutes] = useState(DEFAULT_SESSION_DURATION_MINUTES);
   
   const [motivationalMessage, setMotivationalMessage] = useState<string | null>(MOTIVATIONAL_QUOTES[0]);
@@ -147,7 +151,17 @@ export default function FocusFlowApp(): React.JSX.Element {
   const [showExtensionPrompt, setShowExtensionPrompt] = useState(false);
   const [extensionPromptTriggered, setExtensionPromptTriggered] = useState(false);
 
+  const handleSessionEndLogging = useCallback((elapsedSeconds: number) => {
+    if (user && elapsedSeconds >= SESSION_LOG_THRESHOLD_SECONDS) {
+      logFocusSession({
+        userId: user.uid,
+        durationSeconds: elapsedSeconds,
+      }).catch(error => console.error("Failed to log session:", error));
+    }
+  }, [user]);
+
   const handleTimerEnd = useCallback(() => {
+    handleSessionEndLogging(sessionDurationMinutes * 60);
     setTimeout(() => {
       toast({
         title: "Session Complete!",
@@ -161,7 +175,7 @@ export default function FocusFlowApp(): React.JSX.Element {
     if (!activeQuizData && !showQuizPromptDialog && !isGeneratingQuiz) { 
         setShowQuizPromptDialog(true);
     }
-  }, [sessionDurationMinutes, toast, activeQuizData, showQuizPromptDialog, isGeneratingQuiz]);
+  }, [sessionDurationMinutes, toast, activeQuizData, showQuizPromptDialog, isGeneratingQuiz, handleSessionEndLogging]);
 
   const {
     timeRemainingSeconds,
@@ -196,6 +210,7 @@ export default function FocusFlowApp(): React.JSX.Element {
 
 
   const handleFullReset = useCallback((reason: string, isViolation: boolean = false, silent: boolean = false) => {
+    handleSessionEndLogging(elapsedInSessionSeconds);
     const wasFullscreen = !!document.fullscreenElement;
 
     localStorage.removeItem(LOCAL_STORAGE_TIMER_KEY);
@@ -240,7 +255,7 @@ export default function FocusFlowApp(): React.JSX.Element {
         document.exitFullscreen().catch(err => console.error("Error exiting fullscreen on reset:", err));
     }
     setIsInFullscreen(false); 
-  }, [resetTimer, sessionDurationMinutes, toast]);
+  }, [resetTimer, sessionDurationMinutes, toast, elapsedInSessionSeconds, handleSessionEndLogging]);
 
   const handleSessionExtend = (minutes: number) => {
     extendTimer(minutes);
@@ -908,7 +923,7 @@ export default function FocusFlowApp(): React.JSX.Element {
           <AlertDialogHeader>
             <AlertDialogTitle>Reset Session Timer?</AlertDialogTitle>
             <AlertDialogDescription>
-              This will reset your current focus session progress. Are you sure?
+              This will reset your current focus session progress. This action will log your completed focus time to the leaderboard. Are you sure?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

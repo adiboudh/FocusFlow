@@ -4,7 +4,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { SettingsIcon, MaximizeIcon, MinimizeIcon, XIcon, LogInIcon, LogOutIcon } from 'lucide-react';
+import { SettingsIcon, MaximizeIcon, MinimizeIcon, XIcon, LogInIcon, LogOutIcon, Trophy } from 'lucide-react';
 import { HamburgerMenu } from './HamburgerMenu';
 import { useAuth } from '@/contexts/AuthContext';
 import { signOutUser } from '@/lib/firebase/auth';
@@ -40,6 +40,7 @@ export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
     { href: "/study-material", label: "Study Material", iconName: 'LibraryIcon' },
     { href: "/games", label: "Games", iconName: 'Gamepad2Icon' },
     { href: "/visualizations", label: "Visualizations", iconName: 'ViewIcon' },
+    { href: "/leaderboard", label: "Leaderboard", iconName: 'TrophyIcon' },
   ];
 
   if (isMobile) {

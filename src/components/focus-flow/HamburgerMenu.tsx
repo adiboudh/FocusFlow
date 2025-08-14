@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { MenuIcon, HomeIcon, InfoIcon, SettingsIcon, MaximizeIcon, MinimizeIcon, BookOpenTextIcon, LibraryIcon, XIcon, Gamepad2Icon, ViewIcon, LogInIcon, LogOutIcon, type LucideIcon } from "lucide-react";
+import { MenuIcon, HomeIcon, InfoIcon, SettingsIcon, MaximizeIcon, MinimizeIcon, BookOpenTextIcon, LibraryIcon, XIcon, Gamepad2Icon, ViewIcon, LogInIcon, LogOutIcon, TrophyIcon, type LucideIcon } from "lucide-react";
 import { useAuth } from '@/contexts/AuthContext';
 import { signOutUser } from '@/lib/firebase/auth';
 import { useRouter } from 'next/navigation';
@@ -32,6 +32,7 @@ const HamburgerIconMap: { [key: string]: LucideIcon } = {
   LibraryIcon,
   Gamepad2Icon,
   ViewIcon,
+  TrophyIcon,
 };
 
 
