@@ -9,7 +9,10 @@ import {
   onAuthStateChanged,
   type User
 } from 'firebase/auth';
-import { auth } from './config';
+import { app } from './config';
+
+// Create and export the auth instance
+export const auth = getAuth(app);
 
 const googleProvider = new GoogleAuthProvider();
 
