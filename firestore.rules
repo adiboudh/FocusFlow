@@ -1,20 +1,18 @@
-
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Users can create their own profile and update it.
-    // Any authenticated user can read profiles for leaderboards.
+    // Users can read and update their own profile.
     match /users/{userId} {
-      allow read: if request.auth != null;
-      allow create: if request.auth.uid == userId;
-      allow update: if request.auth.uid == userId;
+      allow read, update: if request.auth != null && request.auth.uid == userId;
+      // Any authenticated user can read profile data for leaderboards.
+      allow list: if request.auth != null;
     }
 
-    // Users can create focus sessions for themselves.
-    // Any authenticated user can read sessions for leaderboards.
+    // Allow authenticated users to create their own focus sessions.
     match /focusSessions/{sessionId} {
-      allow read: if request.auth != null;
-      allow create: if request.auth.uid == request.resource.data.userId;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      // Any authenticated user can read all session data to build the leaderboard.
+      allow list: if request.auth != null;
     }
   }
 }
