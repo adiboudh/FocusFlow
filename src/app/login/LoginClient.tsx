@@ -14,6 +14,7 @@ import { useRouter } from 'next/navigation';
 import { ChromeIcon, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { FirebaseError } from 'firebase/app';
+import { cn } from '@/lib/utils';
 
 export default function LoginClient() {
   const { toast } = useToast();
@@ -42,6 +43,8 @@ export default function LoginClient() {
     } catch (error) {
       if (error instanceof FirebaseError && error.code === 'auth/popup-closed-by-user') {
         toast({ title: 'Sign-in Canceled', description: 'The Google Sign-In popup was closed before completing.', variant: 'default' });
+      } else if (error instanceof FirebaseError) {
+        toast({ title: 'Google Sign-In Error', description: error.message, variant: 'destructive' });
       } else {
         toast({ title: 'Error', description: 'Failed to sign in with Google.', variant: 'destructive' });
       }
@@ -116,7 +119,7 @@ export default function LoginClient() {
                   <Label htmlFor="signin-password">Password</Label>
                   <Input id="signin-password" type="password" placeholder="••••••••" value={signInPassword} onChange={(e) => setSignInPassword(e.target.value)} required disabled={isLoading} />
                 </div>
-                <Button type="submit" className="w-full btn-light-sweep" disabled={isLoading}>
+                <Button type="submit" className={cn("w-full h-12 text-base font-bold btn-3d-cyber")} disabled={isLoading}>
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   Sign In
                 </Button>
@@ -136,7 +139,7 @@ export default function LoginClient() {
                   <Label htmlFor="signup-confirm-password">Confirm Password</Label>
                   <Input id="signup-confirm-password" type="password" placeholder="••••••••" value={signUpConfirmPassword} onChange={(e) => setSignUpConfirmPassword(e.target.value)} required disabled={isLoading}/>
                 </div>
-                <Button type="submit" className="w-full btn-light-sweep" disabled={isLoading}>
+                <Button type="submit" className={cn("w-full h-12 text-base font-bold btn-3d-cyber")} disabled={isLoading}>
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   Create Account
                 </Button>
@@ -144,7 +147,7 @@ export default function LoginClient() {
             </TabsContent>
           </Tabs>
           <Separator className="my-6" />
-          <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isGoogleLoading}>
+          <Button variant="outline" className={cn("w-full h-12 text-base font-bold btn-3d-cyber")} onClick={handleGoogleSignIn} disabled={isGoogleLoading}>
             {isGoogleLoading ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (

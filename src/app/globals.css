@@ -330,4 +330,34 @@
   .btn-neural-reset:hover::before {
     left: 150%;
   }
+
+  .btn-3d-cyber {
+    position: relative;
+    border: 1px solid hsl(var(--primary) / 0.5);
+    background: linear-gradient(145deg, hsl(var(--card)), hsl(var(--card) / 0.7));
+    color: hsl(var(--primary));
+    text-shadow: 0 0 5px hsl(var(--primary) / 0.5);
+    transition: all 0.2s ease-in-out;
+    box-shadow:
+      inset 0 1px 0px hsl(var(--foreground) / 0.1), /* top highlight */
+      0 4px 0px hsl(var(--background-deep-space-end)), /* bottom shadow */
+      0 5px 8px hsla(var(--background-deep-space-end), 0.7); /* outer shadow */
+  }
+
+  .btn-3d-cyber:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0px hsl(var(--foreground) / 0.1),
+      0 6px 0px hsl(var(--background-deep-space-end)),
+      0 8px 12px hsla(var(--background-deep-space-end), 0.6);
+    color: hsl(var(--accent));
+  }
+
+  .btn-3d-cyber:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 1px 0px hsl(var(--foreground) / 0.1),
+      0 2px 0px hsl(var(--background-deep-space-end)),
+      0 3px 5px hsla(var(--background-deep-space-end), 0.7);
+  }
 }
