@@ -12,7 +12,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { MenuIcon, HomeIcon, InfoIcon, SettingsIcon, MaximizeIcon, MinimizeIcon, BookOpenTextIcon, LibraryIcon, XIcon, Gamepad2Icon, ViewIcon, type LucideIcon } from "lucide-react";
+import { MenuIcon, HomeIcon, InfoIcon, SettingsIcon, MaximizeIcon, MinimizeIcon, BookOpenTextIcon, LibraryIcon, XIcon, Gamepad2Icon, ViewIcon, LogInIcon, LogOutIcon, type LucideIcon } from "lucide-react";
+import { useAuth } from '@/contexts/AuthContext';
+import { signOutUser } from '@/lib/firebase/auth';
+import { useRouter } from 'next/navigation';
 
 // Define a type for navLink items
 interface NavLinkItem {
@@ -49,6 +52,14 @@ export function HamburgerMenu({
   isInFullscreen,
   showSettingsPanel,
 }: HamburgerMenuProps): React.JSX.Element {
+  const { user } = useAuth();
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    await signOutUser();
+    router.push('/');
+  };
+
   if (showSettingsPanel && showControls) { // Only show X if controls are active and settings panel is open
     return (
       <Button 
@@ -105,6 +116,20 @@ export function HamburgerMenu({
               {isInFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
             </DropdownMenuItem>
           </>
+        )}
+        <DropdownMenuSeparator className="bg-primary/20" />
+        {user ? (
+           <DropdownMenuItem onClick={handleSignOut} className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15 flex items-center">
+             <LogOutIcon className="mr-2 h-4 w-4 text-accent" />
+             Sign Out
+           </DropdownMenuItem>
+        ) : (
+          <DropdownMenuItem asChild className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15">
+             <Link href="/login" className="flex items-center w-full">
+               <LogInIcon className="mr-2 h-4 w-4 text-accent" />
+               Login
+             </Link>
+           </DropdownMenuItem>
         )}
       </DropdownMenuContent>
     </DropdownMenu>

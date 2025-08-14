@@ -4,8 +4,11 @@
 import React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { SettingsIcon, MaximizeIcon, MinimizeIcon, XIcon } from 'lucide-react';
+import { SettingsIcon, MaximizeIcon, MinimizeIcon, XIcon, LogInIcon, LogOutIcon } from 'lucide-react';
 import { HamburgerMenu } from './HamburgerMenu';
+import { useAuth } from '@/contexts/AuthContext';
+import { signOutUser } from '@/lib/firebase/auth';
+import { useRouter } from 'next/navigation';
 
 interface AppHeaderContentProps {
   isMobile: boolean;
@@ -22,7 +25,14 @@ export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
   isInFullscreen,
   showSettingsPanel,
 }) => {
+  const { user } = useAuth();
+  const router = useRouter();
   const showInteractiveControls = !!toggleSettings && !!toggleAppFullscreen;
+
+  const handleSignOut = async () => {
+    await signOutUser();
+    router.push('/');
+  };
 
   const navLinks = [
     { href: "/features", label: "Features", iconName: 'InfoIcon' },
@@ -60,30 +70,57 @@ export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
           </Button>
         ))}
       </nav>
-      {showInteractiveControls && (
-        <div className="flex items-center space-x-1">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleAppFullscreen}
-            className="text-primary hover:bg-primary/10 h-8 w-8 sm:h-9 sm:w-9"
-            title={isInFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
-            aria-label={isInFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
-          >
-            {isInFullscreen ? <MinimizeIcon className="h-4 w-4 sm:h-5 sm:w-5" /> : <MaximizeIcon className="h-4 w-4 sm:h-5 sm:w-5" />}
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleSettings}
-            className="text-primary hover:bg-primary/10 h-8 w-8 sm:h-9 sm:w-9"
-            title={showSettingsPanel ? "Close Settings" : "Open Settings"}
-            aria-label={showSettingsPanel ? "Close Settings" : "Open Settings"}
-          >
-            {showSettingsPanel ? <XIcon className="h-4 w-4 sm:h-5 sm:w-5" /> : <SettingsIcon className="h-4 w-4 sm:h-5 sm:w-5" />}
-          </Button>
-        </div>
-      )}
+      <div className="flex items-center space-x-1">
+        {showInteractiveControls && (
+          <>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleAppFullscreen}
+              className="text-primary hover:bg-primary/10 h-8 w-8 sm:h-9 sm:w-9"
+              title={isInFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+              aria-label={isInFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+            >
+              {isInFullscreen ? <MinimizeIcon className="h-4 w-4 sm:h-5 sm:w-5" /> : <MaximizeIcon className="h-4 w-4 sm:h-5 sm:w-5" />}
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleSettings}
+              className="text-primary hover:bg-primary/10 h-8 w-8 sm:h-9 sm:w-9"
+              title={showSettingsPanel ? "Close Settings" : "Open Settings"}
+              aria-label={showSettingsPanel ? "Close Settings" : "Open Settings"}
+            >
+              {showSettingsPanel ? <XIcon className="h-4 w-4 sm:h-5 sm:w-5" /> : <SettingsIcon className="h-4 w-4 sm:h-5 sm:w-5" />}
+            </Button>
+          </>
+        )}
+         {user ? (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={handleSignOut}
+              className="text-primary hover:bg-primary/10 h-8 w-8 sm:h-9 sm:w-9"
+              title="Sign Out"
+              aria-label="Sign Out"
+            >
+              <LogOutIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+            </Button>
+          ) : (
+            <Button
+              variant="ghost"
+              size="icon"
+              asChild
+              className="text-primary hover:bg-primary/10 h-8 w-8 sm:h-9 sm:w-9"
+              title="Login"
+              aria-label="Login"
+            >
+              <Link href="/login">
+                <LogInIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+              </Link>
+            </Button>
+          )}
+      </div>
     </div>
   );
 };

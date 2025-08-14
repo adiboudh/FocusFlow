@@ -4,7 +4,8 @@ import Script from 'next/script'; // Import Script component
 import { Roboto_Slab } from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
-import { ThemeProvider } from '@/contexts/ThemeContext'; // Import ThemeProvider
+import { ThemeProvider } from '@/contexts/ThemeContext';
+import { AuthProvider } from '@/contexts/AuthContext'; // Import AuthProvider
 
 const robotoSlab = Roboto_Slab({
   variable: '--font-roboto-slab',
@@ -143,8 +144,10 @@ export default function RootLayout({
       </head>
       <body className={`${robotoSlab.variable} antialiased`}>
         <ThemeProvider>
-          {children}
-          <Toaster />
+          <AuthProvider>
+            {children}
+            <Toaster />
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>
