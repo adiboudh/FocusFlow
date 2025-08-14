@@ -13,6 +13,7 @@ import { signInWithGoogle, signInWithEmail, signUpWithEmail } from '@/lib/fireba
 import { useRouter } from 'next/navigation';
 import { ChromeIcon, Loader2 } from 'lucide-react';
 import Link from 'next/link';
+import { FirebaseError } from 'firebase/app';
 
 export default function LoginClient() {
   const { toast } = useToast();
@@ -36,9 +37,14 @@ export default function LoginClient() {
       if (user) {
         toast({ title: 'Success', description: `Welcome back, ${user.displayName}!` });
         router.push('/');
+        router.refresh(); // Ensures a clean navigation state after login
       }
     } catch (error) {
-      toast({ title: 'Error', description: 'Failed to sign in with Google.', variant: 'destructive' });
+      if (error instanceof FirebaseError && error.code === 'auth/popup-closed-by-user') {
+        toast({ title: 'Sign-in Canceled', description: 'The Google Sign-In popup was closed before completing.', variant: 'default' });
+      } else {
+        toast({ title: 'Error', description: 'Failed to sign in with Google.', variant: 'destructive' });
+      }
     } finally {
       setIsGoogleLoading(false);
     }
@@ -52,6 +58,7 @@ export default function LoginClient() {
       if (user) {
         toast({ title: 'Success', description: 'Signed in successfully.' });
         router.push('/');
+        router.refresh();
       }
     } catch (error: any) {
       toast({ title: 'Error', description: error.message || 'Failed to sign in.', variant: 'destructive' });
@@ -72,6 +79,7 @@ export default function LoginClient() {
       if (user) {
         toast({ title: 'Success', description: 'Account created successfully! Welcome.' });
         router.push('/');
+        router.refresh();
       }
     } catch (error: any) {
       toast({ title: 'Error', description: error.message || 'Failed to create account.', variant: 'destructive' });
