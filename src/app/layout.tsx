@@ -18,19 +18,19 @@ const siteUrl = 'https://achievewithfocus.com';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'FocusFlow: Boost Productivity & Exam Focus | AchieveWithFocus.com',
+    default: 'FocusFlow: AI Study App for JEE, NEET, SAT & More',
     template: '%s | FocusFlow - AchieveWithFocus.com',
   },
-  description: 'Master focus with FocusFlow! Your ultimate productivity app with study timer, AI assistant, PDF/YouTube integration, and quiz generator for students preparing for JEE, NEET, SAT, ACT, UPSC, A-Levels, and more. Achieve your academic and work goals!',
-  keywords: "FocusFlow, productivity app, exam focus, study timer, JEE, NEET, SAT, ACT, UPSC, A-Levels, GMAT, GRE, MCAT, ENEM, time management, study hacks, mindfulness for focus, achieve daily goals, achievewithfocus.com, productivity strategies, how to stay focused, goal-setting techniques, time management tips, achieve daily goals, mindfulness for focus, JEE/NEET study focus tips, UPSC productivity strategies, CBSE exam time management, SAT/ACT study hacks, GRE/GMAT focus techniques, College exam productivity, A-Levels study strategies, GCSE revision focus tips, UKCAT exam preparation, MCAT study plan, Canadian university exam tips, IELTS focus strategies, ENEM study techniques, How to avoid distractions while studying, Best productivity apps for students",
+  description: "Boost productivity with FocusFlow's AI assistant, PDF quiz generator, and focus timer. Perfect for JEE, NEET, SAT, UPSC exam preparation.",
+  keywords: "FocusFlow, AI study app, productivity app, exam focus, study timer, JEE, NEET, SAT, ACT, UPSC, A-Levels, GMAT, GRE, MCAT, ENEM, time management, study hacks, mindfulness for focus, achieve daily goals, achievewithfocus.com, productivity strategies, how to stay focused, goal-setting techniques, time management tips, achieve daily goals, mindfulness for focus, JEE/NEET study focus tips, UPSC productivity strategies, CBSE exam time management, SAT/ACT study hacks, GRE/GMAT focus techniques, College exam productivity, A-Levels study strategies, GCSE revision focus tips, UKCAT exam preparation, MCAT study plan, Canadian university exam tips, IELTS focus strategies, ENEM study techniques, How to avoid distractions while studying, Best productivity apps for students",
   applicationName: 'FocusFlow',
   authors: [{ name: 'FocusFlow Team', url: siteUrl }],
   creator: 'FocusFlow Team',
   publisher: 'FocusFlow',
   category: 'Productivity',
   openGraph: {
-    title: 'FocusFlow: Boost Productivity & Exam Focus',
-    description: 'Master focus with FocusFlow! Your ultimate productivity app for students and professionals.',
+    title: 'FocusFlow: AI Study App for JEE, NEET, SAT & More',
+    description: "Boost productivity with FocusFlow's AI assistant, PDF quiz generator, and focus timer. Perfect for JEE, NEET, SAT, UPSC exam preparation.",
     url: siteUrl,
     siteName: 'FocusFlow',
     images: [
@@ -46,8 +46,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'FocusFlow: Boost Productivity & Exam Focus',
-    description: 'Master focus with FocusFlow! Your ultimate productivity app for students and professionals.',
+    title: 'FocusFlow: AI Study App for JEE, NEET, SAT & More',
+    description: "Boost productivity with FocusFlow's AI assistant, PDF quiz generator, and focus timer.",
     // site: '@yourtwitterhandle', // Replace with your Twitter handle
     // creator: '@creatorhandle', // Replace with creator's Twitter handle
     images: [`${siteUrl}/twitter-image.png`], // Replace with your actual Twitter image URL

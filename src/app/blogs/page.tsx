@@ -6,8 +6,8 @@ const siteUrl = 'https://achievewithfocus.com';
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "FocusFlow Blogs: Productivity, Study Hacks & Exam Tips",
-    description: "Explore FocusFlow's blog for expert articles on productivity strategies, time management, exam focus techniques for JEE, NEET, UPSC, SAT, ACT, A-Levels, and more. Achieve your goals!",
+    title: "FocusFlow Blog: Productivity, Study Hacks & Exam Tips",
+    description: "Explore the FocusFlow blog for expert articles on productivity strategies, time management, and exam focus techniques for JEE, NEET, UPSC, SAT, ACT, A-Levels, and more.",
     keywords: [
         "FocusFlow blog", "productivity blog", "exam tips", "study strategies", "time management", 
         "JEE focus", "NEET preparation", "UPSC study", "SAT hacks", "ACT tips", "A-Levels revision", 
@@ -17,15 +17,18 @@ export async function generateMetadata(): Promise<Metadata> {
         "last-minute exam preparation tips"
     ],
      openGraph: {
-        title: "FocusFlow Blogs: Productivity & Study Insights",
+        title: "FocusFlow Blog: Productivity & Study Insights",
         description: "Articles on time management, exam strategies, and focus techniques from FocusFlow.",
         url: `${siteUrl}/blogs`,
         images: [`${siteUrl}/og-blogs.png`], // Specific OG for blogs page
     },
     twitter: {
-        title: "FocusFlow Blogs: Tips for Better Focus & Study",
+        title: "FocusFlow Blog: Tips for Better Focus & Study",
         description: "Read our latest articles on productivity, exam prep, and achieving your goals with FocusFlow.",
         images: [`${siteUrl}/twitter-blogs.png`], // Specific Twitter card for blogs page
+    },
+    alternates: {
+        canonical: `${siteUrl}/blogs`,
     },
   };
 }

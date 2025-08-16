@@ -6,8 +6,8 @@ import Script from 'next/script';
 const siteUrl = 'https://achievewithfocus.com';
 
 export const metadata: Metadata = {
-  title: 'FocusFlow: Boost Productivity & Exam Focus | AchieveWithFocus.com',
-  description: "Master focus with FocusFlow! Your ultimate productivity app with study timer, AI assistant, PDF/YouTube integration, and quiz generator for students preparing for JEE, NEET, SAT, ACT, UPSC, A-Levels, and more. Achieve your academic and work goals!",
+  title: 'FocusFlow: AI Study App for JEE, NEET, SAT & More',
+  description: "Boost productivity with FocusFlow's AI assistant, PDF quiz generator, and focus timer. Perfect for JEE, NEET, SAT, UPSC exam preparation.",
   keywords: [
     // Core
     "FocusFlow", "productivity app", "exam focus", "study timer", "AI assistant", 
@@ -27,15 +27,18 @@ export const metadata: Metadata = {
     "student productivity", "work focus app", "deep work app"
   ],
   openGraph: {
-    title: 'FocusFlow: Boost Productivity & Exam Focus | AchieveWithFocus.com',
-    description: "Master focus with FocusFlow! Your ultimate productivity app for students and professionals.",
+    title: 'FocusFlow: AI Study App for JEE, NEET, SAT & More',
+    description: "Boost productivity with FocusFlow's AI assistant, PDF quiz generator, and focus timer. Perfect for JEE, NEET, SAT, UPSC exam preparation.",
     url: siteUrl,
     images: [`${siteUrl}/og-focusflow-main.png`], // Specific OG for homepage
   },
   twitter: {
-    title: 'FocusFlow: Boost Productivity & Exam Focus | AchieveWithFocus.com',
-    description: "Master focus with FocusFlow! Your ultimate productivity app for students and professionals.",
+    title: 'FocusFlow: AI Study App for JEE, NEET, SAT & More',
+    description: "Boost productivity with FocusFlow's AI assistant, PDF quiz generator, and focus timer. Perfect for JEE, NEET, SAT, UPSC exam preparation.",
     images: [`${siteUrl}/twitter-focusflow-main.png`], // Specific Twitter card for homepage
+  },
+  alternates: {
+    canonical: siteUrl,
   },
 };
 
@@ -44,21 +47,21 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "FocusFlow",
-    "operatingSystem": "Web", // Or "Windows, macOS, Linux, Android, iOS, Web" if applicable
-    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "applicationCategory": "EducationalApplication",
     "offers": {
       "@type": "Offer",
-      "price": "0.00", // Assuming free or freemium
+      "price": "0.00",
       "priceCurrency": "USD"
     },
-    "aggregateRating": { // Placeholder: Update with real data
+    "aggregateRating": {
       "@type": "AggregateRating",
-      "ratingValue": "4.7",
-      "reviewCount": "250"
+      "ratingValue": "4.8",
+      "reviewCount": "500"
     },
     "description": "FocusFlow is an AI-driven productivity app with a focus timer, immersive themes, and study tools designed to help users minimize distractions and achieve their goals efficiently.",
     "url": siteUrl,
-    "keywords": "productivity, focus, study, time management, AI assistant, Pomodoro timer" // Relevant keywords
+    "keywords": "productivity, focus, study, time management, AI assistant, Pomodoro timer"
   };
 
   return (

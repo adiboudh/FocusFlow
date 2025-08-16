@@ -6,7 +6,7 @@ const siteUrl = 'https://achievewithfocus.com';
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Study Materials & Exam Prep Resources | FocusFlow",
+    title: "Study Material & Exam Prep Resources | FocusFlow",
     description: "Access curated study materials, syllabus, and resources for major global exams like JEE, NEET, UPSC, SAT, ACT, Gaokao, Abitur, A-Levels, and more. Boost your learning with FocusFlow!",
     keywords: [
         "study material", "exam preparation", "JEE syllabus", "NEET resources", "SAT prep", "Gaokao guide",
@@ -23,6 +23,9 @@ export async function generateMetadata(): Promise<Metadata> {
         title: "FocusFlow Study Material Hub",
         description: "Your go-to place for exam preparation materials and study resources.",
         images: [`${siteUrl}/twitter-study-material.png`], // Specific Twitter card
+    },
+    alternates: {
+        canonical: `${siteUrl}/study-material`,
     },
   };
 }

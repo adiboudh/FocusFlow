@@ -56,6 +56,7 @@ export async function generateMetadata(
     [...new Set([...post.keywords, ...previousKeywords])] : // Ensure unique keywords
     [...new Set([...post.keywords])];
 
+  const canonicalUrl = `${siteUrl}/blogs/${post.slug}`;
 
   return {
     title: `${post.title}`, // Template will add "| FocusFlow - AchieveWithFocus.com"
@@ -65,7 +66,7 @@ export async function generateMetadata(
         title: `${post.title} | FocusFlow Blog`,
         description: post.description,
         type: 'article',
-        url: `${siteUrl}/blogs/${post.slug}`, 
+        url: canonicalUrl, 
         // images: [post.imageUrl || `${siteUrl}/default-og-image.png`], // Add a default OG image or post specific
         // publishedTime: post.date, // If you add date to blogData
         // authors: ['FocusFlow Team'], // Or specific author
@@ -75,6 +76,9 @@ export async function generateMetadata(
         title: `${post.title} | FocusFlow Blog`,
         description: post.description,
         // images: [post.imageUrl || `${siteUrl}/default-twitter-image.png`],
+    },
+    alternates: {
+        canonical: canonicalUrl,
     },
   };
 }
@@ -86,7 +90,8 @@ export default function BlogPostPage({ params }: Props) {
     notFound(); 
   }
 
-  // Basic Article Schema - Can be expanded
+  const canonicalUrl = `${siteUrl}/blogs/${post.slug}`;
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -103,12 +108,12 @@ export default function BlogPostPage({ params }: Props) {
       "name": "FocusFlow",
       "logo": {
         "@type": "ImageObject",
-        "url": `${siteUrl}/focusflow-logo.png` // Replace with your actual logo URL
+        "url": `${siteUrl}/focusflow-logo.png`
       }
     },
     "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": `${siteUrl}/blogs/${post.slug}`
+        "@id": canonicalUrl
     }
   };
 

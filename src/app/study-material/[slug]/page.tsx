@@ -3,6 +3,7 @@ import type { Metadata, ResolvingMetadata } from 'next';
 import { studyMaterials } from '@/lib/studyMaterialsData';
 import StudyMaterialDetailClient from './StudyMaterialDetailClient';
 import { notFound } from 'next/navigation';
+import Script from 'next/script';
 
 type Props = {
   params: { slug: string };
@@ -32,6 +33,8 @@ export async function generateMetadata(
     [...new Set([...material.keywords, ...previousKeywords])] :
     [...new Set([...material.keywords])];
 
+  const canonicalUrl = `${siteUrl}/study-material/${material.slug}`;
+
   return {
     title: `${material.title} - Study Guide & Syllabus`,
     description: material.description,
@@ -40,12 +43,15 @@ export async function generateMetadata(
         title: `${material.title} - Study Guide | FocusFlow`,
         description: material.description,
         type: 'article',
-        url: `${siteUrl}/study-material/${material.slug}`, 
+        url: canonicalUrl, 
     },
     twitter: {
         card: 'summary_large_image',
         title: `${material.title} - Study Guide | FocusFlow`,
         description: material.description,
+    },
+    alternates: {
+        canonical: canonicalUrl,
     },
   };
 }
@@ -56,8 +62,38 @@ export default function StudyMaterialDetailPage({ params }: Props) {
   if (!material) {
     notFound(); 
   }
+  
+  const canonicalUrl = `${siteUrl}/study-material/${material.slug}`;
 
-  return <StudyMaterialDetailClient material={material} />;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": material.title,
+    "description": material.description,
+    "publisher": {
+      "@type": "Organization",
+      "name": "FocusFlow",
+      "logo": {
+        "@type": "ImageObject",
+        "url": `${siteUrl}/focusflow-logo.png`
+      }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": canonicalUrl
+    }
+  };
+
+  return (
+    <>
+      <Script
+        id={`study-material-article-schema-${material.id}`}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <StudyMaterialDetailClient material={material} />
+    </>
+  );
 }
 
 export async function generateStaticParams() {
