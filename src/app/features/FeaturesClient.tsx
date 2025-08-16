@@ -1,15 +1,16 @@
 
 'use client';
 
-import React, { useState } from 'react'; // Added useState
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import React, { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { UpdatesBanner } from '@/components/focus-flow/UpdatesBanner'; // Import UpdatesBanner
-import { ArrowLeftIcon, InfoIcon, SparklesIcon, MaximizeIcon, MonitorPlayIcon, BotIcon, FileTextIcon, VideoIcon, VenetianMaskIcon, ImageIcon, ListChecksIcon, MilestoneIcon, CheckCircleIcon } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { 
+    InfoIcon, MaximizeIcon, MonitorPlayIcon, SparklesIcon, BotIcon, FileTextIcon, VideoIcon, 
+    ImageIcon, ListChecksIcon, BrainCircuitIcon, ClockIcon, TrophyIcon, ViewIcon, Gamepad2Icon 
+} from 'lucide-react';
 
 interface FeatureItemProps {
   icon: React.ElementType;
@@ -18,90 +19,88 @@ interface FeatureItemProps {
 }
 
 const FeatureItem: React.FC<FeatureItemProps> = ({ icon: Icon, title, description }) => (
-  <li className="flex items-start space-x-3 py-3">
-    <div className="flex-shrink-0 mt-1">
-      <Icon className="h-6 w-6 text-primary" />
+  <li className="flex items-start space-x-4 py-4">
+    <div className="flex-shrink-0 mt-1 p-3 bg-primary/10 rounded-lg">
+      <Icon className="h-7 w-7 text-primary" />
     </div>
     <div>
-      <h3 className="text-lg font-semibold text-foreground">{title}</h3>
-      <p className="text-sm text-muted-foreground">{description}</p>
+      <h3 className="text-xl font-bold text-foreground">{title}</h3>
+      <p className="text-base text-muted-foreground mt-1">{description}</p>
     </div>
   </li>
 );
 
+const features: FeatureItemProps[] = [
+  {
+    icon: MaximizeIcon,
+    title: 'Immersive Fullscreen Mode',
+    description: 'The core of FocusFlow. The session timer only runs when the app is in fullscreen mode, creating a distraction-free digital environment. The timer automatically pauses if you exit, ensuring every second counted is a second focused.',
+  },
+  {
+    icon: MonitorPlayIcon,
+    title: 'Strict Tab Activity Monitoring',
+    description: 'To enforce deep work, your session is monitored. Switching tabs more than 3 times or staying away for over 2 minutes per switch will trigger a full session reset, training you to stay on task.',
+  },
+  {
+    icon: ClockIcon,
+    title: 'Session Extension Prompt',
+    description: 'When your timer is about to run out, a non-intrusive prompt appears, offering to extend your session. This allows you to continue your flow state without interruption if you\'re making great progress.',
+  },
+  {
+    icon: SparklesIcon,
+    title: 'Motivational Prompts',
+    description: 'Receive periodic motivational quotes from a curated list to keep your morale and energy high during long study sessions. A small boost can make a big difference.',
+  },
+  {
+    icon: BotIcon,
+    title: 'Integrated AI Focus Assistant',
+    description: 'Powered by Gemini, our chat assistant is available during your session. Ask for quick definitions, solve a doubt, or get a brief explanation without leaving the app and breaking your concentration.',
+  },
+  {
+    icon: FileTextIcon,
+    title: 'Built-in PDF Viewer',
+    description: 'Upload and read your study notes, textbooks, or research papers directly within FocusFlow. It even includes its own internal fullscreen option for an immersive reading experience.',
+  },
+  {
+    icon: BrainCircuitIcon,
+    title: 'AI-Powered PDF Quiz Generator',
+    description: 'Transform your learning from passive to active. Upload any PDF, and our AI will analyze the text (using Google Cloud Vision API) to generate a multiple-choice quiz, helping you test your comprehension and retention.',
+  },
+  {
+    icon: VideoIcon, 
+    title: 'Integrated YouTube Player',
+    description: 'Need to watch a lecture, tutorial, or a study-with-me video? Paste any YouTube link to watch it directly inside FocusFlow, avoiding the distracting YouTube homepage and recommendations.',
+  },
+  {
+    icon: ImageIcon,
+    title: 'Immersive Visual Themes',
+    description: 'Customize your focus environment. Choose from beautiful, pre-selected background themes or upload your own image to create a personalized, full-screen immersive space with a timer overlay.',
+  },
+  {
+    icon: ListChecksIcon,
+    title: 'Post-Session Topic Quiz',
+    description: 'After your session timer ends, you have the option to generate a quick quiz on the topic you just studied. This reinforces learning through active recall, one of the most effective study techniques.',
+  },
+  {
+    icon: TrophyIcon,
+    title: 'Competitive Leaderboard',
+    description: 'Stay motivated by seeing how your focused hours stack up against others. The leaderboard tracks weekly and monthly progress, adding a healthy competitive edge to your productivity goals.',
+  },
+  {
+    icon: Gamepad2Icon,
+    title: 'Mind Arena: Cognitive Games',
+    description: 'Take a productive break with our suite of brain-training games. Sharpen your calculation speed with "Speed Math Challenge" or test your recall with "Circle Memory Challenge".',
+  },
+  {
+    icon: ViewIcon,
+    title: 'Interactive Visualizations',
+    description: 'Engage your mind differently during breaks. Explore calming experiences like the interactive "Zen Garden", the educational "Solar System Voyage", or the futuristic "Data Stream Nexus".',
+  },
+];
+
 export default function FeaturesClient() {
   const isMobile = useIsMobile();
-  const [showUpdatesBanner, setShowUpdatesBanner] = useState(true); // State for banner visibility
-
-  const todaysUpdatesList = ["Interface themes (Default, Day, Night) implemented and selectable in settings."];
-  const upcomingFeaturesList = [
-    "Exam-Specific Quizzes (UPSC, NEET, JEE) with Live Events & Leaderboards",
-    "AI-Powered YouTube Video Summarizer & Notes Maker",
-    "AI Study Stream: Live Cam Analysis for Focus Enhancement",
-    "Collaborative Group Focus Sessions with Screen Sharing",
-    "Interactive Mind Mapping Tool with PDF Integration",
-    "Personalized Focus Analytics & Progress Tracking",
-    "Integrated To-Do List & Task Management"
-  ];
-
-  const features: FeatureItemProps[] = [
-    {
-      icon: MaximizeIcon,
-      title: 'Immersive Fullscreen Mode',
-      description: 'Core focus timer operates primarily in fullscreen, automatically pausing if exited, to minimize external distractions.',
-    },
-    {
-      icon: MonitorPlayIcon,
-      title: 'Strict Tab Activity Monitoring',
-      description: 'Session enforces focus by limiting tab switches (max 3) and time away (max 2 mins per switch), resetting if rules are broken.',
-    },
-    {
-      icon: SparklesIcon,
-      title: 'Motivational Prompts',
-      description: 'Receive regular inspiring quotes from a built-in list to keep your spirits high during your session.',
-    },
-    {
-      icon: BotIcon,
-      title: 'Gemini-Powered Focus Assistant',
-      description: 'Integrated chat support to ask questions and get quick help from Gemini AI during your active focus session.',
-    },
-    {
-      icon: FileTextIcon,
-      title: 'Integrated PDF Viewer',
-      description: 'Load and view your study materials or work documents directly within the app. Includes its own internal fullscreen mode for PDFs.',
-    },
-    {
-      icon: VideoIcon, 
-      title: 'Integrated YouTube Player',
-      description: 'Watch videos (e.g., study music, tutorials) without needing to switch tabs and risk distraction.',
-    },
-    {
-      icon: VenetianMaskIcon,
-      title: 'Immersive Visual Themes',
-      description: 'Select from various visual themes (e.g., "T:0 Majestic Crane") or upload your own image for a more engaging full-page focus environment, complete with a timer overlay.',
-    },
-    {
-      icon: ImageIcon,
-      title: 'Custom Image Themes',
-      description: 'Upload your own image to personalize your full-page immersive focus background.',
-    },
-    {
-      icon: ListChecksIcon,
-      title: 'Post-Session Topic Quiz',
-      description: 'Optionally, after your session, generate a 5-question quiz based on the topic you worked on to reinforce learning and recall.',
-    },
-    {
-      icon: MilestoneIcon,
-      title: 'PDF & Notes-Based Quiz Generator',
-      description: 'Generate comprehension quizzes (MCQ format, logical questions) by uploading a PDF (text extracted via Google Cloud Vision API).',
-    },
-    {
-      icon: CheckCircleIcon,
-      title: 'Futuristic 22nd-Century UI/UX',
-      description: 'Experience a sleek, dark interface with cyberpunk-inspired aesthetics, Roboto Slab font, and engaging animations.',
-    },
-  ];
-  const stickyHeaderFooterClass = "sticky z-[51] backdrop-blur-sm bg-background-deep-space-end/50";
+  const stickyHeaderClass = "sticky z-[51] backdrop-blur-sm bg-background-deep-space-end/50";
 
   return (
     <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary">
@@ -109,7 +108,7 @@ export default function FeaturesClient() {
         <CardHeader 
           className={cn(
             "flex flex-row justify-between items-center p-3 border-b border-primary/20 flex-shrink-0",
-            !isMobile && `${stickyHeaderFooterClass} top-0` // Sticky only on desktop
+            !isMobile && `${stickyHeaderClass} top-0`
           )}
         >
           <CardTitle asChild className="text-2xl sm:text-3xl font-black tracking-wider text-gradient-cyberpunk">
@@ -119,34 +118,27 @@ export default function FeaturesClient() {
         </CardHeader>
         
         <CardContent className="p-4 sm:p-6 flex-grow overflow-y-auto">
-          {showUpdatesBanner && (
-            <div className="mb-4 sm:mb-6"> {/* Added margin bottom for spacing */}
-              <UpdatesBanner
-                todaysUpdates={todaysUpdatesList}
-                upcomingFeatures={upcomingFeaturesList}
-                onClose={() => setShowUpdatesBanner(false)}
-              />
-            </div>
-          )}
-          <div className="mb-6 text-center">
-            <h2 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center justify-center">
-                <InfoIcon className="mr-3 h-8 w-8" />
-                FocusFlow Features
+          <div className="mb-8 text-center max-w-4xl mx-auto">
+            <h2 className="text-4xl font-black tracking-wider text-gradient-cyberpunk flex items-center justify-center">
+                <InfoIcon className="mr-3 h-10 w-10" />
+                FocusFlow Feature Deep Dive
             </h2>
-            <p className="text-foreground/80 pt-1 text-sm sm:text-base">
-              Discover the powerful tools designed to enhance your productivity and maintain deep focus.
+            <p className="text-foreground/80 pt-2 text-lg">
+              This is your command center for peak performance. Discover how each tool is meticulously designed to enhance your productivity, minimize distractions, and maximize your learning potential.
             </p>
           </div>
-          <ul className="divide-y divide-border">
-            {features.map((feature) => (
-              <FeatureItem
-                key={feature.title}
-                icon={feature.icon}
-                title={feature.title}
-                description={feature.description}
-              />
-            ))}
-          </ul>
+          <div className="max-w-4xl mx-auto">
+            <ul className="divide-y divide-border">
+              {features.map((feature) => (
+                <FeatureItem
+                  key={feature.title}
+                  icon={feature.icon}
+                  title={feature.title}
+                  description={feature.description}
+                />
+              ))}
+            </ul>
+          </div>
         </CardContent>
       </Card>
     </div>
