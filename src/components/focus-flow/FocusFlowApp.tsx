@@ -6,7 +6,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
-import { SettingsIcon, XIcon, MaximizeIcon, MinimizeIcon, AlertTriangleIcon, ImageIcon, UploadCloudIcon, SproutIcon } from 'lucide-react';
+import { SettingsIcon, XIcon, MaximizeIcon, MinimizeIcon, AlertTriangleIcon, ImageIcon, UploadCloudIcon, SproutIcon, BrainCircuit, Lightbulb, Trophy, CheckCircle, BarChart, Users } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useTimer } from '@/hooks/useTimer';
 import { useScreenVisibility } from '@/hooks/useScreenVisibility';
@@ -356,7 +356,7 @@ export default function FocusFlowApp(): React.JSX.Element {
         if (timeRemainingSeconds !== sessionDurationMinutes * 60 && !isActive && !isPaused) {
             resetTimer(sessionDurationMinutes * 60);
         }
-        setTimerStatusMessage("Activate session to begin.");
+        setTimerStatusMessage(null);
         return;
     }
     
@@ -749,136 +749,178 @@ export default function FocusFlowApp(): React.JSX.Element {
             ) : !mainUiOverlaysActive ? ( 
               <>
                 <CardContent
-                  className={cn(
-                    "flex-grow overflow-y-auto min-h-0 p-4 pt-2 md:p-6 md:pt-2",
-                    (!isSessionPrimed && !(isInFullscreen || !isMobile)) && "flex flex-col items-center justify-center" 
-                  )}
+                  className={cn("flex-grow overflow-y-auto min-h-0 p-4 pt-2 md:p-6 md:pt-2")}
                 >
-                    <div
-                      onClick={handleTimerClick}
-                      className={cn(
-                        "cursor-pointer hover:opacity-80 transition-opacity",
-                        // When in fullscreen, make it sticky with a blurry background, just below the header.
-                        isInFullscreen && isSessionPrimed && isActive && "sticky top-[61px] sm:top-[61px] z-40 bg-card/80 backdrop-blur-md py-2 rounded-b-lg"
-                      )}
-                      title={isSessionPrimed && isActive ? "Click to reset session timer" : "Click to open settings & change duration"}
-                    >
-                      <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
-                    </div>
-                    <div className={cn(isSessionPrimed && 'my-2')}>
-                      <ProgressDisplay
-                        timeRemainingSeconds={timeRemainingSeconds}
-                        sessionDurationSeconds={durationSeconds}
-                      />
-                    </div>
-                   
-                    {timerStatusMessage && !showSettingsPanel && !(isSessionPrimed && isInFullscreen) && (
-                      <div className="flex items-center justify-center text-sm text-yellow-400 p-2 my-2 bg-yellow-500/10 rounded-md border border-yellow-500/30">
-                        <AlertTriangleIcon className="h-5 w-5 mr-2" />
-                        {timerStatusMessage}
+                    {isSessionPrimed ? (
+                      <>
+                        <div
+                          onClick={handleTimerClick}
+                          className={cn(
+                            "cursor-pointer hover:opacity-80 transition-opacity",
+                            isInFullscreen && "sticky top-[61px] sm:top-[61px] z-40 bg-card/80 backdrop-blur-md py-2 rounded-b-lg"
+                          )}
+                          title={isActive ? "Click to reset session timer" : "Click to open settings & change duration"}
+                        >
+                          <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
+                        </div>
+                        <div className="my-2">
+                          <ProgressDisplay
+                            timeRemainingSeconds={timeRemainingSeconds}
+                            sessionDurationSeconds={durationSeconds}
+                          />
+                        </div>
+                      </>
+                    ) : (
+                      // SEO-rich Landing Page Content
+                      <div className="py-8 text-center animate-in fade-in-0 duration-500">
+                        <h1 className="text-4xl md:text-5xl font-black tracking-tight text-gradient-cyberpunk">
+                          Unlock Peak Productivity with Your AI Study Partner
+                        </h1>
+                        <p className="mt-4 max-w-2xl mx-auto text-lg text-foreground/80">
+                          FocusFlow is an intelligent productivity app designed for students and professionals preparing for competitive exams like <strong>JEE, NEET, SAT, and UPSC</strong>. Eliminate distractions, generate quizzes from your notes, and enter a state of deep focus.
+                        </p>
+                        <div className="my-8">
+                           <SessionControls
+                              isSessionPrimed={false} isActive={false} isPaused={false}
+                              onStartSession={handleStartSessionClick} onReset={() => {}}
+                            />
+                        </div>
+                        
+                        <div className="max-w-4xl mx-auto text-left">
+                          <h2 className="text-2xl font-bold text-center text-primary mb-6">A Smarter Way to Prepare and Perform</h2>
+                           <div className="grid md:grid-cols-3 gap-6">
+                            <FeatureCard 
+                              icon={BrainCircuit}
+                              title="AI-Powered Study Tools"
+                              description="Generate comprehension quizzes from any PDF, get instant answers from our Focus Assistant, and receive motivational prompts to keep you going."
+                            />
+                             <FeatureCard 
+                              icon={MaximizeIcon}
+                              title="Immersive Focus Environment"
+                              description="Our core timer only runs in a distraction-free fullscreen mode. Strict tab-switching rules ensure your focus remains unbroken."
+                            />
+                             <FeatureCard 
+                              icon={Trophy}
+                              title="Track & Compete"
+                              description="Log your focus hours, climb the weekly and monthly leaderboards, and see how you stack up against a community of driven individuals."
+                            />
+                           </div>
+                        </div>
+
+                         <Separator className="my-10 border-primary/20" />
+
+                         <div className="max-w-4xl mx-auto">
+                            <h2 className="text-2xl font-bold text-center text-primary mb-6">How It Works in 3 Simple Steps</h2>
+                            <div className="grid md:grid-cols-3 gap-6 text-center">
+                               <StepCard number="1" title="Configure & Activate" description="Set your desired session duration, choose your tools, and hit 'Activate Session' to enter a fullscreen, distraction-free environment."/>
+                               <StepCard number="2" title="Enter Deep Focus" description="Work on your task. The timer pauses if you leave fullscreen or switch tabs, holding you accountable. Use integrated tools like the PDF viewer or AI chat without breaking your flow."/>
+                               <StepCard number="3" title="Review & Reinforce" description="After your session, test your knowledge with an AI-generated quiz. Log your hours, check your leaderboard rank, and prepare for your next successful session."/>
+                            </div>
+                         </div>
                       </div>
                     )}
-                    
-                    <MotivationalMessage message={motivationalMessage} />
-                    
-                    <SessionControls
-                      isSessionPrimed={isSessionPrimed}
-                      isActive={isActive}
-                      isPaused={isPaused}
-                      onStartSession={handleStartSessionClick}
-                      onReset={() => { setShowResetConfirmationDialog(true);}}
-                    />
-
-                    <div className="text-sm text-center text-muted-foreground my-2 space-y-1">
-                        <div>
-                            Tab Changes: {tabSwitchCount} / {MAX_TAB_SWITCHES}
-                            {awayStartTime &&
-                            !isTabActive &&
-                            isSessionPrimed &&
-                            isActive &&
-                            !isPaused && (
-                                <span className="ml-2 text-destructive font-semibold">
-                                (Warning: Off-grid. Timer active!)
-                                </span>
-                            )}
-                        </div>
-                    </div>
-
-                    {showImmersiveEnvironmentSection && (
-                      <div className="mt-6 p-4 border-t border-primary/20">
-                        <h3 className="text-lg font-semibold text-center text-primary mb-3">
-                         ✨ Enter Immersive Environment
-                        </h3>
+                   
+                    {isSessionPrimed && (
+                      <>
+                        {timerStatusMessage && !showSettingsPanel && !(isInFullscreen) && (
+                          <div className="flex items-center justify-center text-sm text-yellow-400 p-2 my-2 bg-yellow-500/10 rounded-md border border-yellow-500/30">
+                            <AlertTriangleIcon className="h-5 w-5 mr-2" />
+                            {timerStatusMessage}
+                          </div>
+                        )}
                         
-                        {showThemeCardsGrid && (
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                            {allDisplayableThemes.map((theme) => (
-                                <ThemeSelectorCard key={theme.id} theme={theme} onSelect={() => handleEnterImmersiveTheme(theme)} />
-                            ))}
+                        <MotivationalMessage message={motivationalMessage} />
+                        
+                        <SessionControls
+                          isSessionPrimed={isSessionPrimed}
+                          isActive={isActive}
+                          isPaused={isPaused}
+                          onStartSession={handleStartSessionClick}
+                          onReset={() => { setShowResetConfirmationDialog(true);}}
+                        />
+
+                        <div className="text-sm text-center text-muted-foreground my-2 space-y-1">
+                            <div>
+                                Tab Changes: {tabSwitchCount} / {MAX_TAB_SWITCHES}
+                                {awayStartTime && !isTabActive && isActive && !isPaused && (
+                                    <span className="ml-2 text-destructive font-semibold">
+                                    (Warning: Off-grid. Timer active!)
+                                    </span>
+                                )}
                             </div>
+                        </div>
+
+                        {showImmersiveEnvironmentSection && (
+                          <div className="mt-6 p-4 border-t border-primary/20">
+                            <h3 className="text-lg font-semibold text-center text-primary mb-3">
+                            ✨ Enter Immersive Environment
+                            </h3>
+                            
+                            {showThemeCardsGrid && (
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                                {allDisplayableThemes.map((theme) => (
+                                    <ThemeSelectorCard key={theme.id} theme={theme} onSelect={() => handleEnterImmersiveTheme(theme)} />
+                                ))}
+                                </div>
+                            )}
+
+                            <div className="mt-4 pt-4 border-t border-primary/30">
+                              <h4 className="text-md font-semibold text-center text-primary mb-2">
+                                Upload Your Own Theme (Image)
+                              </h4>
+                              <div className="flex flex-col items-center space-y-2">
+                                <div className="relative w-full max-w-xs">
+                                  <Input
+                                    ref={customThemeInputRef}
+                                    id="custom-theme-upload"
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={handleCustomThemeUpload}
+                                    className="hidden" 
+                                  />
+                                  <Button
+                                    asChild
+                                    variant="outline"
+                                    className="w-full btn-light-sweep border-primary/40 hover:bg-primary/10 hover:text-primary"
+                                  >
+                                    <label htmlFor="custom-theme-upload" className="cursor-pointer flex items-center justify-center">
+                                      <UploadCloudIcon className="mr-2 h-4 w-4" /> Select Image
+                                    </label>
+                                  </Button>
+                                </div>
+                                <p className="text-xs text-muted-foreground">Select an image for a custom immersive background.</p>
+                                {customUploadedTheme && (
+                                  <p className="text-xs text-green-400">Custom theme ready: {customUploadedTheme.description}</p>
+                                )}
+                              </div>
+                            </div>
+                          </div>
                         )}
 
-                        <div className="mt-4 pt-4 border-t border-primary/30">
-                          <h4 className="text-md font-semibold text-center text-primary mb-2">
-                            Upload Your Own Theme (Image)
-                          </h4>
-                          <div className="flex flex-col items-center space-y-2">
-                            <div className="relative w-full max-w-xs">
-                              <Input
-                                ref={customThemeInputRef}
-                                id="custom-theme-upload"
-                                type="file"
-                                accept="image/*"
-                                onChange={handleCustomThemeUpload}
-                                className="hidden" 
-                              />
-                              <Button
-                                asChild
-                                variant="outline"
-                                className="w-full btn-light-sweep border-primary/40 hover:bg-primary/10 hover:text-primary"
-                              >
-                                <label htmlFor="custom-theme-upload" className="cursor-pointer flex items-center justify-center">
-                                  <UploadCloudIcon className="mr-2 h-4 w-4" /> Select Image
-                                </label>
-                              </Button>
-                            </div>
-                            <p className="text-xs text-muted-foreground">Select an image for a custom immersive background.</p>
-                            {customUploadedTheme && (
-                              <p className="text-xs text-green-400">Custom theme ready: {customUploadedTheme.description}</p>
-                            )}
-                          </div>
+                        <Separator className="my-4 border-primary/20" />
+                        
+                        <FocusChatBox
+                            messages={chatMessages}
+                            onSendMessage={handleSendMessage}
+                            isResponding={isChatResponding}
+                            disabled={!isInFullscreen || !isTabActive || isThemeViewActive}
+                        />
+                        
+                        <Separator className="my-4 border-primary/20" />
+                        
+                        <NotesQuizGenerator onQuizGenerated={handleGeneratePdfQuiz} />
+                        
+                        <Separator className="my-4 border-primary/20" />
+                        
+                        <div className="space-y-4">
+                            <YouTubePlayer key={`youtube-${resetSignal}`} />
+                            <PdfViewer key={`pdf-${resetSignal}`} />
                         </div>
-                      </div>
-                    )}
-
-                    <Separator className="my-4 border-primary/20" />
-                    
-                    <FocusChatBox
-                        messages={chatMessages}
-                        onSendMessage={handleSendMessage}
-                        isResponding={isChatResponding}
-                        disabled={!isSessionPrimed || !isInFullscreen || !isTabActive || isThemeViewActive}
-                    />
-                    
-                    <Separator className="my-4 border-primary/20" />
-                    
-                    <NotesQuizGenerator onQuizGenerated={handleGeneratePdfQuiz} />
-                    
-                    <Separator className="my-4 border-primary/20" />
-                    
-                    <div className="space-y-4">
-                        <YouTubePlayer key={`youtube-${resetSignal}`} />
-                        <PdfViewer key={`pdf-${resetSignal}`} />
-                    </div>
-                                        
-                    {!isSessionPrimed && !(isInFullscreen || !isMobile) && ( 
-                      <p className="text-muted-foreground mt-4 text-center">
-                        Click 'Activate Session' to enter fullscreen and begin your focus journey.
-                      </p>
+                      </>
                     )}
                 </CardContent>
 
-                {!mainUiOverlaysActive && (
+                {!mainUiOverlaysActive && isSessionPrimed && (
                   <CardFooter
                     className={cn(
                       "bg-transparent p-3 border-t border-primary/20 flex-shrink-0",
@@ -888,11 +930,11 @@ export default function FocusFlowApp(): React.JSX.Element {
                     <p className="text-xs text-muted-foreground text-center w-full">
                       {timerStatusMessage
                         ? timerStatusMessage
-                        : isSessionPrimed && (isInFullscreen || isThemeViewActive) && !isPaused && isActive
+                        : (isInFullscreen || isThemeViewActive) && !isPaused && isActive
                         ? "System primed. Focus stream active."
-                        : isSessionPrimed && ((isInFullscreen || isThemeViewActive) && isPaused)
+                        : ((isInFullscreen || isThemeViewActive) && isPaused)
                         ? "Session Paused."
-                        : isSessionPrimed && !isInFullscreen && !isThemeViewActive
+                        : !isInFullscreen && !isThemeViewActive
                         ? "Session Primed. Enter fullscreen or immersive theme to begin."
                         : "Initialize neural enhancement protocol."}
                     </p>
@@ -936,6 +978,24 @@ export default function FocusFlowApp(): React.JSX.Element {
   );
 }
 
+// Sub-component for Feature Cards on landing page
+const FeatureCard = ({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) => (
+  <div className="bg-card/60 p-4 rounded-lg border border-primary/20">
+    <Icon className="h-8 w-8 text-accent mb-3" />
+    <h3 className="text-lg font-bold text-primary mb-1">{title}</h3>
+    <p className="text-sm text-foreground/80">{description}</p>
+  </div>
+);
+
+// Sub-component for Step Cards on landing page
+const StepCard = ({ number, title, description }: { number: string, title: string, description: string }) => (
+  <div className="bg-card/60 p-4 rounded-lg border border-primary/20 text-center">
+    <div className="w-10 h-10 mb-3 mx-auto rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold text-xl">{number}</div>
+    <h3 className="text-lg font-bold text-primary mb-1">{title}</h3>
+    <p className="text-sm text-foreground/80">{description}</p>
+  </div>
+);
+
 interface ThemeSelectorCardProps {
   theme: ThemeOption;
   onSelect: () => void;
@@ -972,3 +1032,5 @@ const ThemeSelectorCard = ({ theme, onSelect }: ThemeSelectorCardProps) => (
       </CardContent>
   </Card>
 );
+
+    
