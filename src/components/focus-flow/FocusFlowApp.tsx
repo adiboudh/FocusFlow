@@ -26,7 +26,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { useIsMobile } from '@/hooks/use-is-mobile';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { useAuth } from '@/contexts/AuthContext';
 import { logFocusSession } from '@/lib/firebase/firestore';
 
@@ -43,7 +43,7 @@ import { QuizPromptDialog } from './QuizPromptDialog';
 import { QuizDisplay, type UserAnswer } from './QuizDisplay';
 import { NotesQuizGenerator } from './NotesQuizGenerator';
 import { AppHeaderContent } from './AppHeaderContent';
-import { SessionExtensionPrompt } from './SessionExtensionPrompt';
+import { SessionExtensionPrompt } from '../focus/flow/SessionExtensionPrompt';
 
 
 const DEFAULT_SESSION_DURATION_MINUTES = 25;
