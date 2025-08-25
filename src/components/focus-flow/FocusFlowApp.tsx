@@ -848,7 +848,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                           isPaused={isPaused}
                           onPrimeSession={handlePrimeSessionClick}
                           onStartSession={startTimer}
-                          onReset={() => { setShowResetConfirmationDialog(true);}}
+                          onReset={() => handleFullReset("Session manually reset.", false)}
                         />
 
                         <div className="text-sm text-center text-muted-foreground my-2 space-y-1">

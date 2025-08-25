@@ -39,12 +39,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: `${siteUrl}/visualizations`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
       url: `${siteUrl}/leaderboard`,
       lastModified: new Date(),
       changeFrequency: 'daily',
@@ -84,34 +78,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // Dynamic visualization routes
-  const visualizationRoutes = [
-      {
-        url: `${siteUrl}/visualizations/zen-garden`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: 0.7,
-      },
-       {
-        url: `${siteUrl}/visualizations/solar-system`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: 0.7,
-      },
-       {
-        url: `${siteUrl}/visualizations/data-stream`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: 0.7,
-      },
-  ];
-
-
   return [
     ...staticRoutes,
     ...blogPostRoutes,
     ...gameRoutes,
     ...studyMaterialRoutes,
-    ...visualizationRoutes,
   ];
 }

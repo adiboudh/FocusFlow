@@ -85,12 +85,6 @@ export function HamburgerMenu({
       <DropdownMenuContent align="end" className="w-56 bg-card/90 backdrop-blur-lg border-primary/30 shadow-xl text-foreground">
         <DropdownMenuLabel className="text-primary font-semibold">Navigation</DropdownMenuLabel>
         <DropdownMenuSeparator className="bg-primary/20" />
-        <DropdownMenuItem asChild className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15">
-          <Link href="/" className="flex items-center w-full">
-            <HomeIcon className="mr-2 h-4 w-4 text-accent" />
-            FocusFlow Home
-          </Link>
-        </DropdownMenuItem>
         {navLinks.map(link => {
            const IconComponent = HamburgerIconMap[link.iconName] || InfoIcon; // Default icon
           return (

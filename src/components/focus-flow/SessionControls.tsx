@@ -54,10 +54,10 @@ export function SessionControls({
         variant="outline"
         size="lg"
         className="w-56 sm:w-48 text-lg btn-neural-reset border-primary/40 hover:bg-primary/10 hover:text-primary"
-        aria-label="Neural Reset" 
+        aria-label="Reset Timer" 
       >
         <RotateCcwIcon className="mr-2 h-5 w-5" />
-        Neural Reset
+        Reset Timer
       </Button>
     </div>
   );
