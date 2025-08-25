@@ -147,9 +147,14 @@ export default function FocusFlowApp(): React.JSX.Element {
   const [isGeneratingQuiz, setIsGeneratingQuiz] = useState(false);
   const [userQuizAnswers, setUserQuizAnswers] = useState<UserAnswer[]>([]);
   const [showResetConfirmationDialog, setShowResetConfirmationDialog] = useState(false);
-  const isMobile = useIsMobile();
+  const [isMobile, setIsMobile] = useState(false);
   const [showExtensionPrompt, setShowExtensionPrompt] = useState(false);
   const [extensionPromptTriggered, setExtensionPromptTriggered] = useState(false);
+
+  const mobileCheck = useIsMobile();
+  useEffect(() => {
+      setIsMobile(mobileCheck);
+  }, [mobileCheck]);
 
   const handleSessionEndLogging = useCallback((elapsedSeconds: number) => {
     if (user && elapsedSeconds >= SESSION_LOG_THRESHOLD_SECONDS) {
@@ -951,6 +956,20 @@ export default function FocusFlowApp(): React.JSX.Element {
             ) : null }
           </>
         )}
+        <AlertDialog open={showResetConfirmationDialog} onOpenChange={ (open) => !open && closeResetDialog() }>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Reset Session Timer?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This will reset your current focus session progress. This action will log your completed focus time to the leaderboard. Are you sure?
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel onClick={closeResetDialog}>Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={confirmResetSession} className="btn-light-sweep">Reset Timer</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </Card>
 
       <QuizPromptDialog
@@ -967,20 +986,6 @@ export default function FocusFlowApp(): React.JSX.Element {
           userAnswers={userQuizAnswers}
         />
       )}
-      <AlertDialog open={showResetConfirmationDialog} onOpenChange={ (open) => !open && closeResetDialog() }>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Reset Session Timer?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This will reset your current focus session progress. This action will log your completed focus time to the leaderboard. Are you sure?
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel onClick={closeResetDialog}>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmResetSession} className="btn-light-sweep">Reset Timer</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </div>
   );
 }

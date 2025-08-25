@@ -47,7 +47,7 @@ export function SessionControls({
         aria-label={isActive ? "Session Active" : "Start Focus"}
       >
         {isActive && !isPaused ? <CheckCircleIcon className="mr-2 h-5 w-5 text-green-400" /> : <PlayIcon className="mr-2 h-5 w-5" />}
-        {isActive && !isPaused ? "Session Active" : "Start Focus"}
+        {isActive && !isPaused ? "Session Active" : (isPaused ? "Resume Focus" : "Start Focus")}
       </Button>
       <Button
         onClick={onReset}
