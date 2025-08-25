@@ -44,6 +44,7 @@ import { NotesQuizGenerator } from './NotesQuizGenerator';
 import { AppHeaderContent } from './AppHeaderContent';
 import { SessionExtensionPrompt } from '../focus/flow/SessionExtensionPrompt';
 import { Button } from '@/components/ui/button';
+import { InlineTimerEditor } from './InlineTimerEditor';
 
 
 const DEFAULT_SESSION_DURATION_MINUTES = 25;
@@ -113,6 +114,22 @@ const initialThemeOptions: ThemeOption[] = [
    { id: 't2', name: 'T:2 Forest Light', description: 'Sunlight filtering through a lush, ancient forest canopy.', icon: SproutIcon, imageUrl: 'https://images.pexels.com/photos/459203/pexels-photo-459203.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1' }
 ];
 
+const FeatureCard = ({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) => (
+  <div className="bg-card/60 p-4 rounded-lg border border-primary/20 transform transition-transform duration-300 hover:-translate-y-1">
+    <Icon className="h-8 w-8 text-accent mb-3" />
+    <h3 className="text-lg font-bold text-primary mb-1">{title}</h3>
+    <p className="text-sm text-foreground/80">{description}</p>
+  </div>
+);
+
+const StepCard = ({ number, title, description }: { number: string, title: string, description: string }) => (
+    <div className="bg-card/70 border-primary/20 p-4 rounded-lg text-center">
+        <div className="text-3xl font-bold text-accent mb-2">{number}</div>
+        <h3 className="font-semibold text-primary mb-1">{title}</h3>
+        <p className="text-xs text-muted-foreground">{description}</p>
+    </div>
+);
+
 
 export default function FocusFlowApp(): React.JSX.Element {
   const { toast } = useToast();
@@ -153,7 +170,7 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   const mobileCheck = useIsMobile();
   useEffect(() => {
-      setIsMobile(mobileCheck);
+    setIsMobile(mobileCheck);
   }, [mobileCheck]);
 
   const handleSessionEndLogging = useCallback((elapsedSeconds: number) => {
@@ -255,9 +272,13 @@ export default function FocusFlowApp(): React.JSX.Element {
         }, 0);
     }
     
-    setIsInFullscreen(!!document.fullscreenElement);
-    setIsSessionPrimed(true);
-    pauseTimer();
+    // Check fullscreen status but don't exit
+    const isCurrentlyFullscreen = !!document.fullscreenElement;
+    setIsInFullscreen(isCurrentlyFullscreen);
+    if (isCurrentlyFullscreen) {
+      setIsSessionPrimed(true); // If already in fullscreen, stay primed
+      pauseTimer();
+    }
   }, [resetTimer, sessionDurationMinutes, toast, elapsedInSessionSeconds, handleSessionEndLogging, pauseTimer]);
 
   const handleSessionExtend = (minutes: number) => {
@@ -791,6 +812,47 @@ export default function FocusFlowApp(): React.JSX.Element {
                         sessionDurationSeconds={durationSeconds}
                       />
                     </div>
+
+                    {!isSessionPrimed && (
+                      <div className="py-8 text-center animate-in fade-in-0 duration-500">
+                        <h1 className="text-3xl font-bold text-gradient-cyberpunk mb-2">Welcome to Your Focus Sanctuary</h1>
+                        <p className="text-lg text-foreground/80 mb-6 max-w-2xl mx-auto">This is where deep work happens. Activate a session to begin.</p>
+                        
+                        <div className="my-8">
+                            <SessionControls
+                                isSessionPrimed={isSessionPrimed}
+                                isActive={isActive}
+                                isPaused={isPaused}
+                                onPrimeSession={handlePrimeSessionClick}
+                                onStartSession={startTimer}
+                                onReset={() => setShowResetConfirmationDialog(true)}
+                                sessionDurationMinutes={sessionDurationMinutes}
+                                onDurationChange={handleDurationChange}
+                            />
+                        </div>
+
+                        <Separator className="my-8 border-primary/20" />
+
+                        <div className="max-w-4xl mx-auto text-left">
+                            <h2 className="text-2xl font-bold text-center text-primary mb-4">How It Works</h2>
+                            <div className="grid md:grid-cols-3 gap-4 mb-8">
+                                <StepCard number="01" title="Configure & Activate" description="Set your desired session length, then hit 'Activate Session' to enter a distraction-free fullscreen environment." />
+                                <StepCard number="02" title="Enter Deep Focus" description="Once inside, click 'Start Focus'. The timer begins, and your session is protected by tab monitoring rules." />
+                                <StepCard number="03" title="Review & Reinforce" description="After your session, use our AI tools to generate quizzes from your notes or review your progress on the leaderboard." />
+                            </div>
+
+                            <h2 className="text-2xl font-bold text-center text-primary mb-4">Your Toolkit for Success</h2>
+                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <FeatureCard icon={BrainCircuit} title="AI Quiz Generator" description="Upload any PDF and our AI will create a quiz to test your knowledge." />
+                                <FeatureCard icon={Lightbulb} title="Focus Assistant" description="Get quick answers and definitions from an integrated AI chat without leaving your session." />
+                                <FeatureCard icon={Trophy} title="Leaderboard" description="Stay motivated by competing with others to log the most focused hours." />
+                                <FeatureCard icon={CheckCircle} title="Strict Focus Rules" description="Limits on tab switching train you to stay on task and avoid context switching." />
+                                <FeatureCard icon={ImageIcon} title="Immersive Themes" description="Customize your focus environment with beautiful backgrounds or upload your own." />
+                                <FeatureCard icon={Users} title="Community" description="Join a community of focused individuals all striving for their goals." />
+                            </div>
+                        </div>
+                      </div>
+                    )}
                    
                     {isSessionPrimed && (
                       <>
