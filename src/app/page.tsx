@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, BrainCircuit, CheckCircle, MaximizeIcon, Users, Zap, YoutubeIcon, ImageIcon } from 'lucide-react';
 import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent';
 import Image from 'next/image';
+import { Separator } from '@/components/ui/separator';
 
 const siteUrl = 'https://achievewithfocus.com';
 
@@ -87,8 +88,8 @@ export default function LandingPage() {
                     <Link href="/app">Launch FocusFlow Free <ArrowRight className="ml-2 h-5 w-5" /></Link>
                 </Button>
             </div>
-            <div className="mt-12 max-w-5xl mx-auto">
-                 <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/refs/heads/main/yupp-generated-image-506501.png" alt="FocusFlow App Screenshot showing the PDF Quiz Generator" width={1200} height={600} className="rounded-lg shadow-2xl shadow-primary/20 border-2 border-primary/30" />
+            <div className="mt-12 max-w-4xl mx-auto">
+                 <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/refs/heads/main/yupp-generated-image-506501.png" alt="FocusFlow App Screenshot showing the PDF Quiz Generator" width={1000} height={500} className="rounded-lg shadow-2xl shadow-primary/20 border-2 border-primary/30" />
             </div>
         </section>
 
@@ -114,7 +115,7 @@ export default function LandingPage() {
                         title="Immersive Focus Environment"
                         description="Our core timer only runs in a distraction-free fullscreen mode. Strict tab-switching rules ensure your focus remains unbroken."
                     >
-                      <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/main/Screenshot%202025-08-25%20213608.png?raw=true" alt="Immersive theme view with timer overlay" width={800} height={400} className="rounded-md shadow-lg border border-primary/20" />
+                      <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/blob/main/Screenshot%202025-08-25%20213608.png?raw=true" alt="Immersive theme view with timer overlay" width={800} height={400} className="rounded-md shadow-lg border border-primary/20" />
                     </FeatureCard>
                     <FeatureCard 
                         icon={Users}
@@ -176,9 +177,16 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <footer className="border-t border-primary/20 py-6">
-        <div className="container mx-auto text-center text-muted-foreground">
-            <p>&copy; {new Date().getFullYear()} FocusFlow. All rights reserved.</p>
+      <footer className="border-t border-primary/20 py-8">
+        <div className="container mx-auto text-center">
+            <div className="mb-6">
+                <h4 className="text-lg font-bold text-primary">A Note from the Creator</h4>
+                <p className="mt-2 max-w-xl mx-auto text-foreground/80">
+                    "Hi, I'm Aditya Boudh, a 4th-year student at IIT Patna. I built FocusFlow out of a passion for all things tech and a desire to create tools that genuinely help people concentrate and achieve their goals in a world full of distractions."
+                </p>
+            </div>
+            <Separator className="my-6 border-primary/20 max-w-xs mx-auto" />
+            <p className="text-muted-foreground">&copy; {new Date().getFullYear()} FocusFlow. All rights reserved.</p>
         </div>
       </footer>
     </div>
