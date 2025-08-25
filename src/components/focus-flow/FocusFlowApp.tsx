@@ -360,28 +360,31 @@ export default function FocusFlowApp(): React.JSX.Element {
         return;
     }
     
+    // Timer only runs if explicitly started, AND conditions are met.
     const appIsReadyForTimerOverall = isSessionPrimed && isInFullscreen && isTabActive;
 
-    if (isThemeViewActive) { 
-        if (appIsReadyForTimerOverall) {
-            if (!isActive || isPaused) startTimer();
-            setTimerStatusMessage(null); 
-        } else {
-            if (isActive && !isPaused) pauseTimer();
-            if (!isInFullscreen) setTimerStatusMessage("Timer paused. Re-enter app fullscreen to continue in theme.");
-            else if (!isTabActive) setTimerStatusMessage("Timer paused. Return to tab to continue in theme.");
-            else setTimerStatusMessage("Timer paused in theme. Ensure app is fullscreen and tab active.");
-        }
-    } else { 
-        if (appIsReadyForTimerOverall) {
-            if (!isActive || isPaused) startTimer();
-            setTimerStatusMessage(null);
-        } else {
-            if (isActive && !isPaused) pauseTimer();
-            if (!isSessionPrimed) setTimerStatusMessage("Activate session to begin.");
-            else if (!isInFullscreen) setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen to operate.");
-            else if (!isTabActive) setTimerStatusMessage("Timer paused. Return to tab.");
-            else setTimerStatusMessage("Timer paused. Ensure all conditions for focus are met.");
+    if (isActive) { // Only check pause/resume logic if timer has been started
+        if (isThemeViewActive) { 
+            if (appIsReadyForTimerOverall) {
+                if (isPaused) startTimer(); // This is effectively a resume
+                setTimerStatusMessage(null); 
+            } else {
+                if (!isPaused) pauseTimer();
+                if (!isInFullscreen) setTimerStatusMessage("Timer paused. Re-enter app fullscreen to continue in theme.");
+                else if (!isTabActive) setTimerStatusMessage("Timer paused. Return to tab to continue in theme.");
+                else setTimerStatusMessage("Timer paused in theme. Ensure app is fullscreen and tab active.");
+            }
+        } else { 
+            if (appIsReadyForTimerOverall) {
+                if (isPaused) startTimer(); // Resume
+                setTimerStatusMessage(null);
+            } else {
+                if (!isPaused) pauseTimer();
+                if (!isSessionPrimed) setTimerStatusMessage("Activate session to begin.");
+                else if (!isInFullscreen) setTimerStatusMessage("Timer paused. FocusFlow requires fullscreen to operate.");
+                else if (!isTabActive) setTimerStatusMessage("Timer paused. Return to tab.");
+                else setTimerStatusMessage("Timer paused. Ensure all conditions for focus are met.");
+            }
         }
     }
   }, [
@@ -467,12 +470,13 @@ export default function FocusFlowApp(): React.JSX.Element {
     }
   }, [isSessionPrimed, isInFullscreen, isThemeViewActive, isTabActive, isActive, elapsedInSessionSeconds, setRandomQuote, lastQuoteSetTime]);
 
-  const handleStartSessionClick = useCallback(async () => {
-    if (isSessionPrimed || isActive) return;
+  const handlePrimeSessionClick = useCallback(async () => {
+    if (isSessionPrimed) return;
     
     handleFullReset("Starting new session...", true, true); 
 
     setIsSessionPrimed(true); 
+    pauseTimer(); // Ensure timer is paused on prime
 
     if (cardRef.current && !document.fullscreenElement) {
       try {
@@ -485,7 +489,7 @@ export default function FocusFlowApp(): React.JSX.Element {
     } else if (document.fullscreenElement && document.fullscreenElement === cardRef.current) {
       setIsInFullscreen(true); 
     }
-  }, [isSessionPrimed, isActive, handleFullReset, toast]);
+  }, [isSessionPrimed, handleFullReset, toast, pauseTimer]);
 
 
   const handleEnterImmersiveTheme = useCallback(async (theme: ThemeOption) => {
@@ -662,8 +666,10 @@ export default function FocusFlowApp(): React.JSX.Element {
   const handleTimerClick = () => {
     if (isSessionPrimed && isActive) { 
       setShowResetConfirmationDialog(true);
-    } else if (!isSessionPrimed && !showSettingsPanel) { 
+    } else if (isSessionPrimed && !isActive && !showSettingsPanel) { 
       toggleSettings(); 
+    } else if (!isSessionPrimed && !showSettingsPanel) {
+      toggleSettings();
     }
   };
 
@@ -743,7 +749,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                  <SessionConfiguration
                     sessionDurationMinutes={sessionDurationMinutes}
                     onDurationChange={handleDurationChange}
-                    disabled={isSessionPrimed || isActive || isPaused} 
+                    disabled={isSessionPrimed && isActive} 
                   />
                </CardContent>
             ) : !mainUiOverlaysActive ? ( 
@@ -782,7 +788,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                         <div className="my-8">
                            <SessionControls
                               isSessionPrimed={false} isActive={false} isPaused={false}
-                              onStartSession={handleStartSessionClick} onReset={() => {}}
+                              onPrimeSession={handlePrimeSessionClick} onStartSession={startTimer} onReset={() => {}}
                             />
                         </div>
                         
@@ -835,7 +841,8 @@ export default function FocusFlowApp(): React.JSX.Element {
                           isSessionPrimed={isSessionPrimed}
                           isActive={isActive}
                           isPaused={isPaused}
-                          onStartSession={handleStartSessionClick}
+                          onPrimeSession={handlePrimeSessionClick}
+                          onStartSession={startTimer}
                           onReset={() => { setShowResetConfirmationDialog(true);}}
                         />
 
@@ -1032,5 +1039,7 @@ const ThemeSelectorCard = ({ theme, onSelect }: ThemeSelectorCardProps) => (
       </CardContent>
   </Card>
 );
+
+    
 
     

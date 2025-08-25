@@ -8,6 +8,7 @@ interface SessionControlsProps {
   isSessionPrimed: boolean; 
   isActive: boolean; 
   isPaused: boolean;
+  onPrimeSession: () => void;
   onStartSession: () => void;
   onReset: () => void;
 }
@@ -16,24 +17,23 @@ export function SessionControls({
   isSessionPrimed, 
   isActive, 
   isPaused,
+  onPrimeSession,
   onStartSession, 
   onReset 
 }: SessionControlsProps): React.JSX.Element {
   
-  const getButtonText = () => {
-    if (!isSessionPrimed) return "Activate Session";
-    if (isActive && !isPaused) return "Session Active";
-    if (isActive && isPaused) return "Session Paused";
-    return "Priming Focus..."; 
-  };
+  if (!isSessionPrimed) {
+    return (
+      <div className="flex flex-col sm:flex-row justify-center items-center space-y-3 sm:space-y-0 sm:space-x-4 py-4">
+        <Button onClick={onPrimeSession} size="lg" className="w-56 text-lg btn-light-sweep">
+          <PlayIcon className="mr-2 h-5 w-5" />
+          Activate Session
+        </Button>
+      </div>
+    );
+  }
 
-  const getButtonIcon = () => {
-    if (!isSessionPrimed) return <PlayIcon className="mr-2 h-5 w-5" />;
-    if (isActive && !isPaused) return <CheckCircleIcon className="mr-2 h-5 w-5 text-green-400" />;
-    if (isActive && isPaused) return <PauseIcon className="mr-2 h-5 w-5" />;
-    return <LoaderIcon className="mr-2 h-5 w-5 animate-spin" />; 
-  };
-  
+  // Session is Primed
   return (
     <div className="flex flex-col sm:flex-row justify-center items-center space-y-3 sm:space-y-0 sm:space-x-4 py-4">
       <Button
@@ -41,13 +41,13 @@ export function SessionControls({
         size="lg"
         className={cn(
           "w-56 text-lg btn-light-sweep", 
-          isSessionPrimed && "opacity-70 cursor-not-allowed" 
+          isActive && !isPaused && "opacity-70 cursor-not-allowed" 
         )}
-        disabled={isSessionPrimed} 
-        aria-label={getButtonText()}
+        disabled={isActive && !isPaused} 
+        aria-label={isActive ? "Session Active" : "Start Focus"}
       >
-        {getButtonIcon()}
-        {getButtonText()}
+        {isActive && !isPaused ? <CheckCircleIcon className="mr-2 h-5 w-5 text-green-400" /> : <PlayIcon className="mr-2 h-5 w-5" />}
+        {isActive && !isPaused ? "Session Active" : "Start Focus"}
       </Button>
       <Button
         onClick={onReset}
@@ -62,3 +62,5 @@ export function SessionControls({
     </div>
   );
 }
+
+    
