@@ -88,7 +88,7 @@ export default function LandingPage() {
                 </Button>
             </div>
             <div className="mt-12">
-                 <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/main/Screenshot%202025-08-25%20213620.png" alt="FocusFlow App Screenshot showing the PDF Quiz Generator" width={1200} height={600} className="rounded-lg shadow-2xl shadow-primary/20 border-2 border-primary/30" />
+                 <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/refs/heads/main/yupp-generated-image-506501.png" alt="FocusFlow App Screenshot showing the PDF Quiz Generator" width={1200} height={600} className="rounded-lg shadow-2xl shadow-primary/20 border-2 border-primary/30" />
             </div>
         </section>
 
@@ -107,14 +107,14 @@ export default function LandingPage() {
                         title="AI-Powered Study Tools"
                         description="Generate comprehension quizzes from any PDF, get instant answers from our Focus Assistant, and receive motivational prompts to keep you going."
                     >
-                      <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/main/Screenshot%202025-08-25%20213620.png" alt="FocusFlow Chatbot assisting a user" width={800} height={400} className="rounded-md shadow-lg border border-primary/20" />
+                      <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/main/Screenshot%202025-08-25%20213620.png?raw=true" alt="FocusFlow Chatbot assisting a user" width={800} height={400} className="rounded-md shadow-lg border border-primary/20" />
                     </FeatureCard>
                     <FeatureCard 
                         icon={MaximizeIcon}
                         title="Immersive Focus Environment"
                         description="Our core timer only runs in a distraction-free fullscreen mode. Strict tab-switching rules ensure your focus remains unbroken."
                     >
-                      <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/main/Screenshot%202025-08-25%20213608.png" alt="Immersive theme view with timer overlay" width={800} height={400} className="rounded-md shadow-lg border border-primary/20" />
+                      <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/main/Screenshot%202025-08-25%20213608.png?raw=true" alt="Immersive theme view with timer overlay" width={800} height={400} className="rounded-md shadow-lg border border-primary/20" />
                     </FeatureCard>
                     <FeatureCard 
                         icon={Users}
@@ -136,7 +136,7 @@ export default function LandingPage() {
                         title="YouTube & PDF Integration"
                         description="Watch lectures or read study materials directly within the app, avoiding the distracting rabbit hole of other tabs."
                     >
-                      <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/main/Screenshot%202025-08-25%20213620.png" alt="YouTube video playing inside FocusFlow" width={800} height={400} className="rounded-md shadow-lg border border-primary/20" />
+                      <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/main/Screenshot%202025-08-25%20213620.png?raw=true" alt="YouTube video playing inside FocusFlow" width={800} height={400} className="rounded-md shadow-lg border border-primary/20" />
                     </FeatureCard>
                 </div>
             </div>
@@ -165,6 +165,13 @@ export default function LandingPage() {
                         school="JEE Advanced Aspirant"
                     />
                 </div>
+            </div>
+        </section>
+        
+        {/* Final Visual Section */}
+        <section className="container mx-auto px-4 py-16 sm:py-24 text-center">
+            <div className="mt-12">
+                 <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/refs/heads/main/yupp-generated-image-421034.png" alt="FocusFlow App Interface showing a study session in progress" width={1200} height={600} className="rounded-lg shadow-2xl shadow-primary/20 border-2 border-primary/30" />
             </div>
         </section>
       </main>
