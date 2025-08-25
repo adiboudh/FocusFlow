@@ -89,7 +89,7 @@ export default function LandingPage() {
                 </Button>
             </div>
             <div className="mt-12 max-w-4xl mx-auto">
-                 <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/refs/heads/main/Screenshot%202025-08-25%20213654.png" alt="FocusFlow App Screenshot showing the PDF Quiz Generator" width={1000} height={500} className="rounded-lg shadow-2xl shadow-primary/20 border-2 border-primary/30" />
+                 <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/refs/heads/main/Screenshot%202025-08-25%20213608.png" alt="FocusFlow App Screenshot showing the PDF Quiz Generator" width={1000} height={500} className="rounded-lg shadow-2xl shadow-primary/20 border-2 border-primary/30" />
             </div>
         </section>
 
