@@ -4,7 +4,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { SettingsIcon, MaximizeIcon, MinimizeIcon, XIcon, LogInIcon, LogOutIcon, Trophy, HomeIcon } from 'lucide-react';
+import { SettingsIcon, MaximizeIcon, MinimizeIcon, XIcon, LogInIcon, LogOutIcon, Trophy, HomeIcon, ArrowRight } from 'lucide-react';
 import { HamburgerMenu } from './HamburgerMenu';
 import { useAuth } from '@/contexts/AuthContext';
 import { signOutUser } from '@/lib/firebase/auth';
@@ -16,6 +16,7 @@ interface AppHeaderContentProps {
   toggleAppFullscreen?: () => void;
   isInFullscreen?: boolean;
   showSettingsPanel?: boolean; 
+  isAppPage?: boolean;
 }
 
 export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
@@ -24,6 +25,7 @@ export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
   toggleAppFullscreen,
   isInFullscreen,
   showSettingsPanel,
+  isAppPage = false,
 }) => {
   const { user } = useAuth();
   const router = useRouter();
@@ -52,6 +54,7 @@ export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
         toggleAppFullscreen={toggleAppFullscreen}
         isInFullscreen={isInFullscreen}
         showSettingsPanel={showSettingsPanel}
+        isAppPage={isAppPage}
       />
     );
   }
@@ -108,16 +111,10 @@ export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
               <LogOutIcon className="h-4 w-4 sm:h-5 sm:w-5" />
             </Button>
           ) : (
-            <Button
-              variant="ghost"
-              size="icon"
-              asChild
-              className="text-primary hover:bg-primary/10 h-8 w-8 sm:h-9 sm:w-9"
-              title="Login"
-              aria-label="Login"
-            >
-              <Link href="/login">
-                <LogInIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+             <Button asChild size="sm" className="btn-light-sweep text-xs sm:text-sm h-8 sm:h-9">
+              <Link href={user ? "/app" : "/login"}>
+                {isAppPage ? (user ? 'Dashboard' : 'Login') : 'Launch App'}
+                {!isAppPage && <ArrowRight className="ml-1 h-3 w-3 sm:h-4 sm:w-4"/>}
               </Link>
             </Button>
           )}
@@ -125,3 +122,5 @@ export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
     </div>
   );
 };
+
+    

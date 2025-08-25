@@ -3,8 +3,8 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent'; // Import the new header
-import { useIsMobile } from '@/hooks/use-mobile'; // Import useIsMobile
+import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent'; 
+import { useIsMobile } from '@/hooks/use-mobile'; 
 import { ArrowLeft, BookOpenText, Calendar, BrainIcon, Clock, Target } from 'lucide-react';
 import Link from 'next/link';
 import type React from 'react';
@@ -22,7 +22,7 @@ export default function BlogsClient() {
         <CardHeader 
           className={cn(
             "flex flex-row justify-between items-center p-3 border-b border-primary/20 flex-shrink-0",
-            !isMobile && `${stickyHeaderFooterClass} top-0` // Sticky only on desktop
+            `${stickyHeaderFooterClass} top-0`
           )}
         >
           <CardTitle asChild className="text-2xl sm:text-3xl font-black tracking-wider text-gradient-cyberpunk">
@@ -89,3 +89,5 @@ export default function BlogsClient() {
     </div>
   );
 }
+
+    

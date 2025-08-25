@@ -758,6 +758,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                 toggleAppFullscreen={toggleAppFullscreen}
                 isInFullscreen={isInFullscreen}
                 showSettingsPanel={showSettingsPanel}
+                isAppPage={true}
               />
             </CardHeader>
             
@@ -774,74 +775,22 @@ export default function FocusFlowApp(): React.JSX.Element {
                 <CardContent
                   className={cn("flex-grow overflow-y-auto min-h-0 p-4 pt-2 md:p-6 md:pt-2")}
                 >
-                    {isSessionPrimed ? (
-                      <>
-                        <div
-                          onClick={handleTimerClick}
-                          className={cn(
-                            "cursor-pointer hover:opacity-80 transition-opacity",
-                            isInFullscreen && "sticky top-[61px] sm:top-[61px] z-40 bg-card/80 backdrop-blur-md py-2 rounded-b-lg"
-                          )}
-                          title={isActive ? "Click to reset session timer" : "Click to open settings & change duration"}
-                        >
-                          <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
-                        </div>
-                        <div className="my-2">
-                          <ProgressDisplay
-                            timeRemainingSeconds={timeRemainingSeconds}
-                            sessionDurationSeconds={durationSeconds}
-                          />
-                        </div>
-                      </>
-                    ) : (
-                      // SEO-rich Landing Page Content
-                      <div className="py-8 text-center animate-in fade-in-0 duration-500">
-                        <h1 className="text-4xl md:text-5xl font-black tracking-tight text-gradient-cyberpunk">
-                          Unlock Peak Productivity with Your AI Study Partner
-                        </h1>
-                        <p className="mt-4 max-w-2xl mx-auto text-lg text-foreground/80">
-                          FocusFlow is an intelligent productivity app designed for students and professionals preparing for competitive exams like <strong>JEE, NEET, SAT, and UPSC</strong>. Eliminate distractions, generate quizzes from your notes, and enter a state of deep focus.
-                        </p>
-                        <div className="my-8">
-                           <SessionControls
-                              isSessionPrimed={false} isActive={false} isPaused={false}
-                              onPrimeSession={handlePrimeSessionClick} onStartSession={startTimer} onReset={() => {}} onDurationChange={() => {}} sessionDurationMinutes={sessionDurationMinutes}
-                            />
-                        </div>
-                        
-                        <div className="max-w-4xl mx-auto text-left">
-                          <h2 className="text-2xl font-bold text-center text-primary mb-6">A Smarter Way to Prepare and Perform</h2>
-                           <div className="grid md:grid-cols-3 gap-6">
-                            <FeatureCard 
-                              icon={BrainCircuit}
-                              title="AI-Powered Study Tools"
-                              description="Generate comprehension quizzes from any PDF, get instant answers from our Focus Assistant, and receive motivational prompts to keep you going."
-                            />
-                             <FeatureCard 
-                              icon={MaximizeIcon}
-                              title="Immersive Focus Environment"
-                              description="Our core timer only runs in a distraction-free fullscreen mode. Strict tab-switching rules ensure your focus remains unbroken."
-                            />
-                             <FeatureCard 
-                              icon={Trophy}
-                              title="Track & Compete"
-                              description="Log your focus hours, climb the weekly and monthly leaderboards, and see how you stack up against a community of driven individuals."
-                            />
-                           </div>
-                        </div>
-
-                         <Separator className="my-10 border-primary/20" />
-
-                         <div className="max-w-4xl mx-auto">
-                            <h2 className="text-2xl font-bold text-center text-primary mb-6">How It Works in 3 Simple Steps</h2>
-                            <div className="grid md:grid-cols-3 gap-6 text-center">
-                               <StepCard number="1" title="Configure & Activate" description="Set your desired session duration, choose your tools, and hit 'Activate Session' to enter a fullscreen, distraction-free environment."/>
-                               <StepCard number="2" title="Enter Deep Focus" description="Work on your task. The timer pauses if you leave fullscreen or switch tabs, holding you accountable. Use integrated tools like the PDF viewer or AI chat without breaking your flow."/>
-                               <StepCard number="3" title="Review & Reinforce" description="After your session, test your knowledge with an AI-generated quiz. Log your hours, check your leaderboard rank, and prepare for your next successful session."/>
-                            </div>
-                         </div>
-                      </div>
-                    )}
+                    <div
+                      onClick={handleTimerClick}
+                      className={cn(
+                        "cursor-pointer hover:opacity-80 transition-opacity",
+                        isInFullscreen && "sticky top-[61px] sm:top-[61px] z-40 bg-card/80 backdrop-blur-md py-2 rounded-b-lg"
+                      )}
+                      title={isActive ? "Click to reset session timer" : "Click to open settings & change duration"}
+                    >
+                      <TimerDisplay timeRemainingSeconds={timeRemainingSeconds} />
+                    </div>
+                    <div className="my-2">
+                      <ProgressDisplay
+                        timeRemainingSeconds={timeRemainingSeconds}
+                        sessionDurationSeconds={durationSeconds}
+                      />
+                    </div>
                    
                     {isSessionPrimed && (
                       <>
@@ -860,7 +809,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                           isPaused={isPaused}
                           onPrimeSession={handlePrimeSessionClick}
                           onStartSession={startTimer}
-                          onReset={() => handleFullReset("Timer reset.", false, true)}
+                          onReset={() => setShowResetConfirmationDialog(true)}
                           sessionDurationMinutes={sessionDurationMinutes}
                           onDurationChange={handleDurationChange}
                         />
@@ -990,23 +939,6 @@ export default function FocusFlowApp(): React.JSX.Element {
   );
 }
 
-// Sub-component for Feature Cards on landing page
-const FeatureCard = ({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) => (
-  <div className="bg-card/60 p-4 rounded-lg border border-primary/20">
-    <Icon className="h-8 w-8 text-accent mb-3" />
-    <h3 className="text-lg font-bold text-primary mb-1">{title}</h3>
-    <p className="text-sm text-foreground/80">{description}</p>
-  </div>
-);
-
-// Sub-component for Step Cards on landing page
-const StepCard = ({ number, title, description }: { number: string, title: string, description: string }) => (
-  <div className="bg-card/60 p-4 rounded-lg border border-primary/20 text-center">
-    <div className="w-10 h-10 mb-3 mx-auto rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold text-xl">{number}</div>
-    <h3 className="text-lg font-bold text-primary mb-1">{title}</h3>
-    <p className="text-sm text-foreground/80">{description}</p>
-  </div>
-);
 
 interface ThemeSelectorCardProps {
   theme: ThemeOption;
@@ -1044,3 +976,5 @@ const ThemeSelectorCard = ({ theme, onSelect }: ThemeSelectorCardProps) => (
       </CardContent>
   </Card>
 );
+
+    

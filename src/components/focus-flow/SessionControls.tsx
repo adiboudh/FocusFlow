@@ -1,7 +1,7 @@
 
 import type React from 'react';
 import { Button } from '@/components/ui/button';
-import { PlayIcon, RotateCcwIcon, CheckCircleIcon } from 'lucide-react';
+import { PlayIcon, RotateCcwIcon, CheckCircleIcon, SettingsIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { InlineTimerEditor } from './InlineTimerEditor';
 
@@ -74,3 +74,5 @@ export function SessionControls({
     </div>
   );
 }
+
+    
