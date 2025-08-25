@@ -242,7 +242,7 @@ export default function FocusFlowApp(): React.JSX.Element {
     setAwayStartTime(null);
     setResetSignal(prev => prev + 1); 
     setChatMessages([]);
-    setIsSessionPrimed(false); 
+    setIsSessionPrimed(true); // Stay primed after reset
     setSelectedThemeId(null);
     setSelectedThemeImageUrl(null);
     if (customThemeInputRef.current) {
@@ -250,7 +250,7 @@ export default function FocusFlowApp(): React.JSX.Element {
     }
     setCustomUploadedTheme(null);
     setIsThemeViewActive(false);
-    setTimerStatusMessage(null); 
+    setTimerStatusMessage("Timer reset. Ready to start new focus session."); 
     setShowQuizPromptDialog(false);
     setActiveQuizData(null);
     setIsGeneratingQuiz(false);
@@ -259,6 +259,7 @@ export default function FocusFlowApp(): React.JSX.Element {
     setShowSettingsPanel(false); 
     setShowExtensionPrompt(false);
     setExtensionPromptTriggered(false);
+    pauseTimer(); // Ensure timer is paused after reset
 
 
     if (!silent) {
@@ -270,14 +271,6 @@ export default function FocusFlowApp(): React.JSX.Element {
             duration: 7000,
             });
         }, 0);
-    }
-    
-    // Check fullscreen status but don't exit
-    const isCurrentlyFullscreen = !!document.fullscreenElement;
-    setIsInFullscreen(isCurrentlyFullscreen);
-    if (isCurrentlyFullscreen) {
-      setIsSessionPrimed(true); // If already in fullscreen, stay primed
-      pauseTimer();
     }
   }, [resetTimer, sessionDurationMinutes, toast, elapsedInSessionSeconds, handleSessionEndLogging, pauseTimer]);
 
@@ -514,6 +507,19 @@ export default function FocusFlowApp(): React.JSX.Element {
       setIsInFullscreen(true); 
     }
   }, [isSessionPrimed, handleFullReset, toast, pauseTimer]);
+
+  const handleStartOrResume = useCallback(async () => {
+    if (cardRef.current && !document.fullscreenElement) {
+      try {
+        await cardRef.current.requestFullscreen();
+        // The useEffect hook will handle starting the timer once fullscreen is active
+      } catch (err) {
+        toast({ title: "Fullscreen Required", description: "Please enable fullscreen manually to start or resume the session.", variant: "default" });
+      }
+    } else {
+      startTimer();
+    }
+  }, [startTimer, toast]);
 
 
   const handleEnterImmersiveTheme = useCallback(async (theme: ThemeOption) => {
@@ -800,7 +806,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                       onClick={handleTimerClick}
                       className={cn(
                         "cursor-pointer hover:opacity-80 transition-opacity",
-                        isInFullscreen && "sticky top-[61px] sm:top-[61px] z-40 bg-card/80 backdrop-blur-md py-2 rounded-b-lg"
+                        isInFullscreen && isActive && "sticky top-[61px] sm:top-[61px] z-40 bg-card/80 backdrop-blur-md py-2 -mx-4 -mt-2 px-4 rounded-b-lg"
                       )}
                       title={isActive ? "Click to reset session timer" : "Click to open settings & change duration"}
                     >
@@ -824,8 +830,8 @@ export default function FocusFlowApp(): React.JSX.Element {
                                 isActive={isActive}
                                 isPaused={isPaused}
                                 onPrimeSession={handlePrimeSessionClick}
-                                onStartSession={startTimer}
-                                onReset={() => setShowResetConfirmationDialog(true)}
+                                onStartSession={handleStartOrResume}
+                                onReset={() => handleFullReset("Session manually reset.", false)}
                                 sessionDurationMinutes={sessionDurationMinutes}
                                 onDurationChange={handleDurationChange}
                             />
@@ -870,8 +876,8 @@ export default function FocusFlowApp(): React.JSX.Element {
                           isActive={isActive}
                           isPaused={isPaused}
                           onPrimeSession={handlePrimeSessionClick}
-                          onStartSession={startTimer}
-                          onReset={() => setShowResetConfirmationDialog(true)}
+                          onStartSession={handleStartOrResume}
+                          onReset={() => handleFullReset("Session manually reset.", false)}
                           sessionDurationMinutes={sessionDurationMinutes}
                           onDurationChange={handleDurationChange}
                         />
@@ -994,7 +1000,7 @@ export default function FocusFlowApp(): React.JSX.Element {
           onQuizComplete={handleQuizComplete}
           onCancel={handleCloseQuizDisplay}
           isLoading={isGeneratingQuiz}
-          userAnswers={userQuizAnswers}
+          userAnswers={userAnswers}
         />
       )}
     </div>
@@ -1038,5 +1044,3 @@ const ThemeSelectorCard = ({ theme, onSelect }: ThemeSelectorCardProps) => (
       </CardContent>
   </Card>
 );
-
-    
