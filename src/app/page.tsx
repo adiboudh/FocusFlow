@@ -87,7 +87,7 @@ export default function LandingPage() {
                     <Link href="/app">Launch FocusFlow Free <ArrowRight className="ml-2 h-5 w-5" /></Link>
                 </Button>
             </div>
-            <div className="mt-12">
+            <div className="mt-12 max-w-5xl mx-auto">
                  <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/refs/heads/main/yupp-generated-image-506501.png" alt="FocusFlow App Screenshot showing the PDF Quiz Generator" width={1200} height={600} className="rounded-lg shadow-2xl shadow-primary/20 border-2 border-primary/30" />
             </div>
         </section>
@@ -170,7 +170,7 @@ export default function LandingPage() {
         
         {/* Final Visual Section */}
         <section className="container mx-auto px-4 py-16 sm:py-24 text-center">
-            <div className="mt-12">
+            <div className="mt-12 max-w-5xl mx-auto">
                  <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/refs/heads/main/yupp-generated-image-421034.png" alt="FocusFlow App Interface showing a study session in progress" width={1200} height={600} className="rounded-lg shadow-2xl shadow-primary/20 border-2 border-primary/30" />
             </div>
         </section>
