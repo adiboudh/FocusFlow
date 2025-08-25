@@ -4,57 +4,56 @@
 @tailwind utilities;
 
 @layer base {
-  /* Default Theme (Cyberspace Default - 22nd Century Dark) */
+  /* Default Theme (Night Theme - All Black Background) */
   html, html.theme-default {
-    --background-deep-space-start: 260 100% 4%; /* #0a0015 */
-    --background-deep-space-end: 0 0% 1%;     /* #000005 */
-    
-    --background: 260 100% 3%; 
-    --foreground: 180 20% 85%;
+    --background-deep-space-start: 0 0% 0%; /* Black */
+    --background-deep-space-end: 0 0% 2%;   /* Very dark grey, almost black */
 
-    --card: 260 70% 8%; 
-    --card-foreground: 180 25% 90%;
+    --background: 0 0% 4%; 
+    --foreground: 0 0% 80%; /* Light grey text */
 
-    --popover: 260 70% 6%; 
-    --popover-foreground: 180 25% 90%;
+    --card: 0 0% 8%; 
+    --card-foreground: 0 0% 85%;
 
-    --primary: 180 100% 50%; /* Bright Cyan (#00ffff) */
-    --primary-foreground: 260 100% 5%; 
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 85%;
 
-    --secondary: 260 60% 15%; 
-    --secondary-foreground: 180 80% 70%; 
+    --primary: 270 100% 60%; /* Purple */
+    --primary-foreground: 0 0% 100%; 
 
-    --muted: 260 50% 12%; 
-    --muted-foreground: 180 15% 60%; 
+    --secondary: 270 60% 15%;
+    --secondary-foreground: 0 0% 70%;
 
-    --accent: 300 100% 50%; /* Vibrant Magenta (#ff00ff) */
-    --accent-foreground: 0 0% 100%; 
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 50%;
 
-    --destructive: 0 80% 55%; 
-    --destructive-foreground: 0 0% 98%;
+    --accent: 60 100% 50%; /* Yellow */
+    --accent-foreground: 0 0% 0%; /* Black text on accent */
 
-    --border: 180 60% 30%; 
-    --input: 260 60% 12%; 
-    --ring: 180 100% 55%; 
+    --destructive: 0 80% 50%; 
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 10%;
+    --ring: 270 100% 65%;
 
     --radius: 0.75rem;
 
-    --chart-1: 180 80% 50%;
-    --chart-2: 300 80% 60%;
+    --chart-1: 270 80% 50%;
+    --chart-2: 60 80% 60%;
     --chart-3: 210 80% 55%;
     --chart-4: 330 80% 55%;
-    --chart-5: 270 60% 50%;
+    --chart-5: 180 60% 50%;
 
-    --sidebar-background: 260 80% 5%;
-    --sidebar-foreground: 180 20% 85%;
-    --sidebar-primary: 180 100% 50%;
-    --sidebar-primary-foreground: 260 100% 5%;
-    --sidebar-accent: 260 60% 15%;
-    --sidebar-accent-foreground: 180 80% 70%;
-    --sidebar-border: 180 50% 15%;
-    --sidebar-ring: 180 100% 55%;
+    --sidebar-background: 0 0% 3%;
+    --sidebar-foreground: 0 0% 80%;
+    --sidebar-primary: 270 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 60% 15%;
+    --sidebar-accent-foreground: 0 0% 70%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 270 100% 65%;
 
-    /* Body gradient specific for this theme */
     --body-gradient-start: hsl(var(--background-deep-space-start));
     --body-gradient-end: hsl(var(--background-deep-space-end));
   }
@@ -113,55 +112,55 @@
     --body-gradient-end: hsl(var(--background-deep-space-end));
   }
 
-  /* Night Theme (All Black Background) */
+  /* Night Theme (Previously Default - Cyberspace 22nd Century Dark) */
   html.theme-night {
-    --background-deep-space-start: 0 0% 0%; /* Black */
-    --background-deep-space-end: 0 0% 2%;   /* Very dark grey, almost black */
+    --background-deep-space-start: 260 100% 4%; /* #0a0015 */
+    --background-deep-space-end: 0 0% 1%;     /* #000005 */
+    
+    --background: 260 100% 3%; 
+    --foreground: 180 20% 85%;
 
-    --background: 0 0% 4%; 
-    --foreground: 0 0% 80%; /* Light grey text */
+    --card: 260 70% 8%; 
+    --card-foreground: 180 25% 90%;
 
-    --card: 0 0% 8%; 
-    --card-foreground: 0 0% 85%;
+    --popover: 260 70% 6%; 
+    --popover-foreground: 180 25% 90%;
 
-    --popover: 0 0% 6%;
-    --popover-foreground: 0 0% 85%;
+    --primary: 180 100% 50%; /* Bright Cyan (#00ffff) */
+    --primary-foreground: 260 100% 5%; 
 
-    --primary: 270 100% 60%; /* Purple */
-    --primary-foreground: 0 0% 100%; 
+    --secondary: 260 60% 15%; 
+    --secondary-foreground: 180 80% 70%; 
 
-    --secondary: 270 60% 15%;
-    --secondary-foreground: 0 0% 70%;
+    --muted: 260 50% 12%; 
+    --muted-foreground: 180 15% 60%; 
 
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 50%;
+    --accent: 300 100% 50%; /* Vibrant Magenta (#ff00ff) */
+    --accent-foreground: 0 0% 100%; 
 
-    --accent: 60 100% 50%; /* Yellow */
-    --accent-foreground: 0 0% 0%; /* Black text on accent */
+    --destructive: 0 80% 55%; 
+    --destructive-foreground: 0 0% 98%;
 
-    --destructive: 0 80% 50%; 
-    --destructive-foreground: 0 0% 95%;
-
-    --border: 0 0% 20%;
-    --input: 0 0% 10%;
-    --ring: 270 100% 65%;
+    --border: 180 60% 30%; 
+    --input: 260 60% 12%; 
+    --ring: 180 100% 55%; 
 
     --radius: 0.75rem;
 
-    --chart-1: 270 80% 50%;
-    --chart-2: 60 80% 60%;
+    --chart-1: 180 80% 50%;
+    --chart-2: 300 80% 60%;
     --chart-3: 210 80% 55%;
     --chart-4: 330 80% 55%;
-    --chart-5: 180 60% 50%;
+    --chart-5: 270 60% 50%;
 
-    --sidebar-background: 0 0% 3%;
-    --sidebar-foreground: 0 0% 80%;
-    --sidebar-primary: 270 100% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 270 60% 15%;
-    --sidebar-accent-foreground: 0 0% 70%;
-    --sidebar-border: 0 0% 18%;
-    --sidebar-ring: 270 100% 65%;
+    --sidebar-background: 260 80% 5%;
+    --sidebar-foreground: 180 20% 85%;
+    --sidebar-primary: 180 100% 50%;
+    --sidebar-primary-foreground: 260 100% 5%;
+    --sidebar-accent: 260 60% 15%;
+    --sidebar-accent-foreground: 180 80% 70%;
+    --sidebar-border: 180 50% 15%;
+    --sidebar-ring: 180 100% 55%;
 
     --body-gradient-start: hsl(var(--background-deep-space-start));
     --body-gradient-end: hsl(var(--background-deep-space-end));
