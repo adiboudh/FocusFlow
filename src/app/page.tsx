@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, BrainCircuit, CheckCircle, MaximizeIcon, Users, Zap } from 'lucide-react';
+import { ArrowRight, BrainCircuit, CheckCircle, MaximizeIcon, Users, Zap, YoutubeIcon, ImageIcon } from 'lucide-react';
 import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent';
 import Image from 'next/image';
 
@@ -41,11 +41,12 @@ export const metadata: Metadata = {
   },
 };
 
-const FeatureCard = ({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) => (
-  <div className="bg-card/60 p-6 rounded-lg border border-primary/20 transform transition-transform duration-300 hover:-translate-y-2">
+const FeatureCard = ({ icon: Icon, title, description, children }: { icon: React.ElementType, title: string, description: string, children?: React.ReactNode }) => (
+  <div className="bg-card/60 p-6 rounded-lg border border-primary/20 transform transition-transform duration-300 hover:-translate-y-2 flex flex-col">
     <Icon className="h-10 w-10 text-accent mb-4" />
     <h3 className="text-xl font-bold text-primary mb-2">{title}</h3>
-    <p className="text-base text-foreground/80">{description}</p>
+    <p className="text-base text-foreground/80 flex-grow">{description}</p>
+    {children && <div className="mt-4">{children}</div>}
   </div>
 );
 
@@ -87,7 +88,7 @@ export default function LandingPage() {
                 </Button>
             </div>
             <div className="mt-12">
-                 <Image src="https://placehold.co/1200x600.png" alt="FocusFlow App Screenshot" width={1200} height={600} className="rounded-lg shadow-2xl shadow-primary/20 border-2 border-primary/30" data-ai-hint="app screenshot"/>
+                 <Image src="https://i.ibb.co/z5s5D1Q/image.png" alt="FocusFlow App Screenshot showing the PDF Quiz Generator" width={1200} height={600} className="rounded-lg shadow-2xl shadow-primary/20 border-2 border-primary/30" />
             </div>
         </section>
 
@@ -105,12 +106,16 @@ export default function LandingPage() {
                         icon={BrainCircuit}
                         title="AI-Powered Study Tools"
                         description="Generate comprehension quizzes from any PDF, get instant answers from our Focus Assistant, and receive motivational prompts to keep you going."
-                    />
+                    >
+                      <Image src="https://i.ibb.co/z5N2M3p/image.png" alt="FocusFlow Chatbot assisting a user" width={800} height={400} className="rounded-md shadow-lg border border-primary/20" />
+                    </FeatureCard>
                     <FeatureCard 
                         icon={MaximizeIcon}
                         title="Immersive Focus Environment"
                         description="Our core timer only runs in a distraction-free fullscreen mode. Strict tab-switching rules ensure your focus remains unbroken."
-                    />
+                    >
+                      <Image src="https://i.ibb.co/xL0g9gS/image.png" alt="Immersive theme view with timer overlay" width={800} height={400} className="rounded-md shadow-lg border border-primary/20" />
+                    </FeatureCard>
                     <FeatureCard 
                         icon={Users}
                         title="Competitive Leaderboard"
@@ -127,10 +132,12 @@ export default function LandingPage() {
                         description="Reinforce your learning after each session with topic-based quizzes to ensure knowledge retention."
                     />
                      <FeatureCard 
-                        icon={BrainCircuit}
+                        icon={YoutubeIcon}
                         title="YouTube & PDF Integration"
                         description="Watch lectures or read study materials directly within the app, avoiding the distracting rabbit hole of other tabs."
-                    />
+                    >
+                      <Image src="https://i.ibb.co/g94rJ7Z/image.png" alt="YouTube video playing inside FocusFlow" width={800} height={400} className="rounded-md shadow-lg border border-primary/20" />
+                    </FeatureCard>
                 </div>
             </div>
         </section>
@@ -170,5 +177,3 @@ export default function LandingPage() {
     </div>
   );
 }
-
-    
