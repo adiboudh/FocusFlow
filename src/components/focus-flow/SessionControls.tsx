@@ -1,8 +1,9 @@
 
 import type React from 'react';
 import { Button } from '@/components/ui/button';
-import { PlayIcon, RotateCcwIcon, CheckCircleIcon, LoaderIcon, PauseIcon } from 'lucide-react';
+import { PlayIcon, RotateCcwIcon, CheckCircleIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { InlineTimerEditor } from './InlineTimerEditor';
 
 interface SessionControlsProps {
   isSessionPrimed: boolean; 
@@ -11,6 +12,8 @@ interface SessionControlsProps {
   onPrimeSession: () => void;
   onStartSession: () => void;
   onReset: () => void;
+  sessionDurationMinutes: number;
+  onDurationChange: (newDuration: number) => void;
 }
 
 export function SessionControls({ 
@@ -19,7 +22,9 @@ export function SessionControls({
   isPaused,
   onPrimeSession,
   onStartSession, 
-  onReset 
+  onReset,
+  sessionDurationMinutes,
+  onDurationChange
 }: SessionControlsProps): React.JSX.Element {
   
   if (!isSessionPrimed) {
@@ -36,6 +41,13 @@ export function SessionControls({
   // Session is Primed
   return (
     <div className="flex flex-col sm:flex-row justify-center items-center space-y-3 sm:space-y-0 sm:space-x-4 py-4">
+      {!isActive && isPaused && (
+        <InlineTimerEditor 
+          sessionDurationMinutes={sessionDurationMinutes}
+          onDurationChange={onDurationChange}
+        />
+      )}
+
       <Button
         onClick={onStartSession}
         size="lg"
@@ -62,5 +74,3 @@ export function SessionControls({
     </div>
   );
 }
-
-    

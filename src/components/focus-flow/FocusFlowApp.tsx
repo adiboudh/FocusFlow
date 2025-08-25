@@ -3,10 +3,9 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
-import { SettingsIcon, XIcon, MaximizeIcon, MinimizeIcon, AlertTriangleIcon, ImageIcon, UploadCloudIcon, SproutIcon, BrainCircuit, Lightbulb, Trophy, CheckCircle, BarChart, Users } from 'lucide-react';
+import { SettingsIcon, XIcon, MaximizeIcon, MinimizeIcon, AlertTriangleIcon, ImageIcon, UploadCloudIcon, SproutIcon, BrainCircuit, Lightbulb, Trophy, CheckCircle, BarChart, Users, HomeIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useTimer } from '@/hooks/useTimer';
 import { useScreenVisibility } from '@/hooks/useScreenVisibility';
@@ -44,6 +43,7 @@ import { QuizDisplay, type UserAnswer } from './QuizDisplay';
 import { NotesQuizGenerator } from './NotesQuizGenerator';
 import { AppHeaderContent } from './AppHeaderContent';
 import { SessionExtensionPrompt } from '../focus/flow/SessionExtensionPrompt';
+import { Button } from '@/components/ui/button';
 
 
 const DEFAULT_SESSION_DURATION_MINUTES = 25;
@@ -216,8 +216,7 @@ export default function FocusFlowApp(): React.JSX.Element {
 
   const handleFullReset = useCallback((reason: string, isViolation: boolean = false, silent: boolean = false) => {
     handleSessionEndLogging(elapsedInSessionSeconds);
-    const wasFullscreen = !!document.fullscreenElement;
-
+    
     localStorage.removeItem(LOCAL_STORAGE_TIMER_KEY);
     resetTimer(sessionDurationMinutes * 60);
     setMotivationalMessage(MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]);
@@ -256,11 +255,10 @@ export default function FocusFlowApp(): React.JSX.Element {
         }, 0);
     }
     
-    if (wasFullscreen && document.fullscreenElement) {
-        document.exitFullscreen().catch(err => console.error("Error exiting fullscreen on reset:", err));
-    }
-    setIsInFullscreen(false); 
-  }, [resetTimer, sessionDurationMinutes, toast, elapsedInSessionSeconds, handleSessionEndLogging]);
+    setIsInFullscreen(!!document.fullscreenElement);
+    setIsSessionPrimed(true);
+    pauseTimer();
+  }, [resetTimer, sessionDurationMinutes, toast, elapsedInSessionSeconds, handleSessionEndLogging, pauseTimer]);
 
   const handleSessionExtend = (minutes: number) => {
     extendTimer(minutes);
@@ -679,7 +677,7 @@ export default function FocusFlowApp(): React.JSX.Element {
   };
 
   const confirmResetSession = () => {
-    handleFullReset("Session timer manually reset via click.", false);
+    handleFullReset("Session manually reset via click.", false);
     setShowResetConfirmationDialog(false);
   };
 
@@ -722,6 +720,20 @@ export default function FocusFlowApp(): React.JSX.Element {
             isInFullscreen && "fixed inset-0 z-50 flex h-screen min-h-0 w-screen max-w-none flex-col rounded-none border-none"
         )}
       >
+        <AlertDialog open={showResetConfirmationDialog} onOpenChange={ (open) => !open && closeResetDialog() }>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Reset Session Timer?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This will reset your current focus session progress. This action will log your completed focus time to the leaderboard. Are you sure?
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel onClick={closeResetDialog}>Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={confirmResetSession} className="btn-light-sweep">Reset Timer</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
         {isSessionPrimed && isThemeViewActive && selectedThemeId && selectedThemeImageUrl && currentThemeDetails ? ( 
             <ThemeEnvironmentView
                 themeName={currentThemeDetails.name}
@@ -793,7 +805,7 @@ export default function FocusFlowApp(): React.JSX.Element {
                         <div className="my-8">
                            <SessionControls
                               isSessionPrimed={false} isActive={false} isPaused={false}
-                              onPrimeSession={handlePrimeSessionClick} onStartSession={startTimer} onReset={() => {}}
+                              onPrimeSession={handlePrimeSessionClick} onStartSession={startTimer} onReset={() => {}} onDurationChange={() => {}} sessionDurationMinutes={sessionDurationMinutes}
                             />
                         </div>
                         
@@ -848,7 +860,9 @@ export default function FocusFlowApp(): React.JSX.Element {
                           isPaused={isPaused}
                           onPrimeSession={handlePrimeSessionClick}
                           onStartSession={startTimer}
-                          onReset={() => handleFullReset("Session manually reset.", false)}
+                          onReset={() => handleFullReset("Timer reset.", false, true)}
+                          sessionDurationMinutes={sessionDurationMinutes}
+                          onDurationChange={handleDurationChange}
                         />
 
                         <div className="text-sm text-center text-muted-foreground my-2 space-y-1">
@@ -956,20 +970,6 @@ export default function FocusFlowApp(): React.JSX.Element {
             ) : null }
           </>
         )}
-        <AlertDialog open={showResetConfirmationDialog} onOpenChange={ (open) => !open && closeResetDialog() }>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Reset Session Timer?</AlertDialogTitle>
-              <AlertDialogDescription>
-                This will reset your current focus session progress. This action will log your completed focus time to the leaderboard. Are you sure?
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel onClick={closeResetDialog}>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={confirmResetSession} className="btn-light-sweep">Reset Timer</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
       </Card>
 
       <QuizPromptDialog
@@ -1044,7 +1044,3 @@ const ThemeSelectorCard = ({ theme, onSelect }: ThemeSelectorCardProps) => (
       </CardContent>
   </Card>
 );
-
-    
-
-    
