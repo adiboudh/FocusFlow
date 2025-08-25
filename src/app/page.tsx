@@ -89,7 +89,7 @@ export default function LandingPage() {
                 </Button>
             </div>
             <div className="mt-12 max-w-4xl mx-auto">
-                 <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/refs/heads/main/Screenshot%202025-08-25%20213608.png" alt="FocusFlow App Screenshot showing the PDF Quiz Generator" width={1000} height={500} className="rounded-lg shadow-2xl shadow-primary/20 border-2 border-primary/30" />
+                 <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/refs/heads/main/yupp-generated-image-506501.png" alt="FocusFlow App Screenshot showing the PDF Quiz Generator" width={1000} height={500} className="rounded-lg shadow-2xl shadow-primary/20 border-2 border-primary/30" />
             </div>
         </section>
 
@@ -115,7 +115,7 @@ export default function LandingPage() {
                         title="Immersive Focus Environment"
                         description="Our core timer only runs in a distraction-free fullscreen mode. Strict tab-switching rules ensure your focus remains unbroken."
                     >
-                      <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/blob/main/Screenshot%202025-08-25%20213608.png?raw=true" alt="Immersive theme view with timer overlay" width={800} height={400} className="rounded-md shadow-lg border border-primary/20" />
+                      <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/refs/heads/main/Screenshot%202025-08-25%20213608.png" alt="Immersive theme view with timer overlay" width={800} height={400} className="rounded-md shadow-lg border border-primary/20" />
                     </FeatureCard>
                     <FeatureCard 
                         icon={Users}
