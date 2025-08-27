@@ -69,17 +69,27 @@ async function getPlacementData(): Promise<{ data: PlacementData[], stats: Place
         Remarks: String(row.Remarks || ''),
         Branch: row.Branch ? String(row.Branch).split(',').map(b => b.trim()) : [],
     }));
+    
+    // Filter out summary rows from the main data list
+    const excludedCompanies = [
+      'Highest CTC',
+      'Lowest CTC',
+      'Expected CTC (Weighted by Offers)',
+      'Average CTC (Simple)'
+    ];
+    const filteredData = sanitizedData.filter(row => !excludedCompanies.includes(row.Company));
+
 
     let totalOffers = 0;
     let totalCTCProduct = 0;
     let highestCTC = 0;
     let lowestCTC = Infinity;
-    let companiesCount = new Set(sanitizedData.map(d => d.Company)).size;
-    let ppoCount = sanitizedData.reduce((acc, row) => acc + (row.PPO.toLowerCase() === 'yes' ? row.Offers : 0), 0);
+    let companiesCount = new Set(filteredData.map(d => d.Company)).size;
+    let ppoCount = filteredData.reduce((acc, row) => acc + (row.PPO.toLowerCase() === 'yes' ? row.Offers : 0), 0);
 
     const branchStats: { [key: string]: { totalOffers: number, totalCTCProduct: number, highestCTC: number } } = {};
 
-    sanitizedData.forEach(row => {
+    filteredData.forEach(row => {
       const offers = row.Offers;
       const ctc = row.CTC;
       
@@ -117,11 +127,11 @@ async function getPlacementData(): Promise<{ data: PlacementData[], stats: Place
     };
 
     const chartData: ChartData[] = [
-      { name: '> 40 LPA', offers: sanitizedData.filter(d => d.CTC > 40).reduce((acc, d) => acc + d.Offers, 0) },
-      { name: '30-40 LPA', offers: sanitizedData.filter(d => d.CTC >= 30 && d.CTC <= 40).reduce((acc, d) => acc + d.Offers, 0) },
-      { name: '20-30 LPA', offers: sanitizedData.filter(d => d.CTC >= 20 && d.CTC < 30).reduce((acc, d) => acc + d.Offers, 0) },
-      { name: '10-20 LPA', offers: sanitizedData.filter(d => d.CTC >= 10 && d.CTC < 20).reduce((acc, d) => acc + d.Offers, 0) },
-      { name: '< 10 LPA', offers: sanitizedData.filter(d => d.CTC > 0 && d.CTC < 10).reduce((acc, d) => acc + d.Offers, 0) },
+      { name: '> 40 LPA', offers: filteredData.filter(d => d.CTC > 40).reduce((acc, d) => acc + d.Offers, 0) },
+      { name: '30-40 LPA', offers: filteredData.filter(d => d.CTC >= 30 && d.CTC <= 40).reduce((acc, d) => acc + d.Offers, 0) },
+      { name: '20-30 LPA', offers: filteredData.filter(d => d.CTC >= 20 && d.CTC < 30).reduce((acc, d) => acc + d.Offers, 0) },
+      { name: '10-20 LPA', offers: filteredData.filter(d => d.CTC >= 10 && d.CTC < 20).reduce((acc, d) => acc + d.Offers, 0) },
+      { name: '< 10 LPA', offers: filteredData.filter(d => d.CTC > 0 && d.CTC < 10).reduce((acc, d) => acc + d.Offers, 0) },
     ].filter(d => d.offers > 0);
 
     const branchData: BranchData[] = Object.entries(branchStats).map(([name, stats]) => ({
@@ -132,7 +142,7 @@ async function getPlacementData(): Promise<{ data: PlacementData[], stats: Place
     })).sort((a,b) => b.highestCTC - a.highestCTC);
 
 
-    return { data: sanitizedData, stats, chartData, branchData, lastModified };
+    return { data: filteredData, stats, chartData, branchData, lastModified };
   } catch (error) {
     console.error("Error fetching or parsing placement data:", error);
     return { 

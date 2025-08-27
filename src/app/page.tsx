@@ -182,7 +182,7 @@ export default function LandingPage() {
             <div className="mb-6">
                 <h4 className="text-lg font-bold text-primary">A Note from the Creator</h4>
                 <p className="mt-2 max-w-xl mx-auto text-foreground/80">
-                    "Hi, I'm Aditya Boudh, a 4th-year student at IIT Patna. I built FocusFlow out of a passion for all things tech and a desire to create tools that genuinely help people concentrate and achieve their goals in a world full of distractions."
+                    "This app was built out of a passion for technology and a desire to create tools that genuinely help people concentrate and achieve their goals in a world full of distractions."
                 </p>
             </div>
             <Separator className="my-6 border-primary/20 max-w-xs mx-auto" />
