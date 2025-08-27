@@ -3,8 +3,14 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Button } from '@/components/ui/button';
-import { SettingsIcon, MaximizeIcon, MinimizeIcon, XIcon, LogInIcon, LogOutIcon, Trophy, HomeIcon, ArrowRight } from 'lucide-react';
+import { SettingsIcon, MaximizeIcon, MinimizeIcon, XIcon, LogInIcon, LogOutIcon, ArrowRight, ChevronDown, InfoIcon, Gamepad2Icon, TrophyIcon } from 'lucide-react';
 import { HamburgerMenu } from './HamburgerMenu';
 import { useAuth } from '@/contexts/AuthContext';
 import { signOutUser } from '@/lib/firebase/auth';
@@ -28,10 +34,9 @@ export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
 }) => {
   const { user } = useAuth();
   const router = useRouter();
-  const isMobile = useIsMobile(); // Directly use the hook here
+  const isMobile = useIsMobile();
   const showInteractiveControls = !!toggleSettings && !!toggleAppFullscreen;
   
-  // State to prevent hydration mismatch. Initially, we don't render the mobile-specific UI.
   const [hasMounted, setHasMounted] = useState(false);
   useEffect(() => {
     setHasMounted(true);
@@ -44,18 +49,18 @@ export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
 
   const navLinks = [
     { href: "/", label: "Home", iconName: 'HomeIcon' },
-    { href: "/features", label: "Features", iconName: 'InfoIcon' },
     { href: "/blogs", label: "Blogs", iconName: 'BookOpenTextIcon' },
     { href: "/study-material", label: "Study Material", iconName: 'LibraryIcon' },
-    { href: "/games", label: "Games", iconName: 'Gamepad2Icon' },
-    { href: "/visualizations", label: "Visualizations", iconName: 'ViewIcon' },
-    { href: "/leaderboard", label: "Leaderboard", iconName: 'TrophyIcon' },
     { href: "/iit-patna-placement-2026", label: "IIT Patna Placements", iconName: 'InfoIcon' },
   ];
 
+  const moreLinks = [
+      { href: "/features", label: "Features", icon: InfoIcon },
+      { href: "/games", label: "Games", icon: Gamepad2Icon },
+      { href: "/leaderboard", label: "Leaderboard", icon: TrophyIcon },
+  ];
+
   if (!hasMounted) {
-    // On the server and during initial client render, render nothing or a placeholder
-    // to avoid the hydration mismatch.
     return null;
   }
 
@@ -63,6 +68,7 @@ export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
     return (
       <HamburgerMenu
         navLinks={navLinks}
+        moreLinks={moreLinks}
         showControls={showInteractiveControls}
         toggleSettings={toggleSettings}
         toggleAppFullscreen={toggleAppFullscreen}
@@ -87,6 +93,26 @@ export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
             <Link href={link.href}><span>{link.label}</span></Link>
           </Button>
         ))}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="link" className="px-2 sm:px-3 py-1.5 text-xs sm:text-sm text-primary/80 hover:text-primary hover:bg-primary/10 rounded-md transition-all duration-300 ease-in-out transform hover:scale-105">
+              More <ChevronDown className="ml-1 h-4 w-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-48 bg-card/90 backdrop-blur-lg border-primary/30 shadow-xl text-foreground">
+             {moreLinks.map(link => {
+                 const Icon = link.icon;
+                 return (
+                    <DropdownMenuItem key={link.href} asChild className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15">
+                        <Link href={link.href} className="flex items-center w-full">
+                           <Icon className="mr-2 h-4 w-4 text-accent" />
+                           {link.label}
+                        </Link>
+                    </DropdownMenuItem>
+                 )
+             })}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </nav>
       <div className="flex items-center space-x-1">
         {showInteractiveControls && (
@@ -136,6 +162,7 @@ export const AppHeaderContent: React.FC<AppHeaderContentProps> = ({
       <div className="md:hidden">
          <HamburgerMenu
             navLinks={navLinks}
+            moreLinks={moreLinks}
             showControls={showInteractiveControls}
             toggleSettings={toggleSettings}
             toggleAppFullscreen={toggleAppFullscreen}

@@ -10,21 +10,29 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+  DropdownMenuPortal,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { MenuIcon, HomeIcon, InfoIcon, SettingsIcon, MaximizeIcon, MinimizeIcon, BookOpenTextIcon, LibraryIcon, XIcon, Gamepad2Icon, ViewIcon, LogInIcon, LogOutIcon, TrophyIcon, ArrowRight, type LucideIcon } from "lucide-react";
+import { MenuIcon, HomeIcon, InfoIcon, SettingsIcon, MaximizeIcon, MinimizeIcon, BookOpenTextIcon, LibraryIcon, XIcon, Gamepad2Icon, ViewIcon, LogInIcon, LogOutIcon, TrophyIcon, ArrowRight, type LucideIcon, MoreHorizontal } from "lucide-react";
 import { useAuth } from '@/contexts/AuthContext';
 import { signOutUser } from '@/lib/firebase/auth';
 import { useRouter } from 'next/navigation';
 
-// Define a type for navLink items
 interface NavLinkItem {
   href: string;
   label: string;
-  iconName: keyof typeof HamburgerIconMap; // Use names for icons
+  iconName: keyof typeof HamburgerIconMap;
 }
 
-// Map icon names to actual Lucide components
+interface MoreLinkItem {
+    href: string;
+    label: string;
+    icon: LucideIcon;
+}
+
 const HamburgerIconMap: { [key: string]: LucideIcon } = {
   HomeIcon,
   InfoIcon,
@@ -35,9 +43,9 @@ const HamburgerIconMap: { [key: string]: LucideIcon } = {
   TrophyIcon,
 };
 
-
 interface HamburgerMenuProps {
   navLinks: NavLinkItem[];
+  moreLinks: MoreLinkItem[];
   showControls: boolean;
   toggleSettings?: () => void;
   toggleAppFullscreen?: () => void;
@@ -48,6 +56,7 @@ interface HamburgerMenuProps {
 
 export function HamburgerMenu({
   navLinks,
+  moreLinks,
   showControls,
   toggleSettings,
   toggleAppFullscreen,
@@ -63,7 +72,7 @@ export function HamburgerMenu({
     router.push('/');
   };
 
-  if (showSettingsPanel && showControls) { // Only show X if controls are active and settings panel is open
+  if (showSettingsPanel && showControls) {
     return (
       <Button 
         variant="ghost" 
@@ -95,7 +104,7 @@ export function HamburgerMenu({
           <DropdownMenuLabel className="text-primary font-semibold">Navigation</DropdownMenuLabel>
           <DropdownMenuSeparator className="bg-primary/20" />
           {navLinks.map(link => {
-            const IconComponent = HamburgerIconMap[link.iconName] || InfoIcon; // Default icon
+            const IconComponent = HamburgerIconMap[link.iconName] || InfoIcon;
             return (
               <DropdownMenuItem key={link.href} asChild className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15">
                 <Link href={link.href} className="flex items-center w-full">
@@ -105,6 +114,28 @@ export function HamburgerMenu({
               </DropdownMenuItem>
             );
           })}
+
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15">
+                <MoreHorizontal className="mr-2 h-4 w-4 text-accent" />
+                <span>More</span>
+            </DropdownMenuSubTrigger>
+            <DropdownMenuPortal>
+                <DropdownMenuSubContent className="bg-card/90 backdrop-blur-lg border-primary/30 text-foreground">
+                     {moreLinks.map(link => {
+                        const Icon = link.icon;
+                        return (
+                            <DropdownMenuItem key={link.href} asChild className="cursor-pointer hover:!bg-primary/10 focus:!bg-primary/15">
+                                <Link href={link.href} className="flex items-center w-full">
+                                <Icon className="mr-2 h-4 w-4 text-accent" />
+                                {link.label}
+                                </Link>
+                            </DropdownMenuItem>
+                        )
+                    })}
+                </DropdownMenuSubContent>
+            </DropdownMenuPortal>
+          </DropdownMenuSub>
           
           {showControls && toggleSettings && toggleAppFullscreen && (
             <>
@@ -140,5 +171,3 @@ export function HamburgerMenu({
     </div>
   );
 }
-
-    

@@ -39,16 +39,26 @@ async function getPlacementData(): Promise<{ data: PlacementData[], stats: Place
     const workbook = XLSX.read(response.data);
     const sheetName = workbook.SheetNames[0];
     const worksheet = workbook.Sheets[sheetName];
-    const jsonData = XLSX.utils.sheet_to_json<PlacementData>(worksheet);
+    const jsonData: any[] = XLSX.utils.sheet_to_json(worksheet);
+
+    // Sanitize data to be plain objects and handle the 'CTC (LPA)' key
+    const sanitizedData: PlacementData[] = jsonData.map(row => ({
+        Company: row.Company || 'N/A',
+        CTC: Number(row['CTC (LPA)']) || 0,
+        Offers: Number(row.Offers) || 0,
+        PPO: row.PPO || 'N/A',
+        Remarks: row.Remarks || '',
+    }));
+
 
     let totalOffers = 0;
     let totalCTC = 0;
     let highestCTC = 0;
     let lowestCTC = Infinity;
 
-    jsonData.forEach(row => {
-      const offers = Number(row.Offers) || 0;
-      const ctc = Number(row.CTC) || 0;
+    sanitizedData.forEach(row => {
+      const offers = row.Offers;
+      const ctc = row.CTC;
       
       totalOffers += offers;
       if (ctc > 0) {
@@ -68,7 +78,7 @@ async function getPlacementData(): Promise<{ data: PlacementData[], stats: Place
       lowestCTC,
     };
 
-    return { data: jsonData, stats, lastModified };
+    return { data: sanitizedData, stats, lastModified };
   } catch (error) {
     console.error("Error fetching or parsing placement data:", error);
     // Return empty state on error
