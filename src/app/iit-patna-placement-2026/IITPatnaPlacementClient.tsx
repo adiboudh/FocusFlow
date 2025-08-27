@@ -123,8 +123,8 @@ export default function IITPatnaPlacementClient({ placementData, stats, chartDat
                        <TableRow key={row.name} className="hover:bg-primary/10">
                          <TableCell className="font-medium">{row.name}</TableCell>
                          <TableCell className="text-right">{row.offers}</TableCell>
-                         <TableCell className="text-right font-semibold text-primary">₹{row.highestCTC.toFixed(2)}</TableCell>
-                         <TableCell className="text-right">₹{row.averageCTC.toFixed(2)}</TableCell>
+                         <TableCell className="text-right font-semibold text-primary">{row.highestCTC.toFixed(2)}</TableCell>
+                         <TableCell className="text-right">{row.averageCTC.toFixed(2)}</TableCell>
                        </TableRow>
                      ))}
                    </TableBody>
@@ -150,7 +150,7 @@ export default function IITPatnaPlacementClient({ placementData, stats, chartDat
                   {placementData.sort((a,b) => b.CTC - a.CTC).map((row, index) => (
                     <TableRow key={index} className="hover:bg-primary/10">
                       <TableCell className="font-medium">{row.Company}</TableCell>
-                      <TableCell className="text-right font-semibold text-primary">₹{row.CTC}</TableCell>
+                      <TableCell className="text-right font-semibold text-primary">{row.CTC}</TableCell>
                       <TableCell className="text-right">{row.Offers}</TableCell>
                       <TableCell className="text-center">
                         {row.PPO.toLowerCase() === 'yes' ? <CheckCircle className="h-5 w-5 text-green-500 mx-auto" /> : 'No'}

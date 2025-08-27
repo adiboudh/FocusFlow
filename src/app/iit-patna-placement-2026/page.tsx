@@ -75,7 +75,8 @@ async function getPlacementData(): Promise<{ data: PlacementData[], stats: Place
       'Highest CTC',
       'Lowest CTC',
       'Expected CTC (Weighted by Offers)',
-      'Average CTC (Simple)'
+      'Average CTC (Simple)',
+      'Total Offers'
     ];
     const filteredData = sanitizedData.filter(row => !excludedCompanies.includes(row.Company));
 
