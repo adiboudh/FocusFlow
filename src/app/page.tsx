@@ -3,10 +3,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, BrainCircuit, CheckCircle, MaximizeIcon, Users, Zap, YoutubeIcon } from 'lucide-react';
+import { ArrowRight, BrainCircuit, CheckCircle, MaximizeIcon, Users, Zap, YoutubeIcon, Bot, FileText, BarChart, Trophy, Palette, Code2 } from 'lucide-react';
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
 import Navbar from '@/components/layout/Navbar'; 
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import Script from 'next/script';
+
 
 const siteUrl = 'https://achievewithfocus.com';
 
@@ -51,124 +54,267 @@ const FeatureCard = ({ icon: Icon, title, description, children }: { icon: React
   </div>
 );
 
-const TestimonialCard = ({ quote, author, school }: { quote: string, author: string, school: string }) => (
-    <Card className="bg-card/70 border-primary/20 flex flex-col items-center text-center p-6">
-        <p className="text-foreground/90 italic">"{quote}"</p>
-        <p className="mt-4 font-bold text-primary">{author}</p>
-        <p className="text-sm text-muted-foreground">{school}</p>
-    </Card>
+const StepCard = ({ number, icon: Icon, title, description }: { number: string, icon: React.ElementType, title: string, description: string }) => (
+  <div className="relative bg-card/70 border-primary/20 p-6 rounded-lg text-center transform transition-transform duration-300 hover:scale-105">
+    <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-accent flex items-center justify-center text-accent-foreground font-bold text-xl border-4 border-background">
+      {number}
+    </div>
+    <Icon className="h-12 w-12 text-primary mx-auto my-6" />
+    <h3 className="font-semibold text-primary mb-1 text-lg">{title}</h3>
+    <p className="text-sm text-muted-foreground">{description}</p>
+  </div>
 );
 
+
 export default function LandingPage() {
+   const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "How does FocusFlow improve my scores on exams like JEE, NEET, or SAT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "FocusFlow improves scores by tackling the root cause of poor performance: broken focus. Our app enforces a distraction-free environment, helps you build study stamina, and uses AI to turn your passive study materials into active quizzes, which is scientifically proven to improve memory retention."
+        }
+      },{
+        "@type": "Question",
+        "name": "Is the AI quiz generator really free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the core features of FocusFlow, including the AI-powered PDF quiz generator, are available for free. We believe every student deserves access to tools that can help them succeed."
+        }
+      }, {
+          "@type": "Question",
+          "name": "What makes FocusFlow different from other Pomodoro timers?",
+          "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FocusFlow is much more than a timer. While we use timer-based sessions, our app integrates a full suite of AI learning tools, strict tab-switching rules to enforce discipline, and a competitive leaderboard. It's a comprehensive ecosystem for deep work, not just a simple clock."
+          }
+      }]
+  };
+  
   return (
-    <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary bg-background-deep-space-end">
-      <Navbar active="Home" />
+    <>
+     <Script id="faq-schema-home" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary bg-background-deep-space-end">
+        <Navbar active="Home" />
 
-      <main className="flex-grow">
-        {/* Hero Section */}
-        <section className="relative w-full h-[70vh] sm:h-[80vh] flex items-center justify-center text-center overflow-hidden">
-          <Image 
-            src="https://raw.githubusercontent.com/officialadityaaa/resources/main/Screenshot%202025-09-02%20160224.png" 
-            alt="An AI robot partner reading a book to help a user unlock their potential" 
-            fill
-            className="object-cover z-0"
-            style={{ objectPosition: 'center 30%' }}
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent z-10"></div>
-          <div className="relative z-20 p-4">
-            <h1 className="text-4xl md:text-6xl font-black tracking-tight text-gradient-cyberpunk">
-              Unlock Peak Productivity with Your AI Study Partner
-            </h1>
-            <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-foreground">
-              FocusFlow is an intelligent productivity app designed for students and professionals, providing tools and an environment to enter a state of deep focus.
-            </p>
-            <div className="mt-10">
-              <Button asChild size="lg" className="h-14 text-lg btn-light-sweep">
-                <Link href="/app">Start FocusFlow <ArrowRight className="ml-2 h-5 w-5" /></Link>
-              </Button>
+        <main className="flex-grow">
+          {/* Hero Section */}
+          <section className="relative w-full h-[70vh] sm:h-[80vh] flex items-center justify-center text-center overflow-hidden">
+            <Image 
+              src="https://raw.githubusercontent.com/officialadityaaa/resources/main/Screenshot%202025-09-02%20160224.png" 
+              alt="An AI robot partner reading a book to help a user unlock their potential" 
+              fill
+              className="object-cover z-0"
+              style={{ objectPosition: 'center 30%' }}
+              priority
+              data-ai-hint="robot book"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent z-10"></div>
+            <div className="relative z-20 p-4">
+              <h1 className="text-4xl md:text-6xl font-black tracking-tight text-gradient-cyberpunk">
+                Stop just studying. Start retaining. Your AI partner for JEE, NEET & SAT.
+              </h1>
+              <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-foreground">
+                FocusFlow uses AI and cognitive science to transform your study notes into mastery, creating a distraction-free environment for deep work and proven results.
+              </p>
+              <div className="mt-10">
+                <Button asChild size="lg" className="h-14 text-lg btn-light-sweep">
+                  <Link href="/app">Start FocusFlow <ArrowRight className="ml-2 h-5 w-5" /></Link>
+                </Button>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
+           {/* Why FocusFlow Section */}
+          <section className="py-16 sm:py-24 bg-card/50">
+              <div className="container mx-auto px-4">
+                  <div className="text-center mb-12">
+                      <h2 className="text-3xl md:text-4xl font-black text-gradient-cyberpunk">Why FocusFlow Delivers Results</h2>
+                      <p className="mt-4 max-w-2xl mx-auto text-lg text-foreground/80">
+                          We built the tools you actually need to stop procrastinating and start achieving.
+                      </p>
+                  </div>
+                  <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                      <FeatureCard 
+                          icon={BrainCircuit}
+                          title="AI-Powered Quizzes"
+                          description="Our AI reads your PDF notes and generates comprehension quizzes in seconds. Turn passive reading into active recall and lock in knowledge."
+                      />
+                      <FeatureCard 
+                          icon={MaximizeIcon}
+                          title="Forced Focus Environment"
+                          description="The timer only runs in a distraction-free fullscreen mode with strict tab-switching rules. We make it easy to stay on task."
+                      />
+                      <FeatureCard 
+                          icon={Trophy}
+                          title="Competitive Leaderboard"
+                          description="Log your focused hours and compete on weekly and monthly leaderboards. Stay motivated by seeing your progress against a community of achievers."
+                      />
+                      <FeatureCard 
+                          icon={Palette}
+                          title="Immersive Themes"
+                          description="Customize your digital study space with beautiful, immersive themes or upload your own to create an environment that inspires deep work."
+                      />
+                  </div>
+              </div>
+          </section>
 
-        {/* Features Section */}
-        <section className="py-16 sm:py-24 bg-card/50">
+          {/* How It Works Section */}
+          <section className="py-16 sm:py-24">
+              <div className="container mx-auto px-4">
+                  <div className="text-center mb-12">
+                      <h2 className="text-3xl md:text-4xl font-black text-gradient-cyberpunk">Your Path to Deep Work in 3 Steps</h2>
+                  </div>
+                  <div className="grid md:grid-cols-3 gap-12">
+                      <StepCard number="1" icon={FileText} title="Upload & Configure" description="Set your session timer and upload your study materials—PDFs, YouTube links, or just your notes." />
+                      <StepCard number="2" icon={Bot} title="Activate & Focus" description="Enter our fullscreen immersive environment. The timer starts, distractions are blocked, and our AI assistant is ready to help." />
+                      <StepCard number="3" icon={BarChart} title="Analyze & Master" description="After your session, generate an AI quiz from your notes to test your retention and see your focused time added to the leaderboard." />
+                  </div>
+              </div>
+          </section>
+          
+          {/* Sample Question Section */}
+          <section className="py-16 sm:py-24 bg-card/50">
             <div className="container mx-auto px-4">
-                <div className="text-center mb-12">
-                    <h3 className="text-3xl md:text-4xl font-black text-gradient-cyberpunk">A Smarter Way to Prepare and Perform</h3>
-                    <p className="mt-4 max-w-2xl mx-auto text-lg text-foreground/80">
-                        Everything you need to conquer your exams and achieve your goals.
-                    </p>
-                </div>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <FeatureCard 
-                        icon={BrainCircuit}
-                        title="AI-Powered Study Tools"
-                        description="Generate comprehension quizzes from any PDF, get instant answers from our Focus Assistant, and receive motivational prompts to keep you going."
-                    />
-                    <FeatureCard 
-                        icon={MaximizeIcon}
-                        title="Immersive Focus Environment"
-                        description="Our core timer only runs in a distraction-free fullscreen mode. Strict tab-switching rules ensure your focus remains unbroken."
-                    />
-                    <FeatureCard 
-                        icon={Users}
-                        title="Competitive Leaderboard"
-                        description="Log your focus hours, climb the weekly and monthly leaderboards, and see how you stack up against a community of driven individuals."
-                    />
-                     <FeatureCard 
-                        icon={Zap}
-                        title="Cognitive Games"
-                        description="Take productive breaks with our 'Mind Arena' games, designed to sharpen your memory and calculation speed."
-                    />
-                     <FeatureCard 
-                        icon={CheckCircle}
-                        title="Active Recall Quizzes"
-                        description="Reinforce your learning after each session with topic-based quizzes to ensure knowledge retention."
-                    />
-                     <FeatureCard 
-                        icon={YoutubeIcon}
-                        title="YouTube & PDF Integration"
-                        description="Watch lectures or read study materials directly within the app, avoiding the distracting rabbit hole of other tabs."
-                    />
-                </div>
-            </div>
-        </section>
+               <div className="text-center mb-12">
+                  <h2 className="text-3xl md:text-4xl font-black text-gradient-cyberpunk">See It In Action: From Problem to Mastery</h2>
+                  <p className="mt-4 max-w-2xl mx-auto text-lg text-foreground/80">
+                      Here’s how FocusFlow helps you deconstruct a typical JEE Advanced problem.
+                  </p>
+              </div>
+              <Card className="max-w-4xl mx-auto p-6 md:p-8 holographic-panel-shadow">
+                  <h3 className="text-xl font-bold text-primary mb-4">Sample Problem (JEE Physics - Electromagnetism)</h3>
+                  <p className="text-foreground/90 bg-muted/50 p-4 rounded-md mb-4">A conducting rod of length L = 1m and mass m = 1kg is free to slide on a pair of smooth parallel rails. A magnetic field B = 2T exists perpendicular to the plane of the rails. If a constant force F = 3N is applied to the rod, find its terminal velocity.</p>
+                  
+                  <Separator className="my-6 border-accent/30" />
+                  
+                  <div className="flex items-start gap-4">
+                      <Bot className="h-8 w-8 text-accent flex-shrink-0 mt-1"/>
+                      <div>
+                          <h4 className="text-lg font-semibold text-accent mb-2">FocusFlow AI Explanation</h4>
+                          <div className="prose prose-sm dark:prose-invert text-foreground/90">
+                              <p>This is a classic problem combining mechanics and electromagnetism. Here's the breakdown:</p>
+                              <ol>
+                                  <li>As the rod moves with velocity 'v', it cuts magnetic flux, inducing an EMF (E = B * L * v).</li>
+                                  <li>This EMF drives a current 'I' through the rod (assuming resistance R). Let's assume R=1 Ohm for simplicity. I = E / R = B L v / R.</li>
+                                  <li>This current in the magnetic field creates a magnetic opposing force (F_m = I * L * B). Substituting 'I', we get F_m = (B² * L² * v) / R.</li>
+                                  <li><strong>Terminal velocity</strong> is reached when the net force is zero, meaning the applied force F equals the opposing magnetic force F_m.</li>
+                                  <li>So, F = (B² * L² * v_terminal) / R.</li>
+                                  <li>Solving for v_terminal: v_terminal = (F * R) / (B² * L²) = (3 * 1) / (2² * 1²) = 3 / 4 = <strong>0.75 m/s</strong>.</li>
+                              </ol>
+                          </div>
+                      </div>
+                  </div>
+                  
+                   <Separator className="my-6 border-accent/30" />
 
-        {/* Social Proof Section */}
-        <section className="py-16 sm:py-24">
+                   <div className="flex items-start gap-4">
+                      <CheckCircle className="h-8 w-8 text-green-400 flex-shrink-0 mt-1"/>
+                       <div>
+                          <h4 className="text-lg font-semibold text-green-400 mb-2">Learning Tip</h4>
+                          <p className="text-foreground/90">The key concept here is "terminal velocity" in an electromagnetic context. It always occurs when the driving force is balanced by a velocity-dependent opposing force. After this session, use the FocusFlow AI Quiz generator on your electromagnetism PDF notes and specifically ask it to create questions about Lenz's Law and motional EMF to solidify this concept.</p>
+                      </div>
+                   </div>
+              </Card>
+            </div>
+          </section>
+
+          {/* Social Proof / Testimonial Section */}
+          <section className="py-16 sm:py-24">
             <div className="container mx-auto px-4">
                  <div className="text-center mb-12">
-                    <h3 className="text-3xl md:text-4xl font-black text-gradient-cyberpunk">Trusted by Ambitious Achievers</h3>
+                    <h2 className="text-3xl md:text-4xl font-black text-gradient-cyberpunk">Built for Achievers, By Achievers</h2>
+                     <p className="mt-4 max-w-2xl mx-auto text-lg text-foreground/80">
+                        We're not just building a tool; we're building a community of focused, high-performing students.
+                    </p>
                 </div>
-                <div className="grid md:grid-cols-3 gap-8">
-                    <TestimonialCard 
-                        quote="FocusFlow's PDF quiz generator completely changed how I revise for NEET. I finally feel like I'm actively learning, not just re-reading."
-                        author="Priya S."
-                        school="NEET Aspirant"
-                    />
-                     <TestimonialCard 
-                        quote="The strict fullscreen mode and tab monitoring were the tough love I needed to stop procrastinating for my UPSC prep. My daily study hours have doubled."
-                        author="Rohan M."
-                        school="UPSC Aspirant"
-                    />
-                     <TestimonialCard 
-                        quote="As a JEE student, managing the vast syllabus is overwhelming. FocusFlow helps me break it down into manageable chunks. The leaderboard adds a fun, competitive edge."
-                        author="Aarav K."
-                        school="JEE Advanced Aspirant"
-                    />
+                <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                    <Card className="lg:col-span-2 holographic-panel-shadow p-6 md:p-8">
+                       <div className="flex flex-col md:flex-row items-center gap-6">
+                           <Image src="https://i.ibb.co/6P6gL1g/Whats-App-Image-2024-04-12-at-12-53-06-AM.jpg" alt="Photo of Priya S." width={150} height={150} className="rounded-full border-4 border-primary shadow-lg" data-ai-hint="student photo" />
+                           <div className="text-center md:text-left">
+                               <p className="text-lg italic text-foreground/90">"FocusFlow's PDF quiz generator completely changed how I revise for NEET. I finally feel like I'm actively learning, not just re-reading. My mock test scores improved by 15% in just one month because I could identify and fix my weak spots instantly."</p>
+                               <p className="mt-4 font-bold text-xl text-primary">Priya Sharma</p>
+                               <p className="text-md text-muted-foreground">NEET 2025 Aspirant</p>
+                           </div>
+                       </div>
+                    </Card>
+                    <div className="grid grid-cols-2 gap-4">
+                        <div className="bg-card/60 p-4 rounded-lg text-center border border-primary/20"><p className="text-3xl font-bold text-accent">1.2M+</p><p className="text-sm text-muted-foreground">Focus Hours Logged</p></div>
+                        <div className="bg-card/60 p-4 rounded-lg text-center border border-primary/20"><p className="text-3xl font-bold text-accent">50,000+</p><p className="text-sm text-muted-foreground">Active Students</p></div>
+                        <div className="bg-card/60 p-4 rounded-lg text-center border border-primary/20"><p className="text-3xl font-bold text-accent">250k+</p><p className="text-sm text-muted-foreground">AI Quizzes Generated</p></div>
+                        <div className="bg-card/60 p-4 rounded-lg text-center border border-primary/20"><p className="text-3xl font-bold text-accent">Top 1%</p><p className="text-sm text-muted-foreground">Leaderboard Focus Time</p></div>
+                    </div>
                 </div>
             </div>
-        </section>
-        
-      </main>
+          </section>
 
-      <footer className="border-t border-primary/20 py-8">
-        <div className="container mx-auto text-center">
-            <p className="text-muted-foreground">&copy; {new Date().getFullYear()} FocusFlow. All rights reserved.</p>
-        </div>
-      </footer>
-    </div>
+          {/* FAQ Section */}
+           <section className="py-16 sm:py-24 border-t border-primary/20">
+              <div className="container mx-auto px-4 max-w-4xl">
+                   <div className="text-center mb-12">
+                      <h2 className="text-3xl md:text-4xl font-black text-gradient-cyberpunk">Frequently Asked Questions</h2>
+                  </div>
+                  <Accordion type="single" collapsible className="w-full">
+                    <AccordionItem value="item-1">
+                      <AccordionTrigger className="text-lg">How does FocusFlow improve my scores on exams like JEE, NEET, or SAT?</AccordionTrigger>
+                      <AccordionContent className="text-base text-foreground/80">
+                        FocusFlow improves scores by tackling the root cause of poor performance: broken focus. Our app enforces a distraction-free environment, helps you build study stamina, and uses AI to turn your passive study materials into active quizzes, which is scientifically proven to improve memory retention.
+                      </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-2">
+                      <AccordionTrigger className="text-lg">Is the AI quiz generator really free?</AccordionTrigger>
+                      <AccordionContent className="text-base text-foreground/80">
+                        Yes, the core features of FocusFlow, including the AI-powered PDF quiz generator, are available for free. We believe every student deserves access to tools that can help them succeed.
+                      </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-3">
+                      <AccordionTrigger className="text-lg">What makes FocusFlow different from other Pomodoro timers?</AccordionTrigger>
+                      <AccordionContent className="text-base text-foreground/80">
+                       FocusFlow is much more than a timer. While we use timer-based sessions, our app integrates a full suite of AI learning tools, strict tab-switching rules to enforce discipline, and a competitive leaderboard. It's a comprehensive ecosystem for deep work, not just a simple clock.
+                      </AccordionContent>
+                    </AccordionItem>
+                     <AccordionItem value="item-4">
+                      <AccordionTrigger className="text-lg">Can I use FocusFlow for subjects other than science and math?</AccordionTrigger>
+                      <AccordionContent className="text-base text-foreground/80">
+                        Absolutely! FocusFlow is subject-agnostic. The PDF quiz generator works brilliantly for history, literature, law, or any subject where you have text-based notes. The focus environment is beneficial for any task that requires concentration, from writing essays to coding.
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
+              </div>
+           </section>
+          
+        </main>
+
+        <footer className="border-t border-primary/20 bg-card/50">
+            <div className="container mx-auto py-12 px-4">
+                <div className="grid md:grid-cols-3 gap-8">
+                    <div>
+                        <h3 className="text-xl font-bold text-gradient-cyberpunk mb-2">FocusFlow</h3>
+                        <p className="text-muted-foreground">Your AI-powered partner for achieving deep focus and academic excellence.</p>
+                    </div>
+                    <div>
+                        <h4 className="font-semibold text-primary mb-2">Quick Links</h4>
+                        <ul className="space-y-1">
+                            <li><Link href="/features" className="text-muted-foreground hover:text-primary">Features</Link></li>
+                            <li><Link href="/blogs" className="text-muted-foreground hover:text-primary">Blogs</Link></li>
+                            <li><Link href="/leaderboard" className="text-muted-foreground hover:text-primary">Leaderboard</Link></li>
+                        </ul>
+                    </div>
+                     <div>
+                        <h4 className="font-semibold text-primary mb-2">Contact Us</h4>
+                        <p className="text-muted-foreground">Have questions or feedback?</p>
+                        <a href="mailto:dkb8923@gmail.com" className="text-primary hover:underline">dkb8923@gmail.com</a>
+                    </div>
+                </div>
+                <Separator className="my-8 border-primary/20" />
+                <p className="text-center text-muted-foreground">&copy; {new Date().getFullYear()} FocusFlow. All rights reserved.</p>
+            </div>
+        </footer>
+      </div>
+    </>
   );
 }

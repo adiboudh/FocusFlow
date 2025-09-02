@@ -4,7 +4,7 @@
 @tailwind utilities;
 
 @layer base {
-  /* Default Theme (Night Theme - All Black Background) */
+  /* Default Theme (All Black Background) */
   html, html.theme-default {
     --background-deep-space-start: 0 0% 0%; /* Black */
     --background-deep-space-end: 0 0% 2%;   /* Very dark grey, almost black */

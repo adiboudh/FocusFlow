@@ -91,8 +91,9 @@ export function SessionConfiguration({
           </p>
         </div>
         
-        {/* Add ThemeSelector here */}
-        <ThemeSelector />
+        <div className="sm:hidden">
+          <ThemeSelector />
+        </div>
         
       </CardContent>
     </Card>
