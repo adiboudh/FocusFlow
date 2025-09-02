@@ -105,7 +105,7 @@ export default function LandingPage() {
           {/* Hero Section */}
           <section className="relative w-full h-[70vh] sm:h-[80vh] flex items-center justify-center text-center overflow-hidden">
             <Image 
-              src="https://scx2.b-cdn.net/gfx/news/hires/2024/robots.jpg" 
+              src="https://raw.githubusercontent.com/officialadityaaa/resources/main/Screenshot%202025-09-02%20160224.png" 
               alt="An AI robot partner reading a book to help a user unlock their potential" 
               fill
               className="object-cover z-0"
@@ -130,7 +130,7 @@ export default function LandingPage() {
           </section>
 
           <section className="py-12 bg-background text-center">
-            <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/a7ffd099d9d4b00c44e41ad3df1d70562f9dba90/file%20(2).svg" alt="Works on all platforms" width={280} height={70} className="mx-auto" />
+            <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/a7ffd099d9d4b00c44e41ad3df1d70562f9dba90/file%20(2).svg" alt="Works on all platforms" width={392} height={98} className="mx-auto" />
           </section>
 
            {/* Why FocusFlow Section */}
