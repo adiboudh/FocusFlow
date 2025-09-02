@@ -1,12 +1,8 @@
 
 'use client';
 
-import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent';
-import { useIsMobile } from '@/hooks/use-mobile';
-import Link from 'next/link';
-import { cn } from '@/lib/utils';
+import React from 'react';
+import Navbar from '@/components/layout/Navbar'; 
 import { 
     InfoIcon, MaximizeIcon, MonitorPlayIcon, SparklesIcon, BotIcon, FileTextIcon, VideoIcon, 
     ImageIcon, ListChecksIcon, BrainCircuitIcon, ClockIcon, TrophyIcon, ViewIcon, Gamepad2Icon 
@@ -99,48 +95,32 @@ const features: FeatureItemProps[] = [
 ];
 
 export default function FeaturesClient() {
-  const isMobile = useIsMobile();
-  const stickyHeaderClass = "sticky z-[51] backdrop-blur-sm bg-background-deep-space-end/50";
-
   return (
     <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary">
-      <Card className="flex-grow flex flex-col holographic-panel-shadow bg-card/80 backdrop-blur-xl">
-        <CardHeader 
-          className={cn(
-            "flex flex-row justify-between items-center p-3 border-b border-primary/20 flex-shrink-0",
-            !isMobile && `${stickyHeaderClass} top-0`
-          )}
-        >
-          <CardTitle asChild className="text-2xl sm:text-3xl font-black tracking-wider text-gradient-cyberpunk">
-            <Link href="/">FocusFlow</Link>
-          </CardTitle>
-          <AppHeaderContent isMobile={isMobile} />
-        </CardHeader>
-        
-        <CardContent className="p-4 sm:p-6 flex-grow overflow-y-auto">
-          <div className="mb-8 text-center max-w-4xl mx-auto">
-            <h2 className="text-4xl font-black tracking-wider text-gradient-cyberpunk flex items-center justify-center">
-                <InfoIcon className="mr-3 h-10 w-10" />
-                FocusFlow Feature Deep Dive
-            </h2>
-            <p className="text-foreground/80 pt-2 text-lg">
-              This is your command center for peak performance. Discover how each tool is meticulously designed to enhance your productivity, minimize distractions, and maximize your learning potential.
-            </p>
-          </div>
-          <div className="max-w-4xl mx-auto">
-            <ul className="divide-y divide-border">
-              {features.map((feature) => (
-                <FeatureItem
-                  key={feature.title}
-                  icon={feature.icon}
-                  title={feature.title}
-                  description={feature.description}
-                />
-              ))}
-            </ul>
-          </div>
-        </CardContent>
-      </Card>
+      <Navbar />
+      <div className="flex-grow container mx-auto px-4 py-8">
+        <div className="mb-8 text-center max-w-4xl mx-auto">
+          <h1 className="text-4xl font-black tracking-wider text-gradient-cyberpunk flex items-center justify-center">
+              <InfoIcon className="mr-3 h-10 w-10" />
+              FocusFlow Feature Deep Dive
+          </h1>
+          <p className="text-foreground/80 pt-2 text-lg">
+            This is your command center for peak performance. Discover how each tool is meticulously designed to enhance your productivity, minimize distractions, and maximize your learning potential.
+          </p>
+        </div>
+        <div className="max-w-4xl mx-auto">
+          <ul className="divide-y divide-border">
+            {features.map((feature) => (
+              <FeatureItem
+                key={feature.title}
+                icon={feature.icon}
+                title={feature.title}
+                description={feature.description}
+              />
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,15 +1,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent';
-import { useIsMobile } from '@/hooks/use-mobile';
+import Navbar from '@/components/layout/Navbar'; 
 import { useAuth } from '@/contexts/AuthContext';
 import { getLeaderboard } from '@/app/actions/leaderboardActions';
 import { type LeaderboardEntry } from '@/lib/firebase/firestore';
 import { Loader2, Trophy, Crown } from 'lucide-react';
-import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Progress } from '@/components/ui/progress';
@@ -21,7 +19,6 @@ interface LeaderboardClientProps {
 }
 
 export default function LeaderboardClient({ initialWeeklyData, initialMonthlyData }: LeaderboardClientProps) {
-  const isMobile = useIsMobile();
   const { user } = useAuth();
   const [weeklyData, setWeeklyData] = useState(initialWeeklyData);
   const [monthlyData, setMonthlyData] = useState(initialMonthlyData);
@@ -45,7 +42,6 @@ export default function LeaderboardClient({ initialWeeklyData, initialMonthlyDat
   };
 
   useEffect(() => {
-    // Optionally, you can set up polling to refresh data periodically
     const interval = setInterval(() => {
       fetchData(activeTab);
     }, 60000); // Refresh every minute
@@ -92,39 +88,31 @@ export default function LeaderboardClient({ initialWeeklyData, initialMonthlyDat
 
   return (
     <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary">
-      <Card className="flex-grow flex flex-col holographic-panel-shadow bg-card/80 backdrop-blur-xl">
-        <CardHeader className={cn("flex flex-row justify-between items-center p-3 border-b border-primary/20 flex-shrink-0 sticky top-0 z-[51] backdrop-blur-sm bg-background-deep-space-end/50")}>
-          <CardTitle asChild className="text-2xl sm:text-3xl font-black tracking-wider text-gradient-cyberpunk">
-            <Link href="/">FocusFlow</Link>
-          </CardTitle>
-          <AppHeaderContent isMobile={isMobile} />
-        </CardHeader>
+      <Navbar active="Leaderboard" />
+      <main className="flex-grow container mx-auto px-4 py-8">
+        <div className="text-center mb-6">
+          <h1 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center justify-center">
+            <Trophy className="mr-3 h-8 w-8" />
+            Focus Leaderboard
+          </h1>
+          <p className="text-foreground/80 pt-1 text-sm sm:text-base">
+            See who's achieving the deepest focus this week and month.
+          </p>
+        </div>
 
-        <CardContent className="p-4 sm:p-6 flex-grow overflow-y-auto">
-          <div className="text-center mb-6">
-            <h2 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center justify-center">
-              <Trophy className="mr-3 h-8 w-8" />
-              Focus Leaderboard
-            </h2>
-            <p className="text-foreground/80 pt-1 text-sm sm:text-base">
-              See who's achieving the deepest focus this week and month.
-            </p>
-          </div>
-
-          <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as 'weekly' | 'monthly')} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 max-w-sm mx-auto">
-              <TabsTrigger value="weekly">Weekly</TabsTrigger>
-              <TabsTrigger value="monthly">Monthly</TabsTrigger>
-            </TabsList>
-            <TabsContent value="weekly" className="mt-6">
-              <LeaderboardTable data={weeklyData} />
-            </TabsContent>
-            <TabsContent value="monthly" className="mt-6">
-              <LeaderboardTable data={monthlyData} />
-            </TabsContent>
-          </Tabs>
-        </CardContent>
-      </Card>
+        <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as 'weekly' | 'monthly')} className="w-full">
+          <TabsList className="grid w-full grid-cols-2 max-w-sm mx-auto">
+            <TabsTrigger value="weekly">Weekly</TabsTrigger>
+            <TabsTrigger value="monthly">Monthly</TabsTrigger>
+          </TabsList>
+          <TabsContent value="weekly" className="mt-6">
+            <LeaderboardTable data={weeklyData} />
+          </TabsContent>
+          <TabsContent value="monthly" className="mt-6">
+            <LeaderboardTable data={monthlyData} />
+          </TabsContent>
+        </Tabs>
+      </main>
     </div>
   );
 }
