@@ -1,1 +1,10 @@
 ENTIRE new content of the file here.
+```
+- **IMPORTANT**: If you are only updating the context files, you must still provide the full XML structure, including the CDATA block with the complete new content for each file. Do not omit any part of the structure.
+- When generating both code changes and context file updates in the same response, include `<change>` blocks for both the code files and the context files within a single `<changes>` block.
+- You are responsible for identifying when a context update is necessary based on the conversation. Proactively suggest updates after significant progress.
+
+## General Principles
+- **Be Proactive**: Don't wait to be asked. After a feature is complete or a major change is made, confirm with the user and suggest updating the context files. For example: "Now that the leaderboard is complete, I will update the project history and progress files to reflect this."
+- **Be Accurate**: The value of this system depends on the accuracy of the information. Ensure your summaries correctly reflect the decisions made and the code implemented.
+- **Be Consistent**: Follow these instructions every time to ensure the context files remain reliable and useful.
