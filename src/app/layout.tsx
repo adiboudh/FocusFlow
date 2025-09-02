@@ -142,7 +142,7 @@ export default function RootLayout({
         <link rel="alternate" hrefLang="en-US" href={siteUrl} />
         <link rel="alternate" hrefLang="en-GB" href={siteUrl} />
       </head>
-      <body className={`${robotoSlab.variable} antialiased`}>
+      <body className={`${robotoSlab.variable} antialiased`} suppressHydrationWarning={true}>
         <ThemeProvider>
           <AuthProvider>
             {children}
