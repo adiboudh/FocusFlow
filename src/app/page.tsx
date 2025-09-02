@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -67,7 +68,7 @@ export default function LandingPage() {
         {/* Hero Section */}
         <section className="relative w-full h-[70vh] sm:h-[80vh] flex items-center justify-center text-center overflow-hidden">
           <Image 
-            src="https://i.ibb.co/bJC2kST/futuristic-robot-reading-a-book.png" 
+            src="https://raw.githubusercontent.com/officialadityaaa/resources/main/Screenshot%202025-09-02%20160224.png" 
             alt="An AI robot partner reading a book to help a user unlock their potential" 
             fill
             className="object-cover z-0"
