@@ -85,7 +85,7 @@ export default function LandingPage() {
             </p>
             <div className="mt-10">
                 <Button asChild size="lg" className="h-14 text-lg btn-light-sweep">
-                    <Link href="/app">Launch FocusFlow Free <ArrowRight className="ml-2 h-5 w-5" /></Link>
+                    <Link href="/app">Start FocusFlow <ArrowRight className="ml-2 h-5 w-5" /></Link>
                 </Button>
             </div>
             <div className="mt-12 max-w-4xl mx-auto">
