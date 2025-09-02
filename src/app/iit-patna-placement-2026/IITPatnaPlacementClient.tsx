@@ -9,6 +9,7 @@ import Navbar from '@/components/layout/Navbar';
 import { cn } from '@/lib/utils';
 import { Building, TrendingUp, Briefcase, Award, CheckCircle, ExternalLink } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts';
+import Footer from '@/components/layout/Footer';
 
 interface IITPatnaPlacementClientProps {
   placementData: PlacementData[];
@@ -191,6 +192,7 @@ export default function IITPatnaPlacementClient({ placementData, stats, chartDat
           </section>
 
       </main>
+      <Footer />
     </div>
   );
 }

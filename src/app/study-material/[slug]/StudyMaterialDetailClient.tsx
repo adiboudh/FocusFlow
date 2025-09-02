@@ -14,6 +14,7 @@ import Link from 'next/link';
 import type React from 'react';
 import type { StudyMaterial } from '@/lib/studyMaterialsData'; 
 import { studyMaterialIconMap } from '@/lib/studyMaterialsData';
+import Footer from '@/components/layout/Footer';
 
 interface StudyMaterialDetailClientProps {
   material: StudyMaterial;
@@ -93,6 +94,7 @@ export default function StudyMaterialDetailClient({ material }: StudyMaterialDet
           </AccordionItem>
         </Accordion>
       </main>
+      <Footer />
     </div>
   );
 }

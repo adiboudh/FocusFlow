@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -11,6 +12,7 @@ import { Loader2, Trophy, Crown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Progress } from '@/components/ui/progress';
+import Footer from '@/components/layout/Footer';
 
 
 interface LeaderboardClientProps {
@@ -113,6 +115,7 @@ export default function LeaderboardClient({ initialWeeklyData, initialMonthlyDat
           </TabsContent>
         </Tabs>
       </main>
+      <Footer />
     </div>
   );
 }

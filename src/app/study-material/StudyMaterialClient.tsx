@@ -7,6 +7,7 @@ import { ArrowLeft, LibraryIcon } from 'lucide-react';
 import Link from 'next/link';
 import type React from 'react';
 import { studyMaterials, studyMaterialIconMap } from '@/lib/studyMaterialsData';
+import Footer from '@/components/layout/Footer';
 
 export default function StudyMaterialClient() {
   return (
@@ -62,6 +63,7 @@ export default function StudyMaterialClient() {
           })}
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

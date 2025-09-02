@@ -7,6 +7,7 @@ import {
     InfoIcon, MaximizeIcon, MonitorPlayIcon, SparklesIcon, BotIcon, FileTextIcon, VideoIcon, 
     ImageIcon, ListChecksIcon, BrainCircuitIcon, ClockIcon, TrophyIcon, ViewIcon, Gamepad2Icon 
 } from 'lucide-react';
+import Footer from '@/components/layout/Footer';
 
 interface FeatureItemProps {
   icon: React.ElementType;
@@ -98,29 +99,32 @@ export default function FeaturesClient() {
   return (
     <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary">
       <Navbar />
-      <div className="flex-grow container mx-auto px-4 py-8">
-        <div className="mb-8 text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl font-black tracking-wider text-gradient-cyberpunk flex items-center justify-center">
-              <InfoIcon className="mr-3 h-10 w-10" />
-              FocusFlow Feature Deep Dive
-          </h1>
-          <p className="text-foreground/80 pt-2 text-lg">
-            This is your command center for peak performance. Discover how each tool is meticulously designed to enhance your productivity, minimize distractions, and maximize your learning potential.
-          </p>
+      <main className="flex-grow">
+        <div className="container mx-auto px-4 py-8">
+          <div className="mb-8 text-center max-w-4xl mx-auto">
+            <h1 className="text-4xl font-black tracking-wider text-gradient-cyberpunk flex items-center justify-center">
+                <InfoIcon className="mr-3 h-10 w-10" />
+                FocusFlow Feature Deep Dive
+            </h1>
+            <p className="text-foreground/80 pt-2 text-lg">
+              This is your command center for peak performance. Discover how each tool is meticulously designed to enhance your productivity, minimize distractions, and maximize your learning potential.
+            </p>
+          </div>
+          <div className="max-w-4xl mx-auto">
+            <ul className="divide-y divide-border">
+              {features.map((feature) => (
+                <FeatureItem
+                  key={feature.title}
+                  icon={feature.icon}
+                  title={feature.title}
+                  description={feature.description}
+                />
+              ))}
+            </ul>
+          </div>
         </div>
-        <div className="max-w-4xl mx-auto">
-          <ul className="divide-y divide-border">
-            {features.map((feature) => (
-              <FeatureItem
-                key={feature.title}
-                icon={feature.icon}
-                title={feature.title}
-                description={feature.description}
-              />
-            ))}
-          </ul>
-        </div>
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 }
