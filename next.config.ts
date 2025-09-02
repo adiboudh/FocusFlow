@@ -34,6 +34,12 @@ const nextConfig: NextConfig = {
         hostname: 'raw.githubusercontent.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'scx2.b-cdn.net',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
