@@ -224,22 +224,6 @@
     text-shadow: 0 0 15px hsla(var(--primary), 0.5); /* Subtle matching glow */
   }
   
-  /* New gradient for hero text that works on light/dark themes */
-  .text-gradient-hero {
-    background: linear-gradient(45deg, hsl(var(--accent)), hsl(var(--primary)));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    text-fill-color: transparent;
-  }
-  html.theme-day .text-gradient-hero {
-     background: linear-gradient(45deg, hsl(210 100% 40%), hsl(30 100% 50%));
-     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    text-fill-color: transparent;
-  }
-
 
   /* Scanning light effect for Timer Display */
   .timer-scan-effect::after {
