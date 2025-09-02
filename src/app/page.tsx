@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { ArrowRight, BrainCircuit, CheckCircle, MaximizeIcon, Bot, FileText, BarChart, Trophy, Palette } from 'lucide-react';
+import { ArrowRight, BrainCircuit, MaximizeIcon, Bot, FileText, BarChart, Trophy, Palette, Youtube, CheckSquare, Gamepad2, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
 import Navbar from '@/components/layout/Navbar'; 
@@ -129,8 +129,8 @@ export default function LandingPage() {
             </div>
           </section>
 
-          <section className="py-8 bg-background text-center">
-            <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/58f6ee532acd89c80912ec648119801d6f14320b/file%20(1).svg" alt="Works on all platforms" width={200} height={50} className="mx-auto" />
+          <section className="py-12 bg-background text-center">
+            <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/a7ffd099d9d4b00c44e41ad3df1d70562f9dba90/file%20(2).svg" alt="Works on all platforms" width={280} height={70} className="mx-auto" />
           </section>
 
            {/* Why FocusFlow Section */}
@@ -142,26 +142,36 @@ export default function LandingPage() {
                           We built the tools you actually need to stop procrastinating and start achieving.
                       </p>
                   </div>
-                  <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                       <FeatureCard 
-                          icon={BrainCircuit}
-                          title="AI-Powered Quizzes"
-                          description="Our AI reads your PDF notes and generates comprehension quizzes in seconds. Turn passive reading into active recall and lock in knowledge."
+                          icon={Bot}
+                          title="AI-Powered Study Tools"
+                          description="Generate comprehension quizzes from any PDF, get instant answers from our Focus Assistant, and receive motivational prompts to keep you going."
                       />
                       <FeatureCard 
                           icon={MaximizeIcon}
-                          title="Forced Focus Environment"
-                          description="The timer only runs in a distraction-free fullscreen mode with strict tab-switching rules. We make it easy to stay on task."
+                          title="Immersive Focus Environment"
+                          description="Our core timer only runs in a distraction-free fullscreen mode. Strict tab-switching rules ensure your focus remains unbroken."
                       />
                       <FeatureCard 
                           icon={Trophy}
                           title="Competitive Leaderboard"
-                          description="Log your focused hours and compete on weekly and monthly leaderboards. Stay motivated by seeing your progress against a community of achievers."
+                          description="Log your focus hours, climb the weekly and monthly leaderboards, and see how you stack up against a community of driven individuals."
                       />
                       <FeatureCard 
-                          icon={Palette}
-                          title="Immersive Themes"
-                          description="Customize your digital study space with beautiful, immersive themes or upload your own to create an environment that inspires deep work."
+                          icon={Gamepad2}
+                          title="Cognitive Games"
+                          description="Take productive breaks with our 'Mind Arena' games, designed to sharpen your memory and calculation speed."
+                      />
+                       <FeatureCard 
+                          icon={CheckSquare}
+                          title="Active Recall Quizzes"
+                          description="Reinforce your learning after each session with topic-based quizzes to ensure knowledge retention."
+                      />
+                      <FeatureCard 
+                          icon={Youtube}
+                          title="YouTube & PDF Integration"
+                          description="Watch lectures or read study materials directly within the app, avoiding the distracting rabbit hole of other tabs."
                       />
                   </div>
               </div>
@@ -217,7 +227,7 @@ export default function LandingPage() {
                    <Separator className="my-6 border-accent/30" />
 
                    <div className="flex items-start gap-4">
-                      <CheckCircle className="h-8 w-8 text-green-400 flex-shrink-0 mt-1"/>
+                      <CheckSquare className="h-8 w-8 text-green-400 flex-shrink-0 mt-1"/>
                        <div>
                           <h4 className="text-lg font-semibold text-green-400 mb-2">Learning Tip</h4>
                           <p className="text-foreground/90">The key concept here is "terminal velocity" in an electromagnetic context. It always occurs when the driving force is balanced by a velocity-dependent opposing force. After this session, use the FocusFlow AI Quiz generator on your electromagnetism PDF notes and specifically ask it to create questions about Lenz's Law and motional EMF to solidify this concept.</p>
