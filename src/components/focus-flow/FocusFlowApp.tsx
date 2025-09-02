@@ -45,6 +45,7 @@ import { SessionExtensionPrompt } from '../focus/flow/SessionExtensionPrompt';
 import { Button } from '@/components/ui/button';
 import { InlineTimerEditor } from './InlineTimerEditor';
 import Navbar from '@/components/layout/Navbar';
+import { FocusAgenda } from './FocusAgenda';
 
 
 const DEFAULT_SESSION_DURATION_MINUTES = 25;
@@ -925,12 +926,15 @@ export default function FocusFlowApp(): React.JSX.Element {
 
                         <Separator className="my-4 border-primary/20" />
                         
-                        <FocusChatBox
-                            messages={chatMessages}
-                            onSendMessage={handleSendMessage}
-                            isResponding={isChatResponding}
-                            disabled={!isInFullscreen || !isTabActive || isThemeViewActive}
-                        />
+                        <div className="grid md:grid-cols-2 gap-4">
+                            <FocusAgenda key={`agenda-${resetSignal}`} />
+                            <FocusChatBox
+                                messages={chatMessages}
+                                onSendMessage={handleSendMessage}
+                                isResponding={isChatResponding}
+                                disabled={!isInFullscreen || !isTabActive || isThemeViewActive}
+                            />
+                        </div>
                         
                         <Separator className="my-4 border-primary/20" />
                         

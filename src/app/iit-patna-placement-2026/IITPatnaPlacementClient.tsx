@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import Navbar from '@/components/layout/Navbar'; 
 import { cn } from '@/lib/utils';
-import { Building, TrendingUp, Briefcase, Award, CheckCircle } from 'lucide-react';
+import { Building, TrendingUp, Briefcase, Award, CheckCircle, ExternalLink } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts';
 
 interface IITPatnaPlacementClientProps {
@@ -44,7 +44,7 @@ export default function IITPatnaPlacementClient({ placementData, stats, chartDat
               IIT Patna Placements 2026 (Live Tracker)
           </h1>
           <p className="text-foreground/80 pt-2 text-base sm:text-lg max-w-3xl mx-auto">
-            An automatically updated, live dashboard tracking the placement statistics for the B.Tech 2026 batch at the Indian Institute of Technology, Patna.
+            An automatically updated, live dashboard tracking the placement statistics for the B.Tech 2026 batch, with insights from the 2025 season.
           </p>
           <p className="text-xs text-muted-foreground mt-2">
             <strong>Last Updated:</strong> {lastModified}
@@ -144,6 +144,28 @@ export default function IITPatnaPlacementClient({ placementData, stats, chartDat
               </TableBody>
             </Table>
           </div>
+        </section>
+
+        <section id="2025-discussion" className="mt-12">
+          <h2 className="text-2xl font-bold text-primary mb-4 text-center">Context: IIT Patna Placements 2025</h2>
+          <Card className="bg-card/60">
+            <CardHeader>
+              <CardTitle>Community Insights</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-foreground/80">
+                For additional context and community discussion on the previous placement season (2024-25), a valuable thread can be found on the Btechtards subreddit. This discussion provides student perspectives and anecdotal information that complements the official data.
+              </p>
+              <a 
+                href="https://www.reddit.com/r/Btechtards/comments/1maw5b1/iit_patna_cse_placements_202425_incomplete/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="mt-4 inline-flex items-center text-primary hover:text-accent font-semibold"
+              >
+                View the Reddit Discussion <ExternalLink className="ml-2 h-4 w-4" />
+              </a>
+            </CardContent>
+          </Card>
         </section>
         
          <section id="faq" className="mt-12">

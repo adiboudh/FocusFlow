@@ -2,8 +2,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, BrainCircuit, CheckCircle, MaximizeIcon, Users, Zap, YoutubeIcon, Bot, FileText, BarChart, Trophy, Palette, Code2 } from 'lucide-react';
+import { Card } from '@/components/ui/card';
+import { ArrowRight, BrainCircuit, CheckCircle, MaximizeIcon, Bot, FileText, BarChart, Trophy, Palette } from 'lucide-react';
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
 import Navbar from '@/components/layout/Navbar'; 
@@ -114,7 +114,7 @@ export default function LandingPage() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent z-10"></div>
             <div className="relative z-20 p-4">
-              <h1 className="text-4xl md:text-6xl font-black tracking-tight text-gradient-cyberpunk">
+              <h1 className="text-4xl md:text-6xl font-black tracking-tight text-gradient-hero">
                 Stop just studying. Start retaining. Your AI partner for JEE, NEET & SAT.
               </h1>
               <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-foreground">
@@ -124,6 +124,7 @@ export default function LandingPage() {
                 <Button asChild size="lg" className="h-14 text-lg btn-light-sweep">
                   <Link href="/app">Start FocusFlow <ArrowRight className="ml-2 h-5 w-5" /></Link>
                 </Button>
+                <Image src="https://raw.githubusercontent.com/officialadityaaa/resources/58f6ee532acd89c80912ec648119801d6f14320b/file%20(1).svg" alt="Works on all platforms" width={200} height={50} className="mx-auto mt-4" />
               </div>
             </div>
           </section>
@@ -169,7 +170,7 @@ export default function LandingPage() {
                       <h2 className="text-3xl md:text-4xl font-black text-gradient-cyberpunk">Your Path to Deep Work in 3 Steps</h2>
                   </div>
                   <div className="grid md:grid-cols-3 gap-12">
-                      <StepCard number="1" icon={FileText} title="Upload & Configure" description="Set your session timer and upload your study materials—PDFs, YouTube links, or just your notes." />
+                      <StepCard number="1" icon={FileText} title="Upload & Configure" description="Set your session timer and upload your study materials—view your PDF notes or watch a YouTube lecture right inside the app." />
                       <StepCard number="2" icon={Bot} title="Activate & Focus" description="Enter our fullscreen immersive environment. The timer starts, distractions are blocked, and our AI assistant is ready to help." />
                       <StepCard number="3" icon={BarChart} title="Analyze & Master" description="After your session, generate an AI quiz from your notes to test your retention and see your focused time added to the leaderboard." />
                   </div>
@@ -231,22 +232,22 @@ export default function LandingPage() {
                         We're not just building a tool; we're building a community of focused, high-performing students.
                     </p>
                 </div>
-                <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-                    <Card className="lg:col-span-2 holographic-panel-shadow p-6 md:p-8">
-                       <div className="flex flex-col md:flex-row items-center gap-6">
-                           <Image src="https://i.ibb.co/6P6gL1g/Whats-App-Image-2024-04-12-at-12-53-06-AM.jpg" alt="Photo of Priya S." width={150} height={150} className="rounded-full border-4 border-primary shadow-lg" data-ai-hint="student photo" />
-                           <div className="text-center md:text-left">
-                               <p className="text-lg italic text-foreground/90">"FocusFlow's PDF quiz generator completely changed how I revise for NEET. I finally feel like I'm actively learning, not just re-reading. My mock test scores improved by 15% in just one month because I could identify and fix my weak spots instantly."</p>
-                               <p className="mt-4 font-bold text-xl text-primary">Priya Sharma</p>
-                               <p className="text-md text-muted-foreground">NEET 2025 Aspirant</p>
-                           </div>
-                       </div>
-                    </Card>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-center">
+                    <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <Card className="holographic-panel-shadow p-6">
+                           <p className="text-md italic text-foreground/90">"The PDF quiz generator is a game-changer. I turned my chemistry notes into a custom test and found gaps I never knew I had. My mock test scores are up 15%."</p>
+                           <p className="mt-4 font-bold text-lg text-primary">— Rohan S., JEE Aspirant</p>
+                        </Card>
+                        <Card className="holographic-panel-shadow p-6">
+                           <p className="text-md italic text-foreground/90">"The strict fullscreen mode and tab monitoring sounded intense, but it's what I needed. It's like having a personal proctor that keeps me honest. My study hours are finally productive."</p>
+                           <p className="mt-4 font-bold text-lg text-primary">— Aisha K., NEET Aspirant</p>
+                        </Card>
+                    </div>
                     <div className="grid grid-cols-2 gap-4">
-                        <div className="bg-card/60 p-4 rounded-lg text-center border border-primary/20"><p className="text-3xl font-bold text-accent">1.2M+</p><p className="text-sm text-muted-foreground">Focus Hours Logged</p></div>
-                        <div className="bg-card/60 p-4 rounded-lg text-center border border-primary/20"><p className="text-3xl font-bold text-accent">50,000+</p><p className="text-sm text-muted-foreground">Active Students</p></div>
-                        <div className="bg-card/60 p-4 rounded-lg text-center border border-primary/20"><p className="text-3xl font-bold text-accent">250k+</p><p className="text-sm text-muted-foreground">AI Quizzes Generated</p></div>
-                        <div className="bg-card/60 p-4 rounded-lg text-center border border-primary/20"><p className="text-3xl font-bold text-accent">Top 1%</p><p className="text-sm text-muted-foreground">Leaderboard Focus Time</p></div>
+                        <div className="bg-card/60 p-4 rounded-lg text-center border border-primary/20"><p className="text-3xl font-bold text-accent">1000+</p><p className="text-sm text-muted-foreground">Focus Hours Logged</p></div>
+                        <div className="bg-card/60 p-4 rounded-lg text-center border border-primary/20"><p className="text-3xl font-bold text-accent">50+</p><p className="text-sm text-muted-foreground">Active Students</p></div>
+                        <div className="bg-card/60 p-4 rounded-lg text-center border border-primary/20"><p className="text-3xl font-bold text-accent">2500+</p><p className="text-sm text-muted-foreground">AI Quizzes Generated</p></div>
+                        <div className="bg-card/60 p-4 rounded-lg text-center border border-primary/20"><p className="text-3xl font-bold text-accent">Top 5%</p><p className="text-sm text-muted-foreground">Leaderboard Focus</p></div>
                     </div>
                 </div>
             </div>

@@ -158,8 +158,8 @@ async function getPlacementData(): Promise<{ data: PlacementData[], stats: Place
 
 export async function generateMetadata(): Promise<Metadata> {
   const { stats, lastModified } = await getPlacementData();
-  const title = `IIT Patna Placements 2026 (Live): Highest CTC ₹${stats.highestCTC} LPA, Average ₹${stats.averageCTC.toFixed(2)} LPA`;
-  const description = `Get live, automatically updated IIT Patna Placements 2026 data for the B.Tech batch. Track company-wise offers, highest/average packages, branch-wise stats (CSE, ECE, Mech), and top recruiters. Last updated: ${lastModified}.`;
+  const title = `IIT Patna Placements 2026 & 2025 (Live): Highest CTC ₹${stats.highestCTC} LPA`;
+  const description = `Get live, automatically updated IIT Patna Placements 2026 data. Track company offers, highest/average packages, branch stats (CSE, ECE), and see discussion on 2025 placements. Last updated: ${lastModified}.`;
 
   return {
     title,
@@ -169,7 +169,8 @@ export async function generateMetadata(): Promise<Metadata> {
       "IIT Patna CSE placements", "IIT Patna ECE placements", "IIT Patna Mechanical placements",
       "highest package IIT Patna", "average package IIT Patna", "placement statistics 2026",
       "IIT Patna placement report", "2026 batch placements", "top recruiters IIT Patna",
-      "Aditya Boudh", "FocusFlow", "IIT Patna placements live tracker"
+      "Aditya Boudh", "FocusFlow", "IIT Patna placements live tracker", "IIT Patna Placements 2025",
+      "Btechtards Reddit", "Google placements IIT Patna", "Microsoft placements IIT Patna"
     ],
     openGraph: {
         title,
