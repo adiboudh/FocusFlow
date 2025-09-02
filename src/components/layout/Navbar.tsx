@@ -61,7 +61,7 @@ export default function Navbar() {
                   <path d="M16 8L8 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
-              <div className="leading-none hidden sm:block">
+              <div className="leading-none">
                 <span className="text-xl font-extrabold text-gradient-cyberpunk" style={{ textShadow: '0 2px 14px rgba(var(--primary),0.18)' }}>
                   FocusFlow
                 </span>
