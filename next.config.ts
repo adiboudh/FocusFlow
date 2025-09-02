@@ -35,6 +35,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'scx2.b-cdn.net',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };
