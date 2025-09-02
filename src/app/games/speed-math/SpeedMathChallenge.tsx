@@ -5,11 +5,11 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { ArrowLeft, BrainCircuitIcon, AwardIcon, TimerIcon, StarIcon, CheckIcon, XIcon, Gamepad2Icon } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import Navbar from '@/components/layout/Navbar';
 
 type GameState = 'menu' | 'playing' | 'levelComplete' | 'gameOver';
 
@@ -250,36 +250,18 @@ export default function SpeedMathChallenge() {
     }
   };
 
-  const stickyHeaderFooterClass = "sticky z-[51] backdrop-blur-sm bg-background-deep-space-end/50";
-
   return (
     <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary">
-      <Card className="flex-grow flex flex-col holographic-panel-shadow bg-card/80 backdrop-blur-xl">
-        <CardHeader
-          className={cn(
-            "flex flex-row justify-between items-center p-3 border-b border-primary/20 flex-shrink-0",
-            !isMobile && `${stickyHeaderFooterClass} top-0`
-          )}
-        >
-          <CardTitle asChild className="text-2xl sm:text-3xl font-black tracking-wider text-gradient-cyberpunk">
-            <Link href="/">FocusFlow</Link>
-          </CardTitle>
-          <AppHeaderContent isMobile={isMobile} />
-        </CardHeader>
-        
-        <CardContent className="p-4 sm:p-6 flex-grow overflow-y-auto flex flex-col items-center justify-center">
-            {gameState === 'menu' &&
-                <div className="mb-6 text-center">
-                    <h2 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center justify-center">
-                        <BrainCircuitIcon className="mr-3 h-8 w-8" />
-                        Speed Math Challenge
-                    </h2>
-                </div>
-            }
-            {renderContent()}
-        </CardContent>
-        
-      </Card>
+      <Navbar />
+      <main className="flex-grow p-4 sm:p-6 flex flex-col items-center justify-center">
+        <div className="mb-6 text-center">
+          <h2 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center justify-center">
+            <BrainCircuitIcon className="mr-3 h-8 w-8" />
+            Speed Math Challenge
+          </h2>
+        </div>
+        {renderContent()}
+      </main>
     </div>
   );
 }

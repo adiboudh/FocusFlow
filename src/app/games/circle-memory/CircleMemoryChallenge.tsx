@@ -4,11 +4,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { AppHeaderContent } from '@/components/focus-flow/AppHeaderContent';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { ZapIcon, RefreshCwIcon, PlayIcon, CheckCircle, XCircle, TrophyIcon } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import Navbar from '@/components/layout/Navbar';
 
 const LEVEL_CONFIG = [
   { sliceCount: 4, taskA_len: 4, taskB_len: 8, speed: 500 }, // Level 1
@@ -187,26 +187,12 @@ export default function CircleMemoryChallenge() {
     });
   };
 
-  const stickyHeaderFooterClass = "sticky z-[51] backdrop-blur-sm bg-background-deep-space-end/50";
-
   return (
     <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary">
-      <Card className="flex-grow flex flex-col holographic-panel-shadow bg-card/80 backdrop-blur-xl">
-        <CardHeader
-          className={cn(
-            "flex flex-row justify-between items-center p-3 border-b border-primary/20 flex-shrink-0",
-            !isMobile && `${stickyHeaderFooterClass} top-0`
-          )}
-        >
-          <CardTitle asChild className="text-2xl sm:text-3xl font-black tracking-wider text-gradient-cyberpunk">
-            <Link href="/">FocusFlow</Link>
-          </CardTitle>
-          <AppHeaderContent isMobile={isMobile} />
-        </CardHeader>
-        
-        <CardContent className="p-4 sm:p-6 flex-grow overflow-y-auto flex flex-col items-center justify-center text-center">
+      <Navbar />
+      <main className="flex-grow flex flex-col items-center justify-center p-4">
             {gameState === 'menu' &&
-                <>
+                <div className="text-center">
                     <h2 className="text-3xl font-black tracking-wider text-gradient-cyberpunk flex items-center justify-center">
                         <ZapIcon className="mr-3 h-8 w-8" />
                         Circle Memory Challenge
@@ -216,7 +202,7 @@ export default function CircleMemoryChallenge() {
                         <PlayIcon className="mr-2"/>
                         Start Game
                     </Button>
-                </>
+                </div>
             }
 
             {gameState !== 'menu' && (
@@ -242,9 +228,7 @@ export default function CircleMemoryChallenge() {
                     )}
                 </>
             )}
-
-        </CardContent>
-      </Card>
+        </main>
     </div>
   );
 }
