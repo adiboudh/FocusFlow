@@ -105,7 +105,7 @@ export default function LandingPage() {
           {/* Hero Section */}
           <section className="relative w-full h-[70vh] sm:h-[80vh] flex items-center justify-center text-center overflow-hidden">
             <Image 
-              src="https://raw.githubusercontent.com/officialadityaaa/resources/main/Screenshot%202025-09-02%20160224.png" 
+              src="https://scx2.b-cdn.net/gfx/news/hires/2024/robots.jpg" 
               alt="An AI robot partner reading a book to help a user unlock their potential" 
               fill
               className="object-cover z-0"
@@ -116,10 +116,10 @@ export default function LandingPage() {
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent z-10"></div>
             <div className="relative z-20 p-4">
               <h1 className="text-4xl md:text-6xl font-black tracking-tight text-foreground">
-                Stop just studying. Start retaining. Your AI partner for JEE, NEET & SAT.
+                Unlock Peak Productivity with Your AI Study Partner
               </h1>
               <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-foreground">
-                FocusFlow uses AI and cognitive science to transform your study notes into mastery, creating a distraction-free environment for deep work and proven results.
+                FocusFlow is an intelligent productivity app designed for students and professionals preparing for competitive exams like JEE, NEET, SAT, and UPSC. Eliminate distractions, generate quizzes from your notes, and enter a state of deep focus.
               </p>
               <div className="mt-10">
                 <Button asChild size="lg" className="h-14 text-lg btn-light-sweep">
