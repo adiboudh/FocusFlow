@@ -64,10 +64,10 @@
     --background-deep-space-end: 0 0% 92%;
     
     --background: 0 0% 96%;
-    --foreground: 0 0% 98%; /* BRIGHT WHITE TEXT */
+    --foreground: 0 0% 10%; /* DARK TEXT */
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 98%; /* BRIGHT WHITE TEXT */
+    --card-foreground: 0 0% 10%; /* DARK TEXT */
 
     --popover: 0 0% 100%; 
     --popover-foreground: 0 0% 15%;

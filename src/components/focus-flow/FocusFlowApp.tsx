@@ -41,10 +41,10 @@ import { ThemeEnvironmentView } from './ThemeEnvironmentView';
 import { QuizPromptDialog } from './QuizPromptDialog';
 import { QuizDisplay, type UserAnswer } from './QuizDisplay';
 import { NotesQuizGenerator } from './NotesQuizGenerator';
-import { AppHeaderContent } from './AppHeaderContent';
 import { SessionExtensionPrompt } from '../focus/flow/SessionExtensionPrompt';
 import { Button } from '@/components/ui/button';
 import { InlineTimerEditor } from './InlineTimerEditor';
+import Navbar from '@/components/layout/Navbar';
 
 
 const DEFAULT_SESSION_DURATION_MINUTES = 25;
@@ -770,24 +770,7 @@ export default function FocusFlowApp(): React.JSX.Element {
             />
         ) : (
           <>
-            <CardHeader
-              className={cn(
-                "flex flex-row justify-between items-center p-3 border-b border-primary/20 flex-shrink-0",
-                 (isInFullscreen && !isMobile) || showSettingsPanel ? `${stickyHeaderFooterClass} top-0` : 'sticky top-0 z-50'
-              )}
-            >
-              <CardTitle asChild className="text-2xl sm:text-3xl font-black tracking-wider text-gradient-cyberpunk">
-                <Link href="/">FocusFlow</Link>
-              </CardTitle>
-              <AppHeaderContent 
-                isMobile={isMobile}
-                toggleSettings={toggleSettings}
-                toggleAppFullscreen={toggleAppFullscreen}
-                isInFullscreen={isInFullscreen}
-                showSettingsPanel={showSettingsPanel}
-                isAppPage={true}
-              />
-            </CardHeader>
+            <Navbar />
             
             {showSettingsPanel ? (
                <CardContent className={cn("flex-grow overflow-y-auto min-h-0 p-4 md:p-6")}>
