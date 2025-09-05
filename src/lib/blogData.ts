@@ -45,12 +45,12 @@ export const iconMap = {
 };
 
 export const blogPosts: Omit<BlogPost, 'content'>[] = [
-  // Existing Posts
+  // Original Posts
   {
     id: 1,
-    slug: "/cn-zh/gaokao-pomodoro-focusflow-plan",
-    title: "高考冲刺三十天：番茄工作法与 FocusFlow 专注力提升计划",
-    description: "高考（全国普通高等学校招生考试）已经进入倒计时。此时，高效学习与专注力训练往往比刷题数量更关键。本文将结合番茄工作法与 FocusFlow 应用，为你制定一套30天冲刺计划，让分数提升看得见。",
+    slug: "gaokao-pomodoro-focusflow-plan",
+    title: "决战高考：结合番茄工作法与FocusFlow的终极冲刺计划",
+    description: "高考不仅是知识的较量，更是意志力与时间管理的极限挑战。本文结合科学的番茄工作法与FocusFlow专注力应用，为你打造一套行之有效的高考冲刺计划。",
     readTime: "12 min read",
     category: "高考冲刺",
     iconName: "Target",
@@ -59,9 +59,9 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 2,
-    slug: "/jp-ja/common-test-productivity-hacks",
-    title: "集中力を高めて大学入学共通テストを突破する7つの方法",
-    description: "共通テストまであと数か月！ポモドーロ法×FocusFlowで得点力を最大化する勉強術と生活習慣を解説します。",
+    slug: "common-test-productivity-hacks",
+    title: "集中力を最大化し、大学入学共通テストを制覇する究極のガイド",
+    description: "大学入学共通テストは精神的な持久力と集中力のマラソンです。ポモドーロ法、AI、脳科学をキーワードに、あなたの潜在能力を最大限に引き出す7つのメソッドを紹介します。",
     readTime: "10 min read",
     category: "大学入学共通テスト",
     iconName: "Brain",
@@ -70,9 +70,9 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 3,
-    slug: "/kr-ko/suneung-d100-focus-strategy",
-    title: "수능 D‑100, 집중력 극대화 전략: 포모도로와 AI 코치로 점수 올리기",
-    description: "수능 100일 전! 25분 포모도로 학습법과 FocusFlow AI 코치로 점수를 단기간에 끌어올리는 실전 가이드。",
+    slug: "suneung-d100-focus-strategy",
+    title: "수능 D-100, 집중력과 효율을 극대화하는 최종 전략: 포모도로와 AI 코칭",
+    description: "수능 100일 전, 새로운 지식보다 아는 것을 완벽하게 만드는 것이 중요합니다. 포모도로 학습법과 FocusFlow AI 코치를 결합하여 학습 효율을 극대화하는 실전 가이드.",
     readTime: "11 min read",
     category: "수능 공부",
     iconName: "Clock",
@@ -81,8 +81,8 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 4,
-    slug: "/en-in/challenges-indian-students-jee-neet-upsc",
-    title: "Navigating the Labyrinth: Challenges Faced by Indian Students in JEE, NEET, and UPSC",
+    slug: "challenges-indian-students-jee-neet-upsc",
+    title: "Navigating the Labyrinth: A Deep Dive into the Challenges of JEE, NEET, and UPSC",
     description: "An in-depth look at the unique difficulties Indian students encounter while preparing for highly competitive exams like JEE, NEET, and UPSC, and strategies to overcome them.",
     readTime: "15 min read",
     category: "Indian Competitive Exams",
@@ -92,8 +92,8 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 5,
-    slug: "/de-de/digitales-lernen-abitur",
-    title: "Digitales Lernen für das Abitur: Fokus und Effizienz",
+    slug: "digitales-lernen-abitur",
+    title: "Digitales Lernen für das Abitur: Fokus, Effizienz und Wohlbefinden im 21. Jahrhundert",
     description: "Erfahren Sie, wie Sie mit modernen Tools wie FocusFlow und Techniken wie Pomodoro die Herausforderungen des digitalen Lernens für das Abitur meistern und Ihre Konzentration schärfen.",
     readTime: "9 min read",
     category: "Abitur-Vorbereitung",
@@ -103,8 +103,8 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 6,
-    slug: "/us-en/sat-act-focus-strategies",
-    title: "Mastering the SAT & ACT: Advanced Focus & Stamina Strategies",
+    slug: "sat-act-focus-strategies",
+    title: "Mastering the SAT & ACT: The Ultimate Guide to Focus, Stamina, and Peak Performance",
     description: "A comprehensive guide to building the mental stamina and focus required for peak performance on the SAT and ACT. Learn advanced techniques for time management, concentration, and using digital tools to unlock your highest score.",
     readTime: "11 min read",
     category: "Standardized Tests",
@@ -114,8 +114,8 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 7,
-    slug: "/us-en/neuroscience-of-focus",
-    title: "The Neuroscience of Deep Focus: How to Train Your Brain",
+    slug: "neuroscience-of-focus",
+    title: "The Neuroscience of Deep Focus: How to Train Your Brain for Peak Performance",
     description: "Unlock your brain's potential by understanding the science behind deep work. Learn how to train your prefrontal cortex, manage neurotransmitters, and build systems for peak performance.",
     readTime: "14 min read",
     category: "Productivity Science",
@@ -125,7 +125,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 8,
-    slug: "/en-gb/a-level-revision-plan",
+    slug: "a-level-revision-plan",
     title: "A-Level Exam Domination: A 3-Month Strategic Revision Plan",
     description: "A comprehensive, phased 3-month revision strategy for A-Level students. Move from content consolidation to active mastery with this actionable guide.",
     readTime: "12 min read",
@@ -136,8 +136,8 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 9,
-    slug: "/us-en/advanced-time-management",
-    title: "Beyond Pomodoro: Advanced Time Management Techniques",
+    slug: "advanced-time-management",
+    title: "Beyond Pomodoro: Advanced Time Management Techniques for Ambitious Students",
     description: "Ready to level up your productivity? This guide explores advanced systems like Time Blocking, the Eisenhower Matrix, and Parkinson's Law to help you achieve ambitious goals.",
     readTime: "10 min read",
     category: "Productivity",
@@ -147,8 +147,8 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 10,
-    slug: "/us-en/managing-cognitive-load",
-    title: "Managing Cognitive Load: Learn More Without Burning Out",
+    slug: "managing-cognitive-load",
+    title: "Managing Cognitive Load: How to Learn More Effectively Without Burning Out",
     description: "Feeling overwhelmed by information? Learn about the three types of cognitive load and discover practical strategies to reduce mental strain, improve retention, and learn more effectively.",
     readTime: "11 min read",
     category: "Learning Science",
@@ -156,9 +156,261 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     keywords: ["cognitive load", "learning theory", "study smart", "burnout", "working memory", "effective learning"],
     locale: "en-US"
   },
-  // New Posts
   {
     id: 11,
+    slug: "nirf-dental-college-rankings-2025",
+    title: "NIRF Dental College Rankings 2025: Top 40 Best Dental Colleges in India",
+    description: "Explore the complete list of the top 40 dental colleges in India based on the 2025 NIRF rankings. Get insights on scores, fees, cutoffs, and how to choose the best institution for your BDS or MDS journey.",
+    readTime: "18 min read",
+    category: "NIRF Rankings",
+    iconName: "University",
+    keywords: ["nirf dental ranking 2025", "best dental colleges in india 2025", "top 40 dental colleges", "bds admissions", "neet cutoff dental"]
+  },
+  {
+    id: 12,
+    slug: "nirf-dental-2025-vs-2024-rank-changes",
+    title: "NIRF 2025 Dental vs 2024: Top Gainers and Droppers in National Rankings",
+    description: "Discover which dental colleges made the biggest leaps and which faced a drop in the NIRF 2025 rankings compared to 2024. An in-depth analysis of the reasons behind the changes.",
+    readTime: "12 min read",
+    category: "NIRF Rankings",
+    iconName: "BarChart",
+    keywords: ["nirf dental rank change 2025", "nirf dental 2025 gainers", "dental college ranking changes", "nirf analysis"]
+  },
+  {
+    id: 13,
+    slug: "iit-delhi-nirf-2025-ranking",
+    title: "IIT Delhi in NIRF 2025: Comprehensive Ranking, Scores & Remarkable Growth Across Categories",
+    description: "A detailed breakdown of IIT Delhi's performance in the NIRF 2025 rankings across Engineering, Research, and Overall categories. Analyze trends, scores, and what it means for aspirants.",
+    readTime: "13 min read",
+    category: "NIRF Rankings",
+    iconName: "Landmark",
+    keywords: ["iit delhi nirf 2025", "iit delhi nirf rank 2025", "iitd ranking", "top engineering colleges"]
+  },
+  {
+    id: 14,
+    slug: "bits-pilani-nirf-2025-ranking",
+    title: "BITS Pilani NIRF Ranking 2025 Released: Position, Scores & Insights Across All Categories",
+    description: "Explore BITS Pilani's official NIRF 2025 ranking. This guide covers its position, scores, and a comparative analysis against other top private engineering institutes in India.",
+    readTime: "11 min read",
+    category: "NIRF Rankings",
+    iconName: "University",
+    keywords: ["bits pilani nirf 2025 rank", "bits ranking 2025", "best private engineering colleges", "bitsat"]
+  },
+  {
+    id: 15,
+    slug: "ggsipu-cuet-2025-offline-application",
+    title: "CUET 2025 Admissions at GGSIPU: Offline Form, Dates, Eligibility & Step-by-Step Guide",
+    description: "A complete guide to the GGSIPU offline application process for UG & PG programs through CUET 2025. Find details on eligibility, required documents, fees, and submission steps.",
+    readTime: "10 min read",
+    category: "Admissions",
+    iconName: "FileText",
+    keywords: ["ggsipu cuet 2025 offline application", "ggsipu admissions 2025 cuet", "ipu offline form", "cuet admission process"]
+  },
+  {
+    id: 16,
+    slug: "nirf-2025-college-rankings-top-20",
+    title: "Top 20 Colleges in India: A Deep Dive into the NIRF 2025 Rankings",
+    description: "Discover the top 20 colleges in India as per the NIRF 2025 rankings. This article provides a comparison with 2024, score breakdowns, and insights into what makes these colleges the best.",
+    readTime: "12 min read",
+    category: "NIRF Rankings",
+    iconName: "University",
+    keywords: ["nirf college ranking 2025 top 20", "best colleges in india", "du college ranking", "top 20 arts and science colleges"]
+  },
+  {
+    id: 17,
+    slug: "nirf-2025-university-rankings-top-10",
+    title: "Top 10 Universities in India: An Analysis of the NIRF 2025 Rankings",
+    description: "Explore the list of the top 10 universities in India based on the NIRF 2025 rankings. An in-depth look at their scores, research performance, and what's changed since 2024.",
+    readTime: "11 min read",
+    category: "NIRF Rankings",
+    iconName: "University",
+    keywords: ["nirf university ranking 2025 top 10", "best universities in india", "iisc ranking", "jnu ranking"]
+  },
+  {
+    id: 18,
+    slug: "nirf-overall-rankings-2025-top-10",
+    title: "Top 10 Institutions in India: Decoding the NIRF Overall Rankings 2025",
+    description: "A comprehensive analysis of the top 10 overall institutions in India from the NIRF 2025 rankings. Understand the parameters that lead to their success and what it means for students.",
+    readTime: "10 min read",
+    category: "NIRF Rankings",
+    iconName: "Landmark",
+    keywords: ["nirf overall ranking 2025 top 10", "top 10 institutes in india", "iit madras ranking", "iisc vs iit"]
+  },
+  {
+    id: 19,
+    slug: "nirf-2025-engineering-top-10",
+    title: "Top 10 Engineering Colleges in India: Insights from NIRF Rankings 2025",
+    description: "The definitive list of India’s top 10 engineering colleges according to the NIRF 2025 rankings. Explore their scores, strengths, and how to choose the right campus for your B.Tech.",
+    readTime: "11 min read",
+    category: "NIRF Rankings",
+    iconName: "HardHat",
+    keywords: ["nirf engineering ranking 2025 top 10", "best engineering colleges india", "top iits in india", "jee advanced cutoff"]
+  },
+  {
+    id: 20,
+    slug: "nirf-2025-architecture-planning-top-10",
+    title: "Top 10 Architecture & Planning Institutions in India: NIRF 2025 vs 2024 Comparison",
+    description: "Discover the top 10 architecture and planning colleges in India from the NIRF 2025 rankings, with a detailed comparison to 2024, admission tips, and portfolio advice.",
+    readTime: "11 min read",
+    category: "NIRF Rankings",
+    iconName: "Building",
+    keywords: ["nirf architecture ranking 2025", "best planning colleges india 2025", "top 10 architecture colleges", "nata jee paper 2"]
+  },
+  {
+    id: 21,
+    slug: "jelet-2025-syllabus-exam-pattern",
+    title: "JELET 2025 Syllabus: Full Subject-Wise Topics List and Latest Exam Pattern",
+    description: "A comprehensive guide to the JELET 2025 syllabus and exam pattern. Get a detailed breakdown of subject-wise topics, marking scheme, and high-value chapters to focus on.",
+    readTime: "10 min read",
+    category: "Admissions",
+    iconName: "Bookmark",
+    keywords: ["jelet syllabus 2025", "jelet exam pattern 2025", "wbjeeb jelet", "lateral entry west bengal"]
+  },
+  {
+    id: 22,
+    slug: "jelet-2025-application-form",
+    title: "JELET 2025 Application Form: How to Apply, Important Dates & Eligibility Criteria",
+    description: "A step-by-step guide on how to fill the JELET 2025 application form. Find crucial information on dates, eligibility, required documents, and how to avoid common mistakes.",
+    readTime: "9 min read",
+    category: "Admissions",
+    iconName: "FileText",
+    keywords: ["jelet 2025 application form", "jelet eligibility 2025", "wbjeeb jelet apply", "jelet registration"]
+  },
+  {
+    id: 23,
+    slug: "nri-oci-admissions-conversion-2025",
+    title: "NRI/OCI Admissions 2025: A Complete Guide to Eligibility, Documents, and Converting from Indian to NRI Category",
+    description: "A comprehensive 2025 guide for NRI/OCI admissions in India. Covers eligibility, sponsor rules, required documents, fees, and the step-by-step process to convert from Indian to NRI category for college admissions.",
+    readTime: "15 min read",
+    category: "Admissions",
+    iconName: "Globe2",
+    keywords: ["NRI admission 2025", "OCI admission India", "convert Indian to NRI category", "NRI sponsored category", "NRI quota eligibility"],
+    locale: "en-IN"
+  },
+  {
+    id: 24,
+    slug: "mop-up-admission-2025-class-12-merit",
+    title: "Mop-Up Admission Round 2025 (Based on Class XII Marks, Not CUET): The Complete Last-Chance Guide",
+    description: "Your definitive guide to late 2025 mop-up admissions using Class XII marks. Find out who’s eligible, key dates, seat matrix, tie-breaker rules, and the documents you need for this final opportunity.",
+    readTime: "12 min read",
+    category: "Admissions",
+    iconName: "CheckSquare",
+    keywords: ["mop-up admission 2025", "class 12 merit admissions 2025", "non-cuet admission 2025", "mop up round counselling"],
+    locale: "en-IN"
+  },
+  {
+    id: 25,
+    slug: "change-academic-stream-late-guide",
+    title: "Thinking of Switching Streams After 12th? The Ultimate Guide to Dos, Don’ts, and Real-Life Success Stories",
+    description: "Considering a late stream change? This guide covers what to do, what to avoid, how to bridge learning gaps, and shares real success stories from students who successfully switched their academic paths.",
+    readTime: "13 min read",
+    category: "Career Guidance",
+    iconName: "Route",
+    keywords: ["change stream after 12th", "switch from science to commerce", "late stream change", "bridge courses", "academic stream switch"],
+    locale: "en-IN"
+  },
+  {
+    id: 26,
+    slug: "gap-year-to-hospitality-careers",
+    title: "From Gap Year to Global Opportunities: A Strategic Guide to Breaking into a Hospitality Career in 2025",
+    description: "Turn your gap year into a launchpad for a global hospitality career. This guide covers essential skills, certifications, internships, top roles, and pathways to jobs on cruise lines, in the UAE, and Europe.",
+    readTime: "11 min read",
+    category: "Career Guidance",
+    iconName: "Briefcase",
+    keywords: ["hospitality careers 2025", "gap year jobs hospitality", "hotel management jobs without degree", "cruise line careers india"],
+    locale: "en-IN"
+  },
+  {
+    id: 27,
+    slug: "college-reporting-travel-guide",
+    title: "The Ultimate College Reporting Travel Guide: Tickets, Packing, Documents & Safety for a Stress-Free Admission",
+    description: "Travel smart for college reporting with this step-by-step guide. Learn when to book tickets, what to pack, which documents to carry, hostel hacks, and safety tips for a smooth admission process.",
+    readTime: "10 min read",
+    category: "Student Life",
+    iconName: "Package",
+    keywords: ["college reporting travel", "student travel checklist", "hostel packing list", "what to carry for college reporting"],
+    locale: "en-IN"
+  },
+  {
+    id: 28,
+    slug: "iit-madras-joining-instructions-2026",
+    title: "IIT Madras Seat Allotment & Joining Instructions 2026: The Complete Guide for B.Tech Admissions via JoSAA",
+    description: "A complete guide to the IIT Madras joining process for 2026. Covers JoSAA allotment, fee payment, document uploads, medical forms, hostel registration, and reporting timelines for a seamless admission.",
+    readTime: "12 min read",
+    category: "Admissions",
+    iconName: "University",
+    keywords: ["IIT Madras joining instructions 2026", "IITM seat allotment 2026", "JoSAA reporting IIT Madras", "IIT hostel admission 2026"],
+    locale: "en-IN"
+  },
+  {
+    id: 29,
+    slug: "iiit-hyderabad-btech-admissions-guide",
+    title: "IIIT Hyderabad B.Tech Admission 2026: A Complete Guide to UGEE, JEE, Olympiad Modes & Reporting",
+    description: "A comprehensive guide to IIIT Hyderabad B.Tech admissions through UGEE, JEE, Olympiad, and DASA modes. Covers eligibility, selection, interview prep, and final reporting steps with document checklists.",
+    readTime: "12 min read",
+    category: "Admissions",
+    iconName: "University",
+    keywords: ["IIIT Hyderabad admission 2026", "IIIT H UGEE 2026", "IIIT Hyderabad JEE mode", "IIIT H reporting documents"],
+    locale: "en-IN"
+  },
+  {
+    id: 30,
+    slug: "iit-delhi-closing-ranks-2025",
+    title: "IIT Delhi Last Round Closing Ranks 2025: Detailed Branch-Wise and Category-Wise JoSAA Analysis",
+    description: "A detailed, branch-wise analysis of the final closing ranks for IIT Delhi from the 2025 JoSAA counseling. Includes data by category (Open, EWS, OBC-NCL, SC, ST) and trends vs. 2024.",
+    readTime: "11 min read",
+    category: "Admissions",
+    iconName: "BarChart",
+    keywords: ["IIT Delhi closing rank 2025", "JoSAA IITD 2025 cutoff", "IIT Delhi branch-wise cutoff", "IITD category-wise cutoff"],
+    locale: "en-IN"
+  },
+  {
+    id: 31,
+    slug: "mat-60-day-prep-shortcuts",
+    title: "How to Crack MAT in 60 Days: An Ultimate Guide with Smart Shortcuts, Hacks, and an 8-Week Plan",
+    description: "Beat the MAT exam in just 60 days with this intensive 8-week plan. Features section-wise shortcuts for Quant, DI, Verbal, Reasoning, plus mock strategies and accuracy hacks.",
+    readTime: "13 min read",
+    category: "MBA Entrance",
+    iconName: "Clock",
+    keywords: ["MAT 60 days preparation", "MAT shortcuts", "MAT study plan 2 months", "MAT mock tests"],
+    locale: "en-IN"
+  },
+  {
+    id: 32,
+    slug: "top-google-career-certifications-2025",
+    title: "Top Google Career Certifications to Get You Hired in India in 2025: A Deep Dive",
+    description: "Explore the top Google Career Certificates for 2025 in India—Data Analytics, UX Design, Project Management, and more. Learn about the skills, jobs, and ROI for each certification.",
+    readTime: "13 min read",
+    category: "Career Development",
+    iconName: "Briefcase",
+    keywords: ["Google career certificates 2025", "best Google certificates", "Google data analytics certificate", "Google UX design"],
+    locale: "en-IN"
+  },
+  {
+    id: 33,
+    slug: "last-minute-college-reporting-tips",
+    title: "Last-Minute College Reporting Tips: The Ultimate 24-Hour Checklist to Avoid Admission Rejection",
+    description: "Your emergency checklist for the final 24-48 hours before college reporting. Covers document sequencing, fee payment backups, travel hacks, and how to avoid common pitfalls for a smooth admission.",
+    readTime: "10 min read",
+    category: "Student Life",
+    iconName: "ListChecks",
+    keywords: ["last minute college reporting", "admission reporting tips", "college document checklist", "on-spot fee payment"],
+    locale: "en-IN"
+  },
+  {
+    id: 34,
+    slug: "cat-2025-6-month-plan-working-professionals",
+    title: "CAT 2025 in 6 Months: The Ultimate Time-Smart Prep Guide for Working Professionals",
+    description: "A 6-month CAT preparation plan designed for working professionals. Features weekday micro-sprints, weekend deep work, section-wise strategies, a mock calendar, and burnout prevention techniques.",
+    readTime: "14 min read",
+    category: "MBA Entrance",
+    iconName: "Calendar",
+    keywords: ["CAT 6 months working professionals", "CAT study plan while working", "CAT 2025 strategy", "CAT mocks schedule"],
+    locale: "en-IN"
+  },
+  // Localized New Posts
+  {
+    id: 35,
     slug: "/us-en/fafsa-2025-26-guide",
     title: "FAFSA 2025–26: New Changes, Deadlines, CSS Profile vs FAFSA, and How to Fix Errors",
     description: "Your step-by-step FAFSA 2025–26 guide—dates, docs, parent info, Pell eligibility, CSS Profile differences, and correction tips.",
@@ -169,10 +421,10 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "en-US",
   },
   {
-    id: 12,
+    id: 36,
     slug: "/us-en/stem-opt-extension-2025",
     title: "STEM OPT 24-Month Extension 2025: Eligibility, I-983, Unemployment Days, Reporting & RFE Traps",
-    description: "Everything about the STEM OPT extension—eligible majors, employer rules, I-983 training plan, unemployment clock, SEVIS updates, and RFEs to avoid.",
+    description: "Everything about the STEM OPT extension—eligible majors, employer rules, I‑983 training plan, unemployment clock, SEVIS updates, and RFEs to avoid.",
     readTime: "12 min read",
     category: "International Students",
     iconName: "Globe2",
@@ -180,7 +432,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "en-US",
   },
   {
-    id: 13,
+    id: 37,
     slug: "/cn-zh/2025-scholarships-abroad",
     title: "2025 年海外留学奖学金大全：美国/英国/澳洲/加拿大申请时间线与条件",
     description: "全面梳理 2025 海外奖学金：全额/部分、申请要求、截止日期、PS/推荐信要点与避坑。",
@@ -191,7 +443,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "zh-CN",
   },
   {
-    id: 14,
+    id: 38,
     slug: "/cn-zh/data-analytics-roadmap-2025",
     title: "数据分析入门 2025：零基础学习路线（SQL/Python/可视化）与求职简历",
     description: "零基础转行数据分析：学习路径、工具栈、项目作品集、JD 关键词、面试题与简历模板。",
@@ -202,7 +454,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "zh-CN",
   },
   {
-    id: 15,
+    id: 39,
     slug: "/jp-ja/data-analyst-roadmap-2025",
     title: "データアナリストになるには 2025：必須スキル・学習ロードマップ・ポートフォリオ",
     description: "未経験から目指す人向けに、必要スキル、学習計画、ポートフォリオ例、求人サイト、面接対策を完全解説。",
@@ -213,7 +465,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "ja-JP",
   },
   {
-    id: 16,
+    id: 40,
     slug: "/jp-ja/toeic-900-8weeks",
     title: "TOEIC 900点 8週間勉強法：パート別対策・音読ルーティン・模試計画",
     description: "8週間で900点を狙う具体的学習計画。パート別攻略、音読/精読法、単語運用、模試の回し方と分析シート。",
@@ -224,7 +476,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "ja-JP",
   },
   {
-    id: 17,
+    id: 41,
     slug: "/kr-ko/data-analyst-roadmap-2025",
     title: "데이터 분석가 취업 로드맵 2025: ADsP/SQL/포트폴리오/면접 질문",
     description: "신입·전향자용 데이터 분석 가이드—학습 순서, 자격증(ADsP), 프로젝트 아이디어, 포트폴리오, 채용 사이트/면접 질문.",
@@ -235,10 +487,10 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "ko-KR",
   },
   {
-    id: 18,
+    id: 42,
     slug: "/kr-ko/opic-al-4weeks",
     title: "OPIc IH→AL 4주 공부 계획: 템플릿·스크립트·피드백 루틴",
-    description: "4주 만에 OPIc AL 도전—빈출 주제 스크립트, 만능 템플릿, 녹음/피드백 루틴, 시험 당일 전략까지 한 번에.",
+    description: "4주 만에 OPIc AL 도전—빈출 주제 스크립트, 만능 템플릿, 녹음/피드백 루틴, 시험 당일 전략까지 한 번에。",
     readTime: "9 min read",
     category: "어학 시험",
     iconName: "BookOpenText",
@@ -246,10 +498,10 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "ko-KR",
   },
   {
-    id: 19,
+    id: 43,
     slug: "/us-en/genai-portfolio-30days",
     title: "Build a GenAI Portfolio in 30 Days: 12 Projects That Get Interviews",
-    description: "Role-based GenAI projects with datasets, prompts, eval, and GitHub structure.",
+    description: "Role‑based GenAI projects with datasets, prompts, eval, and GitHub structure.",
     readTime: "12 min read",
     category: "Career Development",
     iconName: "Brain",
@@ -257,7 +509,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "en-US",
   },
   {
-    id: 20,
+    id: 44,
     slug: "/cn-zh/genai-portfolio-30days",
     title: "30 天打造 AIGC 作品集：12 个能打动 HR 的项目",
     description: "面向岗位的AIGC项目，包含数据集、提示、评估方法和GitHub结构。",
@@ -268,7 +520,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "zh-CN",
   },
   {
-    id: 21,
+    id: 45,
     slug: "/jp-ja/genai-portfolio-30days",
     title: "30日で作る生成AIポートフォリオ：内定に効く12プロジェクト",
     description: "役割ベースの生成AIプロジェクト。データセット、プロンプト、評価、GitHub構造を含む。",
@@ -279,7 +531,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "ja-JP",
   },
   {
-    id: 22,
+    id: 46,
     slug: "/kr-ko/genai-portfolio-30days",
     title: "30일 생성형 AI 포트폴리오: 합격을 부르는 12개 프로젝트",
     description: "데이터셋, 프롬프트, 평가 및 GitHub 구조를 포함한 역할 기반 GenAI 프로젝트.",
@@ -290,10 +542,10 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "ko-KR",
   },
   {
-    id: 23,
+    id: 47,
     slug: "/us-en/cloud-cert-map-2025",
     title: "AWS vs Azure vs GCP Certification Map 2025: Which Path Fits Your Role?",
-    description: "Role-based map for cloud certs—administrator, developer, data, security—with study order, labs, and ROI.",
+    description: "Role‑based map for cloud certs—administrator, developer, data, security—with study order, labs, and ROI.",
     readTime: "13 min read",
     category: "Certifications",
     iconName: "HardHat",
@@ -301,7 +553,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "en-US",
   },
   {
-    id: 24,
+    id: 48,
     slug: "/cn-zh/cloud-cert-map-2025",
     title: "云认证路线图 2025：AWS/Azure/GCP 如何选择？",
     description: "面向岗位的云认证地图—管理员、开发者、数据、安全—包含学习顺序、实验和投资回报率分析。",
@@ -312,7 +564,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "zh-CN",
   },
   {
-    id: 25,
+    id: 49,
     slug: "/jp-ja/cloud-cert-map-2025",
     title: "クラウド資格 2025：AWS/Azure/GCP 比較と学習順序",
     description: "役割ベースのクラウド資格マップ—管理者、開発者、データ、セキュリティ—学習順序、ラボ、ROIを含む。",
@@ -323,7 +575,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     locale: "ja-JP",
   },
   {
-    id: 26,
+    id: 50,
     slug: "/kr-ko/cloud-cert-map-2025",
     title: "클라우드 자격증 로드맵 2025: AWS/Azure/GCP 비교",
     description: "역할 기반 클라우드 자격증 맵—관리자, 개발자, 데이터, 보안—학습 순서, 실습 및 ROI 포함.",
@@ -333,4 +585,44 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     keywords: ["클라우드 자격증", "AWS 자격증 로드맵", "Azure 자격증 경로", "GCP 자격증 2025"],
     locale: "ko-KR",
   },
+  {
+    id: 51,
+    slug: "iit-delhi-nirf-2025-ranking",
+    title: "IIT Delhi in NIRF 2025: Comprehensive Ranking, Scores & Remarkable Growth Across Categories",
+    description: "A detailed breakdown of IIT Delhi's performance in the NIRF 2025 rankings across Engineering, Research, and Overall categories. Analyze trends, scores, and what it means for aspirants.",
+    readTime: "13 min read",
+    category: "NIRF Rankings",
+    iconName: "Landmark",
+    keywords: ["iit delhi nirf 2025", "iit delhi nirf rank 2025", "iitd ranking", "top engineering colleges"]
+  },
+  {
+    id: 52,
+    slug: "bits-pilani-nirf-2025-ranking",
+    title: "BITS Pilani NIRF Ranking 2025 Released: Position, Scores & Insights Across All Categories",
+    description: "Explore BITS Pilani's official NIRF 2025 ranking. This guide covers its position, scores, and a comparative analysis against other top private engineering institutes in India.",
+    readTime: "11 min read",
+    category: "NIRF Rankings",
+    iconName: "University",
+    keywords: ["bits pilani nirf 2025 rank", "bits ranking 2025", "best private engineering colleges", "bitsat"]
+  },
+  {
+    id: 53,
+    slug: "ggsipu-cuet-2025-offline-application",
+    title: "CUET 2025 Admissions at GGSIPU: Offline Form, Dates, Eligibility & Step-by-Step Guide",
+    description: "A complete guide to the GGSIPU offline application process for UG & PG programs through CUET 2025. Find details on eligibility, required documents, fees, and submission steps.",
+    readTime: "10 min read",
+    category: "Admissions",
+    iconName: "FileText",
+    keywords: ["ggsipu cuet 2025 offline application", "ggsipu admissions 2025 cuet", "ipu offline form", "cuet admission process"]
+  },
+  {
+    id: 54,
+    slug: "nirf-2025-college-rankings-top-20",
+    title: "Top 20 Colleges in India: A Deep Dive into the NIRF 2025 Rankings",
+    description: "Discover the top 20 colleges in India as per the NIRF 2025 rankings. This article provides a comparison with 2024, score breakdowns, and insights into what makes these colleges the best.",
+    readTime: "12 min read",
+    category: "NIRF Rankings",
+    iconName: "University",
+    keywords: ["nirf college ranking 2025 top 20", "best colleges in india", "du college ranking", "top 20 arts and science colleges"]
+  }
 ];
