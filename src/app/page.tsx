@@ -129,12 +129,6 @@ export default function LandingPage() {
             </div>
           </section>
 
-          <section className="py-16 bg-background text-center">
-             <div className="container mx-auto">
-                <Image src="https://scx2.b-cdn.net/gfx/news/hires/2024/robots.jpg" alt="AI powered platform" width={800} height={450} className="mx-auto rounded-lg shadow-2xl" data-ai-hint="robot technology" />
-             </div>
-          </section>
-
            {/* Why FocusFlow Section */}
           <section className="py-16 sm:py-24 bg-card/50">
               <div className="container mx-auto px-4">
