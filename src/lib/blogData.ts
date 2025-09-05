@@ -301,18 +301,18 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   {
     id: 25,
     slug: "change-academic-stream-late-guide",
-    title: "Thinking of Switching Streams After 12th? The Ultimate Guide to Dos, Don’ts, and Real-Life Success Stories",
+    title: "Changing Academic Streams Late: Key Dos, Don’ts, and Real-Life Outcomes",
     description: "Considering a late stream change? This guide covers what to do, what to avoid, how to bridge learning gaps, and shares real success stories from students who successfully switched their academic paths.",
     readTime: "13 min read",
     category: "Career Guidance",
     iconName: "Route",
-    keywords: ["change stream after 12th", "switch from science to commerce", "late stream change", "bridge courses", "academic stream switch"],
+    keywords: ["change stream after 12th", "switch from science to commerce", "late stream change", "bridge courses", "academic stream switch success stories"],
     locale: "en-IN"
   },
   {
     id: 26,
     slug: "gap-year-to-hospitality-careers",
-    title: "From Gap Year to Global Opportunities: A Strategic Guide to Breaking into a Hospitality Career in 2025",
+    title: "From Gap Year to Global Opportunities: Break into Hospitality Careers",
     description: "Turn your gap year into a launchpad for a global hospitality career. This guide covers essential skills, certifications, internships, top roles, and pathways to jobs on cruise lines, in the UAE, and Europe.",
     readTime: "11 min read",
     category: "Career Guidance",
@@ -323,7 +323,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   {
     id: 27,
     slug: "college-reporting-travel-guide",
-    title: "The Ultimate College Reporting Travel Guide: Tickets, Packing, Documents & Safety for a Stress-Free Admission",
+    title: "Step-by-Step Guide to College Reporting Travel (Tickets, Packing, Documents & Safety)",
     description: "Travel smart for college reporting with this step-by-step guide. Learn when to book tickets, what to pack, which documents to carry, hostel hacks, and safety tips for a smooth admission process.",
     readTime: "10 min read",
     category: "Student Life",
@@ -334,7 +334,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   {
     id: 28,
     slug: "iit-madras-joining-instructions-2026",
-    title: "IIT Madras Seat Allotment & Joining Instructions 2026: The Complete Guide for B.Tech Admissions via JoSAA",
+    title: "IIT Madras Seat Allotment and Joining Instructions 2026: Complete Guide",
     description: "A complete guide to the IIT Madras joining process for 2026. Covers JoSAA allotment, fee payment, document uploads, medical forms, hostel registration, and reporting timelines for a seamless admission.",
     readTime: "12 min read",
     category: "Admissions",
@@ -345,7 +345,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   {
     id: 29,
     slug: "iiit-hyderabad-btech-admissions-guide",
-    title: "IIIT Hyderabad B.Tech Admission 2026: A Complete Guide to UGEE, JEE, Olympiad Modes & Reporting",
+    title: "IIIT Hyderabad Admission Process and Reporting Details for B.Tech: Complete Guide",
     description: "A comprehensive guide to IIIT Hyderabad B.Tech admissions through UGEE, JEE, Olympiad, and DASA modes. Covers eligibility, selection, interview prep, and final reporting steps with document checklists.",
     readTime: "12 min read",
     category: "Admissions",
@@ -356,7 +356,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   {
     id: 30,
     slug: "iit-delhi-closing-ranks-2025",
-    title: "IIT Delhi Last Round Closing Ranks 2025: Detailed Branch-Wise and Category-Wise JoSAA Analysis",
+    title: "IIT Delhi Last Round Closing Ranks 2025: Detailed Branch-Wise Analysis",
     description: "A detailed, branch-wise analysis of the final closing ranks for IIT Delhi from the 2025 JoSAA counseling. Includes data by category (Open, EWS, OBC-NCL, SC, ST) and trends vs. 2024.",
     readTime: "11 min read",
     category: "Admissions",
@@ -367,7 +367,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   {
     id: 31,
     slug: "mat-60-day-prep-shortcuts",
-    title: "How to Crack MAT in 60 Days: An Ultimate Guide with Smart Shortcuts, Hacks, and an 8-Week Plan",
+    title: "Crack MAT in 60 Days: Smart Shortcuts & Hacks (With 8-Week Plan)",
     description: "Beat the MAT exam in just 60 days with this intensive 8-week plan. Features section-wise shortcuts for Quant, DI, Verbal, Reasoning, plus mock strategies and accuracy hacks.",
     readTime: "13 min read",
     category: "MBA Entrance",
@@ -378,7 +378,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   {
     id: 32,
     slug: "top-google-career-certifications-2025",
-    title: "Top Google Career Certifications to Get You Hired in India in 2025: A Deep Dive",
+    title: "Top Google Career Certifications to Elevate Your Resume in 2025",
     description: "Explore the top Google Career Certificates for 2025 in India—Data Analytics, UX Design, Project Management, and more. Learn about the skills, jobs, and ROI for each certification.",
     readTime: "13 min read",
     category: "Career Development",
@@ -389,8 +389,8 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   {
     id: 33,
     slug: "last-minute-college-reporting-tips",
-    title: "Last-Minute College Reporting Tips: The Ultimate 24-Hour Checklist to Avoid Admission Rejection",
-    description: "Your emergency checklist for the final 24-48 hours before college reporting. Covers document sequencing, fee payment backups, travel hacks, and how to avoid common pitfalls for a smooth admission.",
+    title: "Last-Minute College Reporting Tips For Admission",
+    description: "Reporting tomorrow? Here’s your last-minute checklist—documents, fee payment proofs, travel hacks, and common pitfalls to avoid rejection.",
     readTime: "10 min read",
     category: "Student Life",
     iconName: "ListChecks",
@@ -400,7 +400,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   {
     id: 34,
     slug: "cat-2025-6-month-plan-working-professionals",
-    title: "CAT 2025 in 6 Months: The Ultimate Time-Smart Prep Guide for Working Professionals",
+    title: "CAT 2025 in 6 Months: Time-Smart Prep Guide for Working Professionals",
     description: "A 6-month CAT preparation plan designed for working professionals. Features weekday micro-sprints, weekend deep work, section-wise strategies, a mock calendar, and burnout prevention techniques.",
     readTime: "14 min read",
     category: "MBA Entrance",
@@ -411,7 +411,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   // Localized New Posts
   {
     id: 35,
-    slug: "/us-en/fafsa-2025-26-guide",
+    slug: "fafsa-2025-26-guide_us-en",
     title: "FAFSA 2025–26: New Changes, Deadlines, CSS Profile vs FAFSA, and How to Fix Errors",
     description: "Your step-by-step FAFSA 2025–26 guide—dates, docs, parent info, Pell eligibility, CSS Profile differences, and correction tips.",
     readTime: "14 min read",
@@ -422,7 +422,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 36,
-    slug: "/us-en/stem-opt-extension-2025",
+    slug: "stem-opt-extension-2025_us-en",
     title: "STEM OPT 24-Month Extension 2025: Eligibility, I-983, Unemployment Days, Reporting & RFE Traps",
     description: "Everything about the STEM OPT extension—eligible majors, employer rules, I‑983 training plan, unemployment clock, SEVIS updates, and RFEs to avoid.",
     readTime: "12 min read",
@@ -433,7 +433,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 37,
-    slug: "/cn-zh/2025-scholarships-abroad",
+    slug: "2025-scholarships-abroad_cn-zh",
     title: "2025 年海外留学奖学金大全：美国/英国/澳洲/加拿大申请时间线与条件",
     description: "全面梳理 2025 海外奖学金：全额/部分、申请要求、截止日期、PS/推荐信要点与避坑。",
     readTime: "14 min read",
@@ -444,7 +444,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 38,
-    slug: "/cn-zh/data-analytics-roadmap-2025",
+    slug: "data-analytics-roadmap-2025_cn-zh",
     title: "数据分析入门 2025：零基础学习路线（SQL/Python/可视化）与求职简历",
     description: "零基础转行数据分析：学习路径、工具栈、项目作品集、JD 关键词、面试题与简历模板。",
     readTime: "12 min read",
@@ -455,7 +455,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 39,
-    slug: "/jp-ja/data-analyst-roadmap-2025",
+    slug: "data-analyst-roadmap-2025_jp-ja",
     title: "データアナリストになるには 2025：必須スキル・学習ロードマップ・ポートフォリオ",
     description: "未経験から目指す人向けに、必要スキル、学習計画、ポートフォリオ例、求人サイト、面接対策を完全解説。",
     readTime: "12 min read",
@@ -466,7 +466,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 40,
-    slug: "/jp-ja/toeic-900-8weeks",
+    slug: "toeic-900-8weeks_jp-ja",
     title: "TOEIC 900点 8週間勉強法：パート別対策・音読ルーティン・模試計画",
     description: "8週間で900点を狙う具体的学習計画。パート別攻略、音読/精読法、単語運用、模試の回し方と分析シート。",
     readTime: "11 min read",
@@ -477,7 +477,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 41,
-    slug: "/kr-ko/data-analyst-roadmap-2025",
+    slug: "data-analyst-roadmap-2025_kr-ko",
     title: "데이터 분석가 취업 로드맵 2025: ADsP/SQL/포트폴리오/면접 질문",
     description: "신입·전향자용 데이터 분석 가이드—학습 순서, 자격증(ADsP), 프로젝트 아이디어, 포트폴리오, 채용 사이트/면접 질문.",
     readTime: "12 min read",
@@ -488,7 +488,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 42,
-    slug: "/kr-ko/opic-al-4weeks",
+    slug: "opic-al-4weeks_kr-ko",
     title: "OPIc IH→AL 4주 공부 계획: 템플릿·스크립트·피드백 루틴",
     description: "4주 만에 OPIc AL 도전—빈출 주제 스크립트, 만능 템플릿, 녹음/피드백 루틴, 시험 당일 전략까지 한 번에。",
     readTime: "9 min read",
@@ -499,7 +499,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 43,
-    slug: "/us-en/genai-portfolio-30days",
+    slug: "genai-portfolio-30days_us-en",
     title: "Build a GenAI Portfolio in 30 Days: 12 Projects That Get Interviews",
     description: "Role‑based GenAI projects with datasets, prompts, eval, and GitHub structure.",
     readTime: "12 min read",
@@ -510,7 +510,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 44,
-    slug: "/cn-zh/genai-portfolio-30days",
+    slug: "genai-portfolio-30days_cn-zh",
     title: "30 天打造 AIGC 作品集：12 个能打动 HR 的项目",
     description: "面向岗位的AIGC项目，包含数据集、提示、评估方法和GitHub结构。",
     readTime: "12 min read",
@@ -521,7 +521,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 45,
-    slug: "/jp-ja/genai-portfolio-30days",
+    slug: "genai-portfolio-30days_jp-ja",
     title: "30日で作る生成AIポートフォリオ：内定に効く12プロジェクト",
     description: "役割ベースの生成AIプロジェクト。データセット、プロンプト、評価、GitHub構造を含む。",
     readTime: "12 min read",
@@ -532,7 +532,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 46,
-    slug: "/kr-ko/genai-portfolio-30days",
+    slug: "genai-portfolio-30days_kr-ko",
     title: "30일 생성형 AI 포트폴리오: 합격을 부르는 12개 프로젝트",
     description: "데이터셋, 프롬프트, 평가 및 GitHub 구조를 포함한 역할 기반 GenAI 프로젝트.",
     readTime: "12 min read",
@@ -543,7 +543,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 47,
-    slug: "/us-en/cloud-cert-map-2025",
+    slug: "cloud-cert-map-2025_us-en",
     title: "AWS vs Azure vs GCP Certification Map 2025: Which Path Fits Your Role?",
     description: "Role‑based map for cloud certs—administrator, developer, data, security—with study order, labs, and ROI.",
     readTime: "13 min read",
@@ -554,7 +554,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 48,
-    slug: "/cn-zh/cloud-cert-map-2025",
+    slug: "cloud-cert-map-2025_cn-zh",
     title: "云认证路线图 2025：AWS/Azure/GCP 如何选择？",
     description: "面向岗位的云认证地图—管理员、开发者、数据、安全—包含学习顺序、实验和投资回报率分析。",
     readTime: "13 min read",
@@ -565,7 +565,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 49,
-    slug: "/jp-ja/cloud-cert-map-2025",
+    slug: "cloud-cert-map-2025_jp-ja",
     title: "クラウド資格 2025：AWS/Azure/GCP 比較と学習順序",
     description: "役割ベースのクラウド資格マップ—管理者、開発者、データ、セキュリティ—学習順序、ラボ、ROIを含む。",
     readTime: "13 min read",
@@ -576,7 +576,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 50,
-    slug: "/kr-ko/cloud-cert-map-2025",
+    slug: "cloud-cert-map-2025_kr-ko",
     title: "클라우드 자격증 로드맵 2025: AWS/Azure/GCP 비교",
     description: "역할 기반 클라우드 자격증 맵—관리자, 개발자, 데이터, 보안—학습 순서, 실습 및 ROI 포함.",
     readTime: "13 min read",
