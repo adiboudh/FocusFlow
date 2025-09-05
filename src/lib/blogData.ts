@@ -1,6 +1,7 @@
 
 import type React from 'react';
-import { Clock, Target, Calendar, BrainIcon, BookOpenText, LibraryIcon } from 'lucide-react';
+import { Clock, Target, Calendar, BrainIcon, BookOpenText, LibraryIcon, University, Landmark, Satellite, Microscope, Bookmark, Globe2, FileText, CheckSquare, ListChecks } from 'lucide-react';
+
 
 // Define the type for a blog post
 export interface BlogPost {
@@ -13,7 +14,7 @@ export interface BlogPost {
   iconName: keyof typeof iconMap;
   content: string; // HTML content - will be loaded from a file
   keywords: string[];
-  locale: string;
+  locale?: string;
   faqSchema?: any; // For FAQ JSON-LD schema
 }
 
@@ -25,6 +26,15 @@ export const iconMap = {
   Brain: BrainIcon,
   BookOpenText,
   LibraryIcon,
+  University,
+  Landmark,
+  Satellite,
+  Microscope,
+  Bookmark,
+  Globe2,
+  FileText,
+  CheckSquare,
+  ListChecks,
 };
 
 export const blogPosts: Omit<BlogPost, 'content'>[] = [
@@ -334,5 +344,125 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
         }
       }]
     }
+  },
+  {
+    id: 11,
+    slug: "nirf-dental-college-rankings-2025",
+    title: "NIRF Dental College Rankings 2025: Top 40 Best Dental Colleges in India",
+    description: "Explore NIRF Dental Rankings 2025—Top 40 colleges with scores, rank changes, fees, cutoffs, and placements.",
+    readTime: "18 min read",
+    category: "NIRF Rankings",
+    iconName: "University",
+    keywords: ["nirf dental ranking 2025", "best dental colleges in india 2025", "dental college ranking NIRF", "BDS colleges ranking", "dental NIRF score"],
+  },
+  {
+    id: 12,
+    slug: "nirf-dental-2025-vs-2024-rank-changes",
+    title: "NIRF 2025 Dental vs 2024: Top Gainers and Droppers",
+    description: "See which dental colleges soared or slid in NIRF 2025 vs 2024—gainers, losers, score gaps, and reasons.",
+    readTime: "12 min read",
+    category: "NIRF Analysis",
+    iconName: "Landmark",
+    keywords: ["nirf dental rank change 2025", "nirf dental 2025 gainers"],
+  },
+  {
+    id: 13,
+    slug: "iit-delhi-nirf-2025-ranking",
+    title: "IIT Delhi in NIRF 2025: Category-wise Ranks, Scores & Growth",
+    description: "IIT Delhi’s NIRF 2025 performance across Engineering, Research, Overall, and Innovation—trends, score breakdown, and comparison.",
+    readTime: "13 min read",
+    category: "IIT Rankings",
+    iconName: "Satellite",
+    keywords: ["iit delhi nirf 2025", "iit delhi nirf rank 2025"],
+  },
+  {
+    id: 14,
+    slug: "bits-pilani-nirf-2025-ranking",
+    title: "BITS Pilani in NIRF 2025: Where It Stands and Why",
+    description: "BITS Pilani’s NIRF 2025 rank and score across categories, 5-year trend, and how it stacks up vs IITs and top private institutes.",
+    readTime: "11 min read",
+    category: "Private Colleges",
+    iconName: "Bookmark",
+    keywords: ["bits pilani nirf 2025 rank", "bits ranking 2025"],
+  },
+  {
+    id: 15,
+    slug: "ggsipu-cuet-2025-offline-application",
+    title: "CUET 2025 Admissions at GGSIPU: Offline Form, Dates, Eligibility & Steps",
+    description: "GGSIPU CUET 2025 admissions: offline application process, eligibility, fees, documents, and step-by-step guide for UG/PG.",
+    readTime: "10 min read",
+    category: "Admissions",
+    iconName: "FileText",
+    keywords: ["ggsipu cuet 2025 offline application", "ggsipu admissions 2025 cuet"],
+  },
+  {
+    id: 16,
+    slug: "nirf-2025-college-rankings-top-20",
+    title: "Top 20 Colleges in India: NIRF 2025 vs 2024",
+    description: "NIRF College Rankings 2025—Top 20 list with 2024 comparison, scores, rank changes, and category highlights.",
+    readTime: "12 min read",
+    category: "NIRF Rankings",
+    iconName: "ListChecks",
+    keywords: ["nirf college ranking 2025 top 20"],
+  },
+  {
+    id: 17,
+    slug: "nirf-2025-university-rankings-top-10",
+    title: "NIRF 2025 University Rankings: Top 10 and What’s Changed",
+    description: "See NIRF 2025 top 10 universities with 2024 comparison, scores, and what the changes mean for applicants.",
+    readTime: "11 min read",
+    category: "NIRF Rankings",
+    iconName: "University",
+    keywords: ["nirf university ranking 2025 top 10"],
+  },
+  {
+    id: 18,
+    slug: "nirf-overall-rankings-2025-top-10",
+    title: "Top 10 Institutions in India: NIRF Overall 2025",
+    description: "NIRF 2025 overall rankings—Top 10 institutions with scores, strengths, and key takeaways for students.",
+    readTime: "10 min read",
+    category: "NIRF Rankings",
+    iconName: "Landmark",
+    keywords: ["nirf overall ranking 2025 top 10"],
+  },
+  {
+    id: 19,
+    slug: "nirf-2025-engineering-top-10",
+    title: "NIRF 2025 Engineering Rankings: Top 10 Colleges in India",
+    description: "India’s top 10 engineering colleges per NIRF 2025—scores, strengths, and how to choose the right branch and campus.",
+    readTime: "11 min read",
+    category: "Engineering",
+    iconName: "Satellite",
+    keywords: ["nirf engineering ranking 2025 top 10"],
+  },
+  {
+    id: 20,
+    slug: "nirf-2025-architecture-planning-top-10",
+    title: "Top 10 Architecture & Planning Colleges: NIRF 2025 vs 2024",
+    description: "NIRF 2025 top 10 architecture & planning colleges with 2024 comparison, fees, seats, and choosing tips.",
+    readTime: "11 min read",
+    category: "Architecture",
+    iconName: "Bookmark",
+    keywords: ["nirf architecture ranking 2025", "best planning colleges india 2025"],
+  },
+  {
+    id: 21,
+    slug: "jelet-2025-syllabus-exam-pattern",
+    title: "JELET 2025 Syllabus: Full Topics List and Latest Exam Pattern",
+    description: "Download JELET 2025 syllabus—subject-wise topics, weightage, exam pattern, and top scoring strategies.",
+    readTime: "12 min read",
+    category: "State Exams",
+    iconName: "FileText",
+    keywords: ["jelet syllabus 2025", "jelet exam pattern 2025"],
+  },
+  {
+    id: 22,
+    slug: "jelet-2025-application-form",
+    title: "JELET 2025 Application Form: How to Apply, Important Dates & Eligibility",
+    description: "JELET 2025 application guide—eligibility, documents, fees, and a step-by-step form-filling process with pro tips.",
+    readTime: "10 min read",
+    category: "Admissions",
+    iconName: "CheckSquare",
+    keywords: ["jelet 2025 application form", "jelet eligibility 2025"],
   }
 ];

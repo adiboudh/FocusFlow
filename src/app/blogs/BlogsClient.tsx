@@ -4,14 +4,32 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import Navbar from '@/components/layout/Navbar'; 
-import { ArrowLeft, BookOpenText } from 'lucide-react';
+import { ArrowLeft, BookOpenText, ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import type React from 'react';
 import { blogPosts, type BlogPost, iconMap } from '@/lib/blogData';
 import Footer from '@/components/layout/Footer';
+import { useState } from 'react';
 
+
+const POSTS_PER_PAGE = 10;
 
 export default function BlogsClient() {
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = Math.ceil(blogPosts.length / POSTS_PER_PAGE);
+
+  const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
+  const endIndex = startIndex + POSTS_PER_PAGE;
+  const currentPosts = blogPosts.slice(startIndex, endIndex);
+
+  const goToNextPage = () => {
+    setCurrentPage((page) => Math.min(page + 1, totalPages));
+  };
+
+  const goToPreviousPage = () => {
+    setCurrentPage((page) => Math.max(page - 1, 1));
+  };
+
 
   return (
     <div className="min-h-screen w-screen flex flex-col selection:bg-primary/30 selection:text-primary">
@@ -28,7 +46,7 @@ export default function BlogsClient() {
             </p>
           </div>
           <div className="grid gap-4 sm:gap-6 md:grid-cols-1 lg:grid-cols-2">
-            {blogPosts.map((post) => {
+            {currentPosts.map((post) => {
               const IconComponent = iconMap[post.iconName] || BookOpenText; 
               return (
                 <Link key={post.id} href={`/blogs/${post.slug}`} passHref legacyBehavior>
@@ -69,6 +87,23 @@ export default function BlogsClient() {
               );
             })}
           </div>
+          
+           {totalPages > 1 && (
+            <div className="flex justify-center items-center mt-8 space-x-4">
+              <Button onClick={goToPreviousPage} disabled={currentPage === 1} variant="outline">
+                <ChevronLeft className="h-4 w-4 mr-2" />
+                Previous
+              </Button>
+              <span className="text-muted-foreground">
+                Page {currentPage} of {totalPages}
+              </span>
+              <Button onClick={goToNextPage} disabled={currentPage === totalPages} variant="outline">
+                Next
+                <ChevronRight className="h-4 w-4 ml-2" />
+              </Button>
+            </div>
+          )}
+
         </div>
       </main>
       <Footer />
