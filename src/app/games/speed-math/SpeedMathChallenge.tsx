@@ -214,7 +214,7 @@ export default function SpeedMathChallenge() {
                     {questions[currentQuestionIndex].options.map((option, index) => (
                         <Button key={index} onClick={() => handleAnswerSelect(option)} disabled={showFeedback}
                         className={cn("h-20 text-3xl font-bold transition-all duration-300 transform",
-                            selectedAnswer !== option && "bg-card/70 border border-primary/30 hover:bg-primary/20",
+                            selectedAnswer !== option && "bg-card/70 text-blue-500 border-blue-500/30 hover:bg-blue-500/10",
                             selectedAnswer === option && (isCorrect ? 'bg-green-500 hover:bg-green-500' : 'bg-red-500 hover:bg-red-500'),
                             showFeedback && selectedAnswer !== option && "opacity-50"
                         )}>
