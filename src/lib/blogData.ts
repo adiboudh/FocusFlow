@@ -1,4 +1,3 @@
-
 import type React from 'react';
 import { Clock, Target, Calendar, BrainIcon, BookOpenText, LibraryIcon, University, Landmark, Satellite, Microscope, Bookmark, Globe2, FileText, CheckSquare, ListChecks } from 'lucide-react';
 
@@ -353,7 +352,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     readTime: "18 min read",
     category: "NIRF Rankings",
     iconName: "University",
-    keywords: ["nirf dental ranking 2025", "best dental colleges in india 2025", "dental college ranking NIRF", "BDS colleges ranking", "dental NIRF score"],
+    keywords: ["nirf dental ranking 2025", "best dental colleges in india 2025", "dental college ranking NIRF", "BDS colleges ranking", "dental NIRF score", "top 40 dental colleges india"],
   },
   {
     id: 12,
@@ -363,7 +362,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     readTime: "12 min read",
     category: "NIRF Analysis",
     iconName: "Landmark",
-    keywords: ["nirf dental rank change 2025", "nirf dental 2025 gainers"],
+    keywords: ["nirf dental rank change 2025", "nirf dental 2025 gainers", "dental college ranking changes", "top nirf dental colleges"],
   },
   {
     id: 13,
@@ -373,7 +372,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     readTime: "13 min read",
     category: "IIT Rankings",
     iconName: "Satellite",
-    keywords: ["iit delhi nirf 2025", "iit delhi nirf rank 2025"],
+    keywords: ["iit delhi nirf 2025", "iit delhi nirf rank 2025", "iit delhi engineering rank", "iit delhi research ranking"],
   },
   {
     id: 14,
@@ -383,7 +382,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     readTime: "11 min read",
     category: "Private Colleges",
     iconName: "Bookmark",
-    keywords: ["bits pilani nirf 2025 rank", "bits ranking 2025"],
+    keywords: ["bits pilani nirf 2025 rank", "bits ranking 2025", "bits vs iit nirf", "top private engineering colleges india"],
   },
   {
     id: 15,
@@ -393,7 +392,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     readTime: "10 min read",
     category: "Admissions",
     iconName: "FileText",
-    keywords: ["ggsipu cuet 2025 offline application", "ggsipu admissions 2025 cuet"],
+    keywords: ["ggsipu cuet 2025 offline application", "ggsipu admissions 2025 cuet", "ipu cuet admissions", "ggsipu offline form"],
   },
   {
     id: 16,
@@ -403,7 +402,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     readTime: "12 min read",
     category: "NIRF Rankings",
     iconName: "ListChecks",
-    keywords: ["nirf college ranking 2025 top 20"],
+    keywords: ["nirf college ranking 2025 top 20", "best colleges in india", "top du colleges nirf", "nirf 2025 list"],
   },
   {
     id: 17,
@@ -413,7 +412,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     readTime: "11 min read",
     category: "NIRF Rankings",
     iconName: "University",
-    keywords: ["nirf university ranking 2025 top 10"],
+    keywords: ["nirf university ranking 2025 top 10", "top universities india", "iisc nirf rank", "jnu nirf rank 2025"],
   },
   {
     id: 18,
@@ -423,7 +422,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     readTime: "10 min read",
     category: "NIRF Rankings",
     iconName: "Landmark",
-    keywords: ["nirf overall ranking 2025 top 10"],
+    keywords: ["nirf overall ranking 2025 top 10", "top 10 institutes in india", "iit madras nirf rank", "best institution in india"],
   },
   {
     id: 19,
@@ -433,7 +432,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     readTime: "11 min read",
     category: "Engineering",
     iconName: "Satellite",
-    keywords: ["nirf engineering ranking 2025 top 10"],
+    keywords: ["nirf engineering ranking 2025 top 10", "top 10 iits in india", "best engineering colleges nirf", "iit placements ranking"],
   },
   {
     id: 20,
@@ -443,7 +442,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     readTime: "11 min read",
     category: "Architecture",
     iconName: "Bookmark",
-    keywords: ["nirf architecture ranking 2025", "best planning colleges india 2025"],
+    keywords: ["nirf architecture ranking 2025", "best planning colleges india 2025", "top b.arch colleges", "nata colleges ranking"],
   },
   {
     id: 21,
@@ -453,7 +452,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     readTime: "12 min read",
     category: "State Exams",
     iconName: "FileText",
-    keywords: ["jelet syllabus 2025", "jelet exam pattern 2025"],
+    keywords: ["jelet syllabus 2025", "jelet exam pattern 2025", "wbjeeb jelet syllabus", "jelet preparation"],
   },
   {
     id: 22,
@@ -463,6 +462,6 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     readTime: "10 min read",
     category: "Admissions",
     iconName: "CheckSquare",
-    keywords: ["jelet 2025 application form", "jelet eligibility 2025"],
+    keywords: ["jelet 2025 application form", "jelet eligibility 2025", "wbjeeb jelet apply online", "jelet registration 2025"],
   }
 ];
