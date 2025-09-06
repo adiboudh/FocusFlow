@@ -46,13 +46,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   ];
 
-  // Dynamic blog post routes
-  const blogPostRoutes = blogPosts.map((post) => ({
-    url: `${siteUrl}/blogs/${post.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly',
-    priority: 0.8,
-  }));
+  // Dynamic blog post routes with staggered dates and updated priority
+  const baseDateForBlogs = new Date();
+  const blogPostRoutes = blogPosts.map((post, index) => {
+    // Stagger modification time by 15 minutes for each post
+    const lastModifiedDate = new Date(baseDateForBlogs.getTime() - index * 15 * 60 * 1000);
+    return {
+      url: `${siteUrl}/blogs/${post.slug}`,
+      lastModified: lastModifiedDate,
+      changeFrequency: 'monthly',
+      priority: 0.85, // Updated priority
+    };
+  });
 
   // Dynamic game routes
   const gameRoutes = [
@@ -71,12 +76,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   
   // Dynamic study material routes
-  const studyMaterialRoutes = studyMaterials.map((material) => ({
-    url: `${siteUrl}/study-material/${material.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly',
-    priority: 0.8,
-  }));
+  const baseDateForStudy = new Date();
+  const studyMaterialRoutes = studyMaterials.map((material, index) => {
+    // Stagger modification time by 10 minutes for each material
+    const lastModifiedDate = new Date(baseDateForStudy.getTime() - index * 10 * 60 * 1000);
+    return {
+        url: `${siteUrl}/study-material/${material.slug}`,
+        lastModified: lastModifiedDate,
+        changeFrequency: 'monthly',
+        priority: 0.8,
+    }
+  });
 
   return [
     ...staticRoutes,
