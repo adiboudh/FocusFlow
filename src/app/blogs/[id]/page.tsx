@@ -56,7 +56,7 @@ export async function generateMetadata(
     [...new Set([...post.keywords, ...previousKeywords])] : // Ensure unique keywords
     [...new Set([...post.keywords])];
 
-  const canonicalUrl = `${siteUrl}/blogs/${post.slug}`;
+  const canonicalUrl = `${siteUrl}/blogs/${params.id}`; // FIX: Use params.id for the correct slug
 
   return {
     title: `${post.title}`, // Template will add "| FocusFlow - AchieveWithFocus.com"
@@ -90,7 +90,7 @@ export default function BlogPostPage({ params }: Props) {
     notFound(); 
   }
 
-  const canonicalUrl = `${siteUrl}/blogs/${post.slug}`;
+  const canonicalUrl = `${siteUrl}/blogs/${params.id}`; // FIX: Use params.id for the correct slug
 
   const articleSchema = {
     "@context": "https://schema.org",

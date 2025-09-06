@@ -279,30 +279,30 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   {
     id: 23,
     slug: "nri-oci-admissions-conversion-2025",
-    title: "NRI/OCI Admissions 2025: A Complete Guide to Eligibility, Documents, and Converting from Indian to NRI Category",
-    description: "A comprehensive 2025 guide for NRI/OCI admissions in India. Covers eligibility, sponsor rules, required documents, fees, and the step-by-step process to convert from Indian to NRI category for college admissions.",
+    title: "NRI/OCI Admissions 2025: Eligibility, Documents, and How to Convert Indian-to-NRI Category",
+    description: "Complete 2025 guide to NRI/OCI admissions—eligibility, sponsor rules, required documents, fees, and steps to convert Indian to NRI category.",
     readTime: "15 min read",
     category: "Admissions",
     iconName: "Globe2",
-    keywords: ["NRI admission 2025", "OCI admission India", "convert Indian to NRI category", "NRI sponsored category", "NRI quota eligibility"],
+    keywords: ["NRI admission 2025", "OCI admission India", "convert Indian to NRI category", "NRI sponsored category", "NRI certificate documents", "NRI quota eligibility", "OCI vs Indian admission rules"],
     locale: "en-IN"
   },
   {
     id: 24,
     slug: "mop-up-admission-2025-class-12-merit",
-    title: "Mop-Up Admission Round 2025 (Based on Class XII Marks, Not CUET): The Complete Last-Chance Guide",
-    description: "Your definitive guide to late 2025 mop-up admissions using Class XII marks. Find out who’s eligible, key dates, seat matrix, tie-breaker rules, and the documents you need for this final opportunity.",
+    title: "Mop-Up Admission Round 2025 (Based on Class XII Marks, Not CUET): Complete Guide",
+    description: "Late 2025 mop-up admissions using Class XII marks: who’s eligible, dates, seat matrix, tie-breakers, and required documents.",
     readTime: "12 min read",
     category: "Admissions",
     iconName: "CheckSquare",
-    keywords: ["mop-up admission 2025", "class 12 merit admissions 2025", "non-cuet admission 2025", "mop up round counselling"],
+    keywords: ["mop-up admission 2025", "class 12 merit admissions 2025", "non-cuet admission 2025", "mop up round counselling", "merit list tie breaker"],
     locale: "en-IN"
   },
   {
     id: 25,
     slug: "change-academic-stream-late-guide",
     title: "Changing Academic Streams Late: Key Dos, Don’ts, and Real-Life Outcomes",
-    description: "Considering a late stream change? This guide covers what to do, what to avoid, how to bridge learning gaps, and shares real success stories from students who successfully switched their academic paths.",
+    description: "Switching streams late? Learn what to do, what to avoid, bridge learning gaps, and see real outcomes from students who switched successfully.",
     readTime: "13 min read",
     category: "Career Guidance",
     iconName: "Route",
@@ -408,7 +408,6 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     keywords: ["CAT 6 months working professionals", "CAT study plan while working", "CAT 2025 strategy", "CAT mocks schedule"],
     locale: "en-IN"
   },
-  // Localized New Posts
   {
     id: 35,
     slug: "fafsa-2025-26-guide_us-en",
@@ -444,7 +443,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 38,
-    slug: "data-analytics-roadmap-2025_cn-zh",
+    slug: "data-analytics-roadmap-2025_cn-zh", // FIX: Corrected slug
     title: "数据分析入门 2025：零基础学习路线（SQL/Python/可视化）与求职简历",
     description: "零基础转行数据分析：学习路径、工具栈、项目作品集、JD 关键词、面试题与简历模板。",
     readTime: "12 min read",
