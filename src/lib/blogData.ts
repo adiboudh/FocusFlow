@@ -584,10 +584,9 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     keywords: ["클라우드 자격증", "AWS 자격증 로드맵", "Azure 자격증 경로", "GCP 자격증 2025"],
     locale: "ko-KR",
   },
-  // European University Guides - Expanded
   {
     id: 55,
-    slug: 'how-to-apply-universities-germany-guide',
+    slug: 'how-to-apply-universities-germany-guide_en-eu',
     title: 'How to Apply to Universities in Germany for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Germany for non-EU students. Covers Uni-Assist, blocked account (€11,904), student visa, scholarships, free tuition, and top university requirements.',
     readTime: '25 min read',
@@ -598,7 +597,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 56,
-    slug: 'how-to-apply-universities-france-guide',
+    slug: 'how-to-apply-universities-france-guide_en-eu',
     title: 'How to Apply to Universities in France for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in France. Covers the Campus France process, student visa, financial proof (€615/month), scholarships, tuition fees, and top university admissions.',
     readTime: '22 min read',
@@ -609,7 +608,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 57,
-    slug: 'how-to-apply-universities-uk-guide',
+    slug: 'how-to-apply-universities-uk-guide_en-gb',
     title: 'How to Apply to UK Universities for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to UK admissions. Covers the UCAS application, writing a personal statement, UK student visa, CAS, financial proof, scholarships, and top university requirements.',
     readTime: '24 min read',
@@ -620,7 +619,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 58,
-    slug: 'how-to-apply-universities-italy-guide',
+    slug: 'how-to-apply-universities-italy-guide_en-eu',
     title: 'How to Apply to Universities in Italy for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Italy. Covers the Universitaly portal, Declaration of Value (DOV), student visa, scholarships, ISEE for fee calculation, and top university admissions.',
     readTime: '20 min read',
@@ -631,7 +630,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 59,
-    slug: 'how-to-apply-universities-spain-guide',
+    slug: 'how-to-apply-universities-spain-guide_en-eu',
     title: 'How to Apply to Universities in Spain for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Spain. Covers the Selectividad (PCE) exams, UNEDasiss, student visa, Homologación, tuition fees, and top university application processes.',
     readTime: '21 min read',
@@ -642,7 +641,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 60,
-    slug: 'how-to-apply-universities-netherlands-guide',
+    slug: 'how-to-apply-universities-netherlands-guide_en-eu',
     title: 'How to Apply to Universities in the Netherlands for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in the Netherlands. Covers the Studielink portal, Numerus Fixus deadlines, student visa/residence permit, scholarships, and top university admissions.',
     readTime: '22 min read',
@@ -653,7 +652,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 61,
-    slug: 'how-to-apply-universities-sweden-guide',
+    slug: 'how-to-apply-universities-sweden-guide_en-eu',
     title: 'How to Apply to Swedish Universities for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Sweden. Covers the centralized Universityadmissions.se portal, January 15 deadline, residence permit, scholarships, and top university application steps.',
     readTime: '20 min read',
@@ -664,7 +663,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 62,
-    slug: 'how-to-apply-universities-switzerland-guide',
+    slug: 'how-to-apply-universities-switzerland-guide_en-eu',
     title: 'How to Apply to Swiss Universities for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Switzerland. Covers admission to top universities like ETH Zurich and EPFL, entrance exams, student visas, scholarships, and the high cost of living.',
     readTime: '23 min read',
@@ -675,7 +674,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 63,
-    slug: 'how-to-apply-universities-denmark-guide',
+    slug: 'how-to-apply-universities-denmark-guide_en-eu',
     title: 'How to Apply to Universities in Denmark for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Denmark. Covers the Optagelse.dk portal for Bachelor admissions, Quota 1 vs Quota 2, residence permits, scholarships, and top university applications.',
     readTime: '20 min read',
@@ -686,7 +685,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 64,
-    slug: 'how-to-apply-universities-belgium-guide',
+    slug: 'how-to-apply-universities-belgium-guide_en-eu',
     title: 'How to Apply to Universities in Belgium for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Belgium. Covers the application process for Flemish and French universities, the blocked account for visas, scholarships, and top university admissions.',
     readTime: '21 min read',
@@ -697,7 +696,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 65,
-    slug: 'how-to-apply-universities-austria-guide',
+    slug: 'how-to-apply-universities-austria-guide_en-eu',
     title: 'How to Apply to Universities in Austria for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Austria. Covers the unique application process, statement of equivalence, residence permit, low tuition fees, scholarships, and top university admissions.',
     readTime: '20 min read',
@@ -708,7 +707,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 66,
-    slug: 'how-to-apply-universities-norway-guide',
+    slug: 'how-to-apply-universities-norway-guide_en-eu',
     title: 'How to Apply to Universities in Norway for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Norway. Covers the new tuition fees for non-EU students, the Søknadsweb portal, GSU-list requirements, student permits, and top university admissions.',
     readTime: '21 min read',
@@ -716,5 +715,113 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
     iconName: 'University',
     keywords: ['study in norway for international students', 'norway tuition fees for non-eu', 'søknadsweb application', 'norwegian study permit requirements', 'gsu-list norway', 'apply to university of oslo'],
     locale: 'en-EU',
+  },
+  // German translation
+  {
+    id: 67,
+    slug: 'how-to-apply-universities-germany-guide_de-de',
+    title: 'Studienplatz-Bewerbung in Deutschland: Der komplette Leitfaden für Abiturienten 2025-2026',
+    description: 'Der ultimative Leitfaden 2025-26 für das Studium in Deutschland. Behandelt Hochschulstart, NC, Fristen, Dokumente und die Studienplatzwahl für deutsche Studienbewerber.',
+    readTime: '20 min read',
+    category: 'Studienführer',
+    iconName: 'University',
+    keywords: ['studium bewerbung deutschland', 'hochschulstart anleitung', 'numerus clausus nc', 'studienplatz bewerben', 'was studieren', 'abitur und dann'],
+    locale: 'de-DE',
+  },
+  // French translation
+  {
+    id: 68,
+    slug: 'how-to-apply-universities-france-guide_fr-fr',
+    title: 'Postuler dans les universités en France : Le guide complet pour les bacheliers 2025-2026',
+    description: 'Le guide ultime 2025-26 pour les études en France. Couvre Parcoursup, les dates clés, le projet de formation motivé, les bourses du CROUS et les frais de scolarité.',
+    readTime: '18 min read',
+    category: 'Guide Études',
+    iconName: 'University',
+    keywords: ["s'inscrire à l'université", 'parcoursup 2025', 'projet de formation motivé', 'bourses crous', 'vie étudiante'],
+    locale: 'fr-FR',
+  },
+  // Spanish translation
+  {
+    id: 69,
+    slug: 'how-to-apply-universities-spain-guide_es-es',
+    title: 'Cómo acceder a la Universidad en España: Guía completa para estudiantes de Bachillerato 2025-2026',
+    description: 'La guía definitiva 2025-26 para el acceso a la universidad en España. Cubre la EBAU/Selectividad, preinscripción, notas de corte, precios públicos y becas.',
+    readTime: '19 min read',
+    category: 'Guía de Estudios',
+    iconName: 'University',
+    keywords: ['acceso universidad españa', 'selectividad ebau 2025', 'nota de corte', 'preinscripción universitaria', 'becas mec'],
+    locale: 'es-ES',
+  },
+  // Italian translation
+  {
+    id: 70,
+    slug: 'how-to-apply-universities-italy-guide_it-it',
+    title: "Come Iscriversi all'Università in Italia: Guida Completa per Maturandi 2025-2026",
+    description: "La guida definitiva 2025-26 per l'ammissione all'università in Italia. Tratta i test d'ingresso come TOLC, le scadenze, il calcolo delle tasse con ISEE e le borse di studio.",
+    readTime: '18 min read',
+    category: 'Guida Studenti',
+    iconName: 'University',
+    keywords: ["iscrizione università 2025", 'test ingresso medicina', 'tolc ingegneria', 'tasse universitarie isee', 'diritto allo studio'],
+    locale: 'it-IT',
+  },
+  // Dutch translation
+  {
+    id: 71,
+    slug: 'how-to-apply-universities-netherlands-guide_nl-nl',
+    title: 'Studeren in Nederland: De complete gids voor aankomende studenten 2025-2026',
+    description: 'De ultieme 2025-26 gids voor studeren in Nederland. Behandelt aanmelding via Studielink, numerus fixus, studiefinanciering via DUO en het vinden van een studentenkamer.',
+    readTime: '19 min read',
+    category: 'Studiegids',
+    iconName: 'University',
+    keywords: ['studeren in nederland', 'studielink aanmelden', 'numerus fixus opleidingen', 'studiefinanciering duo', 'op kamers gaan'],
+    locale: 'nl-NL',
+  },
+  // Swedish translation
+  {
+    id: 72,
+    slug: 'how-to-apply-universities-sweden-guide_sv-se',
+    title: 'Söka till universitet och högskola i Sverige: Komplett guide för gymnasieelever 2025-2026',
+    description: 'Den ultimata 2025-26 guiden för att studera i Sverige. Omfattar Antagning.se, viktiga datum, högskoleprovet, behörighetsregler och studiemedel från CSN.',
+    readTime: '17 min read',
+    category: 'Studieguide',
+    iconName: 'University',
+    keywords: ['söka universitet 2025', 'antagning.se guide', 'högskoleprovet', 'meritvärde', 'studera i sverige'],
+    locale: 'sv-SE',
+  },
+  // Danish translation
+  {
+    id: 73,
+    slug: 'how-to-apply-universities-denmark-guide_da-dk',
+    title: 'Sådan søger du ind på universitetet i Danmark: Komplet guide for gymnasieelever 2025-2026',
+    description: 'Den ultimative 2025-26 guide til at studere i Danmark. Dækker Optagelse.dk, kvote 1 vs. kvote 2, adgangskrav, SU og hvordan man finder en studiebolig.',
+    readTime: '18 min read',
+    category: 'Studieguide',
+    iconName: 'University',
+    keywords: ['søge ind på universitet', 'optagelse.dk guide', 'kvote 2 ansøgning', 'adgangskrav', 'su satser'],
+    locale: 'da-DK',
+  },
+  // Norwegian translation
+  {
+    id: 74,
+    slug: 'how-to-apply-universities-norway-guide_no-no',
+    title: 'Søke høyere utdanning i Norge: Komplett guide for avgangselever 2025-2026',
+    description: 'Den ultimate 2025-26 guiden for å studere i Norge. Dekker Samordna opptak, søknadsfrister, poengberegning, Lånekassen og hvordan man finner studentbolig.',
+    readTime: '18 min read',
+    category: 'Studieguide',
+    iconName: 'University',
+    keywords: ['søke høyere utdanning', 'samordna opptak', 'poengberegning', 'førstegangsvitnemål', 'lånekassen'],
+    locale: 'no-NO',
+  },
+  // Belgium translation for Dutch speakers
+  {
+    id: 75,
+    slug: 'how-to-apply-universities-belgium-guide_nl-be',
+    title: 'Studeren in België: De complete gids voor toekomstige studenten 2025-2026',
+    description: 'De ultieme 2025-26 gids voor studeren in Vlaanderen. Behandelt inschrijvingen, toelatingsexamens, ijkingsproeven, leerkrediet, studiegeld en op kot gaan.',
+    readTime: '19 min read',
+    category: 'Studiegids',
+    iconName: 'University',
+    keywords: ['studeren in belgië', 'inschrijven universiteit', 'toelatingsexamen arts', 'ijkingsproef', 'op kot'],
+    locale: 'nl-BE',
   }
 ];
