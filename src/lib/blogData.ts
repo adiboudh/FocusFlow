@@ -48,7 +48,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   // Original Posts
   {
     id: 1,
-    slug: "gaokao-pomodoro-focusflow-plan_zh-cn",
+    slug: "gaokao-pomodoro-focusflow-plan",
     title: "决战高考：结合番茄工作法与FocusFlow的终极冲刺计划",
     description: "高考不仅是知识的较量，更是意志力与时间管理的极限挑战。本文结合科学的番茄工作法与FocusFlow专注力应用，为你打造一套行之有效的高考冲刺计划。",
     readTime: "12 min read",
@@ -59,7 +59,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 2,
-    slug: "common-test-productivity-hacks_ja-jp",
+    slug: "common-test-productivity-hacks",
     title: "集中力を最大化し、大学入学共通テストを制覇する究極のガイド",
     description: "大学入学共通テストは精神的な持久力と集中力のマラソンです。ポモドーロ法、AI、脳科学をキーワードに、あなたの潜在能力を最大限に引き出す7つのメソッドを紹介します。",
     readTime: "10 min read",
@@ -70,7 +70,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 3,
-    slug: "suneung-d100-focus-strategy_ko-kr",
+    slug: "suneung-d100-focus-strategy",
     title: "수능 D-100, 집중력과 효율을 극대화하는 최종 전략: 포모도로와 AI 코칭",
     description: "수능 100일 전, 새로운 지식보다 아는 것을 완벽하게 만드는 것이 중요합니다. 포모도로 학습법과 FocusFlow AI 코치를 결합하여 학습 효율을 극대화하는 실전 가이드.",
     readTime: "11 min read",
@@ -410,7 +410,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 35,
-    slug: "fafsa-2025-26-guide_us-en",
+    slug: "fafsa-2025-26-guide",
     title: "FAFSA 2025–26: New Changes, Deadlines, CSS Profile vs FAFSA, and How to Fix Errors",
     description: "Your step-by-step FAFSA 2025–26 guide—dates, docs, parent info, Pell eligibility, CSS Profile differences, and correction tips.",
     readTime: "14 min read",
@@ -421,7 +421,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 36,
-    slug: "stem-opt-extension-2025_us-en",
+    slug: "stem-opt-extension-2025",
     title: "STEM OPT 24-Month Extension 2025: Eligibility, I-983, Unemployment Days, Reporting & RFE Traps",
     description: "Everything about the STEM OPT extension—eligible majors, employer rules, I‑983 training plan, unemployment clock, SEVIS updates, and RFEs to avoid.",
     readTime: "12 min read",
@@ -432,7 +432,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 37,
-    slug: "2025-scholarships-abroad_cn-zh",
+    slug: "2025-scholarships-abroad",
     title: "2025 年海外留学奖学金大全：美国/英国/澳洲/加拿大申请时间线与条件",
     description: "全面梳理 2025 海外奖学金：全额/部分、申请要求、截止日期、PS/推荐信要点与避坑。",
     readTime: "14 min read",
@@ -443,7 +443,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 38,
-    slug: "data-analytics-roadmap-2025_cn-zh",
+    slug: "data-analytics-roadmap-2025",
     title: "数据分析入门 2025：零基础学习路线（SQL/Python/可视化）与求职简历",
     description: "零基础转行数据分析：学习路径、工具栈、项目作品集、JD 关键词、面试题与简历模板。",
     readTime: "12 min read",
@@ -454,7 +454,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 39,
-    slug: "data-analyst-roadmap-2025_jp-ja",
+    slug: "data-analyst-roadmap-2025",
     title: "データアナリストになるには 2025：必須スキル・学習ロードマップ・ポートフォリオ",
     description: "未経験から目指す人向けに、必要スキル、学習計画、ポートフォリオ例、求人サイト、面接対策を完全解説。",
     readTime: "12 min read",
@@ -465,7 +465,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 40,
-    slug: "toeic-900-8weeks_jp-ja",
+    slug: "toeic-900-8weeks",
     title: "TOEIC 900点 8週間勉強法：パート別対策・音読ルーティン・模試計画",
     description: "8週間で900点を狙う具体的学習計画。パート別攻略、音読/精読法、単語運用、模試の回し方と分析シート。",
     readTime: "11 min read",
@@ -476,7 +476,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 41,
-    slug: "data-analyst-roadmap-2025_kr-ko",
+    slug: "data-analyst-roadmap-2025",
     title: "데이터 분석가 취업 로드맵 2025: ADsP/SQL/포트폴리오/면접 질문",
     description: "신입·전향자용 데이터 분석 가이드—학습 순서, 자격증(ADsP), 프로젝트 아이디어, 포트폴리오, 채용 사이트/면접 질문.",
     readTime: "12 min read",
@@ -487,7 +487,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 42,
-    slug: "opic-al-4weeks_kr-ko",
+    slug: "opic-al-4weeks",
     title: "OPIc IH→AL 4주 공부 계획: 템플릿·스크립트·피드백 루틴",
     description: "4주 만에 OPIc AL 도전—빈출 주제 스크립트, 만능 템플릿, 녹음/피드백 루틴, 시험 당일 전략까지 한 번에。",
     readTime: "9 min read",
@@ -498,7 +498,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 43,
-    slug: "genai-portfolio-30days_us-en",
+    slug: "genai-portfolio-30days",
     title: "Build a GenAI Portfolio in 30 Days: 12 Projects That Get Interviews",
     description: "Role‑based GenAI projects with datasets, prompts, eval, and GitHub structure.",
     readTime: "12 min read",
@@ -509,7 +509,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 44,
-    slug: "genai-portfolio-30days_cn-zh",
+    slug: "genai-portfolio-30days",
     title: "30 天打造 AIGC 作品集：12 个能打动 HR 的项目",
     description: "面向岗位的AIGC项目，包含数据集、提示、评估方法和GitHub结构。",
     readTime: "12 min read",
@@ -520,7 +520,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 45,
-    slug: "genai-portfolio-30days_jp-ja",
+    slug: "genai-portfolio-30days",
     title: "30日で作る生成AIポートフォリオ：内定に効く12プロジェクト",
     description: "役割ベースの生成AIプロジェクト。データセット、プロンプト、評価、GitHub構造を含む。",
     readTime: "12 min read",
@@ -531,7 +531,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 46,
-    slug: "genai-portfolio-30days_kr-ko",
+    slug: "genai-portfolio-30days",
     title: "30일 생성형 AI 포트폴리오: 합격을 부르는 12개 프로젝트",
     description: "데이터셋, 프롬프트, 평가 및 GitHub 구조를 포함한 역할 기반 GenAI 프로젝트.",
     readTime: "12 min read",
@@ -542,7 +542,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 47,
-    slug: "cloud-cert-map-2025_us-en",
+    slug: "cloud-cert-map-2025",
     title: "AWS vs Azure vs GCP Certification Map 2025: Which Path Fits Your Role?",
     description: "Role‑based map for cloud certs—administrator, developer, data, security—with study order, labs, and ROI.",
     readTime: "13 min read",
@@ -553,7 +553,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 48,
-    slug: "cloud-cert-map-2025_cn-zh",
+    slug: "cloud-cert-map-2025",
     title: "云认证路线图 2025：AWS/Azure/GCP 如何选择？",
     description: "面向岗位的云认证地图—管理员、开发者、数据、安全—包含学习顺序、实验和投资回报率分析。",
     readTime: "13 min read",
@@ -564,7 +564,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 49,
-    slug: "cloud-cert-map-2025_jp-ja",
+    slug: "cloud-cert-map-2025",
     title: "クラウド資格 2025：AWS/Azure/GCP 比較と学習順序",
     description: "役割ベースのクラウド資格マップ—管理者、開発者、データ、セキュリティ—学習順序、ラボ、ROIを含む。",
     readTime: "13 min read",
@@ -575,7 +575,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 50,
-    slug: "cloud-cert-map-2025_kr-ko",
+    slug: "cloud-cert-map-2025",
     title: "클라우드 자격증 로드맵 2025: AWS/Azure/GCP 비교",
     description: "역할 기반 클라우드 자격증 맵—관리자, 개발자, 데이터, 보안—학습 순서, 실습 및 ROI 포함.",
     readTime: "13 min read",
@@ -586,7 +586,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 55,
-    slug: 'how-to-apply-universities-germany-guide_en-eu',
+    slug: 'european-university-guide-germany',
     title: 'How to Apply to Universities in Germany for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Germany for non-EU students. Covers Uni-Assist, blocked account (€11,904), student visa, scholarships, free tuition, and top university requirements.',
     readTime: '25 min read',
@@ -597,7 +597,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 56,
-    slug: 'how-to-apply-universities-france-guide_en-eu',
+    slug: 'european-university-guide-france',
     title: 'How to Apply to Universities in France for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in France. Covers the Campus France process, student visa, financial proof (€615/month), scholarships, tuition fees, and top university admissions.',
     readTime: '22 min read',
@@ -608,7 +608,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 57,
-    slug: 'how-to-apply-universities-uk-guide_en-gb',
+    slug: 'european-university-guide-uk',
     title: 'How to Apply to UK Universities for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to UK admissions. Covers the UCAS application, writing a personal statement, UK student visa, CAS, financial proof, scholarships, and top university requirements.',
     readTime: '24 min read',
@@ -619,7 +619,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 58,
-    slug: 'how-to-apply-universities-italy-guide_en-eu',
+    slug: 'european-university-guide-italy',
     title: 'How to Apply to Universities in Italy for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Italy. Covers the Universitaly portal, Declaration of Value (DOV), student visa, scholarships, ISEE for fee calculation, and top university admissions.',
     readTime: '20 min read',
@@ -630,7 +630,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 59,
-    slug: 'how-to-apply-universities-spain-guide_en-eu',
+    slug: 'european-university-guide-spain',
     title: 'How to Apply to Universities in Spain for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Spain. Covers the Selectividad (PCE) exams, UNEDasiss, student visa, Homologación, tuition fees, and top university application processes.',
     readTime: '21 min read',
@@ -641,7 +641,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 60,
-    slug: 'how-to-apply-universities-netherlands-guide_en-eu',
+    slug: 'european-university-guide-netherlands',
     title: 'How to Apply to Universities in the Netherlands for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in the Netherlands. Covers the Studielink portal, Numerus Fixus deadlines, student visa/residence permit, scholarships, and top university admissions.',
     readTime: '22 min read',
@@ -652,7 +652,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 61,
-    slug: 'how-to-apply-universities-sweden-guide_en-eu',
+    slug: 'european-university-guide-sweden',
     title: 'How to Apply to Swedish Universities for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Sweden. Covers the centralized Universityadmissions.se portal, January 15 deadline, residence permit, scholarships, and top university application steps.',
     readTime: '20 min read',
@@ -663,7 +663,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 62,
-    slug: 'how-to-apply-universities-switzerland-guide_en-eu',
+    slug: 'european-university-guide-switzerland',
     title: 'How to Apply to Swiss Universities for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Switzerland. Covers admission to top universities like ETH Zurich and EPFL, entrance exams, student visas, scholarships, and the high cost of living.',
     readTime: '23 min read',
@@ -674,7 +674,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 63,
-    slug: 'how-to-apply-universities-denmark-guide_en-eu',
+    slug: 'european-university-guide-denmark',
     title: 'How to Apply to Universities in Denmark for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Denmark. Covers the Optagelse.dk portal for Bachelor admissions, Quota 1 vs Quota 2, residence permits, scholarships, and top university applications.',
     readTime: '20 min read',
@@ -685,7 +685,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 64,
-    slug: 'how-to-apply-universities-belgium-guide_en-eu',
+    slug: 'european-university-guide-belgium',
     title: 'How to Apply to Universities in Belgium for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Belgium. Covers the application process for Flemish and French universities, the blocked account for visas, scholarships, and top university admissions.',
     readTime: '21 min read',
@@ -696,7 +696,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 65,
-    slug: 'how-to-apply-universities-austria-guide_en-eu',
+    slug: 'european-university-guide-austria',
     title: 'How to Apply to Universities in Austria for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Austria. Covers the unique application process, statement of equivalence, residence permit, low tuition fees, scholarships, and top university admissions.',
     readTime: '20 min read',
@@ -707,7 +707,7 @@ export const blogPosts: Omit<BlogPost, 'content'>[] = [
   },
   {
     id: 66,
-    slug: 'how-to-apply-universities-norway-guide_en-eu',
+    slug: 'european-university-guide-norway',
     title: 'How to Apply to Universities in Norway for International Students (2025-2026 Guide)',
     description: 'The ultimate 2025-26 guide to studying in Norway. Covers the new tuition fees for non-EU students, the Søknadsweb portal, GSU-list requirements, student permits, and top university admissions.',
     readTime: '21 min read',
