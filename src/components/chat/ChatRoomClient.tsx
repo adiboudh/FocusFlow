@@ -12,6 +12,7 @@ import { type ChatMessage, listenForMessages, sendMessage } from '@/lib/firebase
 import { formatDistanceToNow } from 'date-fns';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
+import type { User } from 'firebase/auth';
 
 interface ChatRoomClientProps {
   groupId: string;
@@ -51,10 +52,11 @@ export default function ChatRoomClient({ groupId, groupTitle }: ChatRoomClientPr
 
   const handleSendMessage = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!newMessage.trim() || !user || isSending) return;
+    if (!newMessage.trim() || isSending) return;
 
     setIsSending(true);
     try {
+      // If user is not logged in, pass null. The firestore function will handle it.
       await sendMessage(groupId, newMessage.trim(), user);
       setNewMessage('');
     } catch (error) {
@@ -67,6 +69,8 @@ export default function ChatRoomClient({ groupId, groupTitle }: ChatRoomClientPr
   if (authLoading || isLoading) {
      return <div className="flex justify-center items-center h-screen"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
   }
+  
+  const currentUserUID = user ? user.uid : 'anonymous_user';
 
   return (
     <div className="min-h-screen w-screen flex flex-col">
@@ -89,13 +93,13 @@ export default function ChatRoomClient({ groupId, groupTitle }: ChatRoomClientPr
                     </div>
                 ) : (
                     messages.map((msg) => (
-                        <div key={msg.id} className={cn("flex items-start gap-3 my-4", user?.uid === msg.user.uid && "flex-row-reverse")}>
+                        <div key={msg.id} className={cn("flex items-start gap-3 my-4", currentUserUID === msg.user.uid && "flex-row-reverse")}>
                             <Avatar>
                                 <AvatarImage src={msg.user.photoURL || undefined} />
-                                <AvatarFallback>{msg.user.displayName?.[0] || 'U'}</AvatarFallback>
+                                <AvatarFallback>{msg.user.displayName?.[0] || 'A'}</AvatarFallback>
                             </Avatar>
-                            <div className={cn("rounded-lg p-3 max-w-sm", user?.uid === msg.user.uid ? "bg-primary text-primary-foreground" : "bg-muted")}>
-                                <div className={cn("flex items-baseline gap-2", user?.uid === msg.user.uid && "flex-row-reverse")}>
+                            <div className={cn("rounded-lg p-3 max-w-sm", currentUserUID === msg.user.uid ? "bg-primary text-primary-foreground" : "bg-muted")}>
+                                <div className={cn("flex items-baseline gap-2", currentUserUID === msg.user.uid && "flex-row-reverse")}>
                                      <p className="text-sm font-semibold">{msg.user.displayName}</p>
                                     <p className="text-xs text-muted-foreground">{formatDistanceToNow(msg.createdAt.toDate(), { addSuffix: true })}</p>
                                 </div>
@@ -107,24 +111,18 @@ export default function ChatRoomClient({ groupId, groupTitle }: ChatRoomClientPr
            </ScrollArea>
            
             <footer className="sticky bottom-0 bg-background py-2">
-                {user ? (
-                    <form onSubmit={handleSendMessage} className="flex items-center gap-2">
-                        <Input 
-                            value={newMessage}
-                            onChange={(e) => setNewMessage(e.target.value)}
-                            placeholder="Type your message..."
-                            disabled={isSending}
-                            autoComplete="off"
-                        />
-                        <Button type="submit" size="icon" disabled={isSending || !newMessage.trim()}>
-                            {isSending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                        </Button>
-                    </form>
-                ) : (
-                     <div className="text-center text-muted-foreground">
-                        Please <Link href="/login" className="text-primary hover:underline">sign in</Link> to send messages.
-                    </div>
-                )}
+                <form onSubmit={handleSendMessage} className="flex items-center gap-2">
+                    <Input 
+                        value={newMessage}
+                        onChange={(e) => setNewMessage(e.target.value)}
+                        placeholder="Type your message..."
+                        disabled={isSending}
+                        autoComplete="off"
+                    />
+                    <Button type="submit" size="icon" disabled={isSending || !newMessage.trim()}>
+                        {isSending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                    </Button>
+                </form>
             </footer>
         </main>
     </div>

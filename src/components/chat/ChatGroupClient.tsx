@@ -11,8 +11,6 @@ import { type ChatGroup, listenForChatGroups } from '@/lib/firebase/firestore';
 import { createChatGroup, verifyGroupPassword } from '@/app/actions/chatActions';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/contexts/AuthContext'; // Import useAuth
-import Link from 'next/link';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,7 +22,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 export default function ChatGroupClient() {
   const [groups, setGroups] = useState<ChatGroup[]>([]);
@@ -34,7 +31,6 @@ export default function ChatGroupClient() {
   const [password, setPassword] = useState('');
   const { toast } = useToast();
   const router = useRouter();
-  const { user } = useAuth(); // Get user from auth context
 
   useEffect(() => {
     const unsubscribe = listenForChatGroups((newGroups) => {
@@ -82,7 +78,7 @@ export default function ChatGroupClient() {
   const CreateGroupButton = () => (
      <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button className="btn-light-sweep" disabled={!user}>
+            <Button className="btn-light-sweep">
                 <PlusCircle className="mr-2" /> Create Group
             </Button>
           </AlertDialogTrigger>
@@ -119,26 +115,7 @@ export default function ChatGroupClient() {
   return (
     <div className="max-w-4xl mx-auto">
       <div className="flex justify-end items-center mb-4 gap-2">
-        {!user && (
-            <p className="text-sm text-muted-foreground">
-                Please <Link href="/login" className="underline text-primary">sign in</Link> to create a group.
-            </p>
-        )}
-        <TooltipProvider>
-            <Tooltip>
-                <TooltipTrigger asChild>
-                    {/* This div is necessary for the tooltip to work on a disabled button */}
-                    <div> 
-                        <CreateGroupButton />
-                    </div>
-                </TooltipTrigger>
-                {!user && (
-                    <TooltipContent>
-                        <p>You must be logged in to create a group.</p>
-                    </TooltipContent>
-                )}
-            </Tooltip>
-        </TooltipProvider>
+        <CreateGroupButton />
       </div>
 
        <AlertDialog open={!!isJoining && isJoining !== 'loading'} onOpenChange={() => { setPassword(''); setIsJoining(null); }}>

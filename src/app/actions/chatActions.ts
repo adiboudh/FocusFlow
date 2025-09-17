@@ -8,7 +8,6 @@ import {
 import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
 import { z } from 'zod';
-import { auth } from '@/lib/firebase/auth'; // Import auth
 
 const CreateGroupSchema = z.object({
   title: z.string().min(3, "Title must be at least 3 characters").max(50, "Title cannot exceed 50 characters"),
@@ -16,11 +15,6 @@ const CreateGroupSchema = z.object({
 });
 
 export async function createChatGroup(formData: FormData) {
-  // Server-side authentication check
-  if (!auth.currentUser) {
-    return { error: 'You must be logged in to create a group.' };
-  }
-  
   const validatedFields = CreateGroupSchema.safeParse({
     title: formData.get('title'),
     password: formData.get('password'),
@@ -34,7 +28,8 @@ export async function createChatGroup(formData: FormData) {
 
   try {
     const { title, password } = validatedFields.data;
-    await createGroupInDb(title, password, auth.currentUser.uid); // Pass creator's UID
+    // Pass "anonymous" as the creator ID for non-logged-in users
+    await createGroupInDb(title, password, "anonymous");
     revalidatePath('/chat-groups');
     return { success: true };
   } catch (error) {

@@ -206,15 +206,28 @@ export function listenForMessages(groupId: string, callback: (messages: ChatMess
     });
 }
 
-export async function sendMessage(groupId: string, text: string, user: User) {
+export async function sendMessage(groupId: string, text: string, user: User | null) {
     const messagesCollection = collection(db, 'chatGroups', groupId, 'messages');
+    
+    let userProfile;
+    if (user) {
+        userProfile = {
+            uid: user.uid,
+            displayName: user.displayName || 'Authenticated User',
+            photoURL: user.photoURL,
+        };
+    } else {
+        // Create a generic profile for anonymous users
+        userProfile = {
+            uid: 'anonymous_user',
+            displayName: 'Anonymous',
+            photoURL: null,
+        };
+    }
+
     await addDoc(messagesCollection, {
         text,
         createdAt: serverTimestamp(),
-        user: {
-            uid: user.uid,
-            displayName: user.displayName,
-            photoURL: user.photoURL,
-        },
+        user: userProfile,
     });
 }
