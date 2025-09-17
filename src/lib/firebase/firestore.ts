@@ -66,7 +66,7 @@ export const updateUserProfile = async (user: User) => {
   if (!user) return;
   const userRef = doc(db, 'users', user.uid);
   await setDoc(userRef, {
-    displayName: user.displayName,
+    displayName: user.displayName || user.email?.split('@')[0] || 'Anonymous', // Add a default display name
     email: user.email,
     photoURL: user.photoURL,
   }, { merge: true }); // Use merge to avoid overwriting existing fields
@@ -145,13 +145,14 @@ export const getLeaderboardData = async (timeframe: 'weekly' | 'monthly'): Promi
 
 // ---- Chat Group Functions ----
 
-export async function createChatGroup(title: string, password?: string) {
+export async function createChatGroup(title: string, password: string, createdBy: string) {
     // In a real app, you would hash the password before storing it.
     // For this prototype, we'll store it as-is for simplicity.
     await addDoc(chatGroupsCollection, {
         title,
-        password: password || null,
+        password: password,
         createdAt: serverTimestamp(),
+        createdBy: createdBy,
     });
 }
 
