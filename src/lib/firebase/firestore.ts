@@ -1,5 +1,20 @@
 // src/lib/firebase/firestore.ts
-import { getFirestore, collection, addDoc, serverTimestamp, getDocs, query, where, Timestamp, orderBy, limit, doc, setDoc } from 'firebase/firestore';
+import { 
+    getFirestore, 
+    collection, 
+    addDoc, 
+    serverTimestamp, 
+    getDocs, 
+    query, 
+    where, 
+    Timestamp, 
+    orderBy, 
+    limit, 
+    doc, 
+    setDoc,
+    onSnapshot,
+    getDoc
+} from 'firebase/firestore';
 import { app } from './config';
 import type { User } from 'firebase/auth';
 
@@ -8,6 +23,8 @@ export const db = getFirestore(app);
 // Collections
 const usersCollection = collection(db, 'users');
 const focusSessionsCollection = collection(db, 'focusSessions');
+const chatGroupsCollection = collection(db, 'chatGroups');
+
 
 export interface FocusSession {
   userId: string;
@@ -22,6 +39,27 @@ export interface LeaderboardEntry {
   displayName: string;
   photoURL: string | null;
 }
+
+// ---- Chat Group Interfaces ----
+export interface ChatGroup {
+  id: string;
+  title: string;
+  password?: string; // It's here for the type, but we won't fetch it for the list
+  createdAt: Timestamp;
+  createdBy: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  text: string;
+  createdAt: Timestamp;
+  user: {
+    uid: string;
+    displayName: string | null;
+    photoURL: string | null;
+  };
+}
+
 
 // Add or update a user profile in Firestore
 export const updateUserProfile = async (user: User) => {
@@ -104,3 +142,78 @@ export const getLeaderboardData = async (timeframe: 'weekly' | 'monthly'): Promi
     rank: index + 1,
   }));
 };
+
+// ---- Chat Group Functions ----
+
+export async function createChatGroup(title: string, password?: string) {
+    // In a real app, you would hash the password before storing it.
+    // For this prototype, we'll store it as-is for simplicity.
+    await addDoc(chatGroupsCollection, {
+        title,
+        password: password || null,
+        createdAt: serverTimestamp(),
+    });
+}
+
+export function listenForChatGroups(callback: (groups: ChatGroup[]) => void) {
+    const q = query(chatGroupsCollection, orderBy('createdAt', 'desc'));
+    
+    return onSnapshot(q, (querySnapshot) => {
+        const groups = querySnapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data(),
+        } as ChatGroup));
+        callback(groups);
+    });
+}
+
+export async function verifyChatGroupPassword(groupId: string, passwordAttempt: string): Promise<boolean> {
+    const groupDocRef = doc(db, 'chatGroups', groupId);
+    const groupDocSnap = await getDoc(groupDocRef);
+
+    if (!groupDocSnap.exists()) {
+        throw new Error('Group not found');
+    }
+
+    const groupData = groupDocSnap.data();
+    return groupData.password === passwordAttempt;
+}
+
+export async function getChatGroupDetails(groupId: string): Promise<{ title: string } | null> {
+    const groupDocRef = doc(db, 'chatGroups', groupId);
+    const groupDocSnap = await getDoc(groupDocRef);
+
+    if (groupDocSnap.exists()) {
+        return { title: groupDocSnap.data().title };
+    }
+    return null;
+}
+
+
+// ---- Chat Message Functions ----
+
+export function listenForMessages(groupId: string, callback: (messages: ChatMessage[]) => void) {
+    const messagesCollection = collection(db, 'chatGroups', groupId, 'messages');
+    const q = query(messagesCollection, orderBy('createdAt', 'asc'));
+
+    return onSnapshot(q, (querySnapshot) => {
+        const messages = querySnapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        } as ChatMessage));
+        callback(messages);
+    });
+}
+
+export async function sendMessage(groupId: string, text: string, user: User) {
+    const messagesCollection = collection(db, 'chatGroups', groupId, 'messages');
+    await addDoc(messagesCollection, {
+        text,
+        createdAt: serverTimestamp(),
+        user: {
+            uid: user.uid,
+            displayName: user.displayName,
+            photoURL: user.photoURL,
+        },
+    });
+}
