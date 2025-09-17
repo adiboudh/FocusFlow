@@ -56,7 +56,6 @@ export default function ChatRoomClient({ groupId, groupTitle }: ChatRoomClientPr
 
     setIsSending(true);
     try {
-      // If user is not logged in, pass null. The firestore function will handle it.
       await sendMessage(groupId, newMessage.trim(), user);
       setNewMessage('');
     } catch (error) {
@@ -101,7 +100,9 @@ export default function ChatRoomClient({ groupId, groupTitle }: ChatRoomClientPr
                             <div className={cn("rounded-lg p-3 max-w-sm", currentUserUID === msg.user.uid ? "bg-primary text-primary-foreground" : "bg-muted")}>
                                 <div className={cn("flex items-baseline gap-2", currentUserUID === msg.user.uid && "flex-row-reverse")}>
                                      <p className="text-sm font-semibold">{msg.user.displayName}</p>
-                                    <p className="text-xs text-muted-foreground">{formatDistanceToNow(msg.createdAt.toDate(), { addSuffix: true })}</p>
+                                    <p className="text-xs text-muted-foreground">
+                                      {msg.createdAt ? formatDistanceToNow(msg.createdAt.toDate(), { addSuffix: true }) : 'sending...'}
+                                    </p>
                                 </div>
                                 <p className="whitespace-pre-wrap">{msg.text}</p>
                             </div>
