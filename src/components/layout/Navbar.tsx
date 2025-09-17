@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, LayoutList, BookOpen, Menu, X, BrainCircuit, TrophyIcon, MoreHorizontal, Palette, Cog } from 'lucide-react';
+import { Home, LayoutList, BookOpen, Menu, X, BrainCircuit, TrophyIcon, MoreHorizontal, Palette, Cog, Users } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { signOutUser } from '@/lib/firebase/auth';
@@ -20,6 +20,7 @@ const navItems = [
   { key: "Study Material", label: "Study Material", Icon: LayoutList, href: "/study-material" },
   { key: "Games", label: "Mind Arena", Icon: BrainCircuit, href: "/games" },
   { key: "Leaderboard", label: "Leaderboard", Icon: TrophyIcon, href: "/leaderboard" },
+  { key: "Chat Groups", label: "Chat", Icon: Users, href: "/chat-groups" },
   { key: "IIT Patna Placements", label: "IIT Patna", Icon: LayoutList, href: "/iit-patna-placement-2026" },
 ];
 
@@ -40,6 +41,7 @@ export default function Navbar() {
     if (pathname.startsWith('/study-material')) return 'Study Material';
     if (pathname.startsWith('/games')) return 'Games';
     if (pathname.startsWith('/leaderboard')) return 'Leaderboard';
+    if (pathname.startsWith('/chat-groups')) return 'Chat Groups';
     if (pathname.startsWith('/iit-patna-placement-2026')) return 'IIT Patna Placements';
     if (pathname.startsWith('/features')) return 'Features';
     return '';
