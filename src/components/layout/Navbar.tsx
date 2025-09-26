@@ -16,12 +16,12 @@ import { ThemeSelector } from '../settings/ThemeSelector';
 
 const navItems = [
   { key: "Home", label: "Home", Icon: Home, href: "/" },
-  { key: "Blogs", label: "Blogs", Icon: BookOpen, href: "/blogs" },
+  // { key: "Blogs", label: "Blogs", Icon: BookOpen, href: "/blogs" },
   { key: "Study Material", label: "Study Material", Icon: LayoutList, href: "/study-material" },
   { key: "Games", label: "Mind Arena", Icon: BrainCircuit, href: "/games" },
   { key: "Leaderboard", label: "Leaderboard", Icon: TrophyIcon, href: "/leaderboard" },
   { key: "Chat Groups", label: "Chat", Icon: Users, href: "/chat-groups" },
-  { key: "IIT Patna Placements", label: "IIT Patna", Icon: LayoutList, href: "/iit-patna-placement-2026" },
+  // { key: "IIT Patna Placements", label: "IIT Patna", Icon: LayoutList, href: "/iit-patna-placement-2026" },
 ];
 
 export default function Navbar() {
@@ -59,8 +59,8 @@ export default function Navbar() {
               <div className="w-10 h-10 rounded-md flex items-center justify-center bg-gradient-to-br from-primary via-accent to-primary/50 shadow-[0_6px_30px_rgba(var(--primary),0.18)]">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M4 12H20M12 4V20" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M8 8L16 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   <path d="M16 8L8 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M8 8L16 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
               <div className="leading-none">
@@ -116,6 +116,12 @@ export default function Navbar() {
                   <Link href="/features">
                     <Cog className="mr-2 h-4 w-4" />
                     <span>Features</span>
+                  </Link>
+                </DropdownMenuItem>
+                 <DropdownMenuItem asChild>
+                  <Link href="/blogs">
+                    <BookOpen className="mr-2 h-4 w-4" />
+                    <span>Blogs</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
