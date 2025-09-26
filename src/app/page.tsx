@@ -66,6 +66,32 @@ const StepCard = ({ number, icon: Icon, title, description }: { number: string, 
   </div>
 );
 
+// New SVG Background Component
+const HeroBackground = () => (
+  <div className="absolute inset-0 z-0 overflow-hidden bg-background-deep-space-start">
+    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className="opacity-40 theme-day:opacity-60 theme-night:opacity-30">
+        <defs>
+            <filter id="blurry-filter">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="contrast" />
+                <feBlend in="SourceGraphic" in2="contrast" />
+            </filter>
+            <radialGradient id="grad1" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+                <stop offset="0%" style={{stopColor:'hsl(var(--accent))',stopOpacity:0.8}} />
+                <stop offset="100%" style={{stopColor:'hsl(var(--primary))',stopOpacity:0}} />
+            </radialGradient>
+            <radialGradient id="grad2" cx="20%" cy="80%" r="40%" fx="20%" fy="80%">
+                <stop offset="0%" style={{stopColor:'hsl(var(--primary))',stopOpacity:0.7}} />
+                <stop offset="100%" style={{stopColor:'hsl(var(--background))',stopOpacity:0}} />
+            </radialGradient>
+        </defs>
+        <rect width="100%" height="100%" fill="hsl(var(--background-deep-space-end))" />
+        <circle cx="30%" cy="40%" r="300" fill="url(#grad1)" filter="url(#blurry-filter)" />
+        <circle cx="70%" cy="60%" r="400" fill="url(#grad2)" filter="url(#blurry-filter)" />
+    </svg>
+  </div>
+);
+
 
 export default function LandingPage() {
    const faqSchema = {
@@ -104,26 +130,18 @@ export default function LandingPage() {
         <main className="flex-grow">
           {/* Hero Section */}
           <section className="relative w-full h-[70vh] sm:h-[80vh] flex items-center justify-center text-center overflow-hidden">
-            <Image 
-              src="https://raw.githubusercontent.com/officialadityaaa/resources/main/Screenshot%202025-09-02%20160224.png" 
-              alt="An AI robot partner reading a book to help a user unlock their potential" 
-              fill
-              className="object-cover z-0"
-              style={{ objectPosition: 'center 30%' }}
-              priority
-              data-ai-hint="robot book"
-            />
+            <HeroBackground />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent z-10"></div>
             <div className="relative z-20 p-4">
               <h1 className="text-4xl md:text-6xl font-black tracking-tight text-foreground">
-                Unlock Peak Productivity with Your AI Study Partner
+                Engineer Your Focus. Master Your Exams.
               </h1>
-              <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-foreground">
-                FocusFlow is an intelligent productivity app designed for students and professionals preparing for competitive exams like JEE, NEET, SAT, and UPSC. Eliminate distractions, generate quizzes from your notes, and enter a state of deep focus.
+              <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-foreground/80">
+                The ultimate AI-powered study environment for ambitious students. Conquer exams like JEE, NEET, SAT & UPSC by eliminating distractions and turning your notes into powerful quizzes.
               </p>
               <div className="mt-10">
                 <Button asChild size="lg" className="h-14 text-lg btn-light-sweep">
-                  <Link href="/app">Start FocusFlow <ArrowRight className="ml-2 h-5 w-5" /></Link>
+                  <Link href="/app">Start Focusing Now <ArrowRight className="ml-2 h-5 w-5" /></Link>
                 </Button>
               </div>
             </div>
