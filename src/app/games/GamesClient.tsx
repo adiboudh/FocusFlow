@@ -3,7 +3,7 @@
 
 import { Card, CardDescription, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import Navbar from '@/components/layout/Navbar'; 
-import { ArrowLeft, Gamepad2Icon, BrainCircuitIcon, ZapIcon } from 'lucide-react';
+import { ArrowLeft, Gamepad2Icon, BrainCircuitIcon, ZapIcon, Grid3x3 } from 'lucide-react';
 import Link from 'next/link';
 import type React from 'react';
 import Footer from '@/components/layout/Footer';
@@ -22,6 +22,13 @@ const games = [
         description: 'Memorize an ever-increasing sequence of flashing lights. A classic test of short-term memory and focus.',
         icon: ZapIcon,
         category: 'Memory'
+    },
+    {
+        slug: 'pattern-path',
+        title: 'Pattern Path Maze',
+        description: 'A spatial memory challenge. Watch the lit pattern on the grid, then tap it back in the correct order.',
+        icon: Grid3x3,
+        category: 'Spatial Memory'
     }
 ];
 
@@ -40,7 +47,7 @@ export default function GamesClient() {
               Sharpen your cognitive skills with our collection of brain-boosting games.
             </p>
           </div>
-          <div className="grid gap-4 sm:gap-6 md:grid-cols-1 lg:grid-cols-2">
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-1 lg:grid-cols-3">
             {games.map((game) => {
               const IconComponent = game.icon;
               return (
