@@ -1,0 +1,129 @@
+<h1 style="text-align: center;">The Complete Roadmap to Networking Interviews (2025)</h1>
+<p class="text-muted-foreground text-center">A definitive guide to mastering networking fundamentals, advanced routing, security, and system design for technical interviews.</p>
+
+<div class="bg-card/50 p-4 rounded-lg border border-primary/20 my-6">
+  <h2 class="text-xl font-bold text-primary mb-2">Table of Contents</h2>
+  <ul class="list-disc list-inside space-y-1">
+    <li><a href="#part-one" class="hover:underline">Part I: The Core Checklist - Foundational Knowledge</a></li>
+    <li><a href="#part-two" class="hover:underline">Part II: Deep Dives by Layer</a></li>
+    <li><a href="#part-three" class="hover:underline">Part III: Advanced Routing & Switching</a></li>
+    <li><a href="#part-four" class="hover:underline">Part IV: Network Security & Common Defenses</a></li>
+    <li><a href="#part-five" class="hover:underline">Part V: Performance & Capacity — Practical Math</a></li>
+    <li><a href="#part-six" class="hover:underline">Part VI: Network Programming & Sockets (Practical)</a></li>
+    <li><a href="#part-seven" class="hover:underline">Part VII: System Design + Networking Concerns</a></li>
+  </ul>
+</div>
+
+<h2 id="part-one">Part I: The Core Checklist - Foundational Knowledge</h2>
+<p>This section establishes the bedrock of networking knowledge. It covers the non-negotiable topics that every candidate must master to build a solid foundation for any networking-related interview. These concepts are the language of network engineering, and fluency is expected.</p>
+
+<h3 class="text-lg font-semibold text-primary mt-4">1.1 The Grand Models: OSI vs. TCP/IP Stack</h3>
+<p>An interviewer asking about these models is probing for more than rote memorization. They are testing an understanding of the history and trade-offs in engineering. The TCP/IP model's success was driven by its pragmatic approach, while the OSI model provides a superior theoretical framework for learning.</p>
+<div class="overflow-x-auto my-4">
+    <table class="min-w-full border-collapse border border-gray-300">
+        <thead class="bg-muted">
+            <tr>
+                <th class="border border-gray-300 px-4 py-2 text-left">OSI Layer</th>
+                <th class="border border-gray-300 px-4 py-2 text-left">TCP/IP Layer</th>
+                <th class="border border-gray-300 px-4 py-2 text-left">Key Protocols/Concepts</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>7. Application</td><td rowspan="3">Application</td><td>HTTP, HTTPS, SMTP, DNS, FTP</td></tr>
+            <tr><td>6. Presentation</td><td>SSL/TLS, Data Formatting (ASCII, JPEG)</td></tr>
+            <tr><td>5. Session</td><td>Session Management, APIs, Sockets</td></tr>
+            <tr><td>4. Transport</td><td>Transport</td><td>TCP, UDP, QUIC</td></tr>
+            <tr><td>3. Network</td><td>Internet</td><td>IP (IPv4, IPv6), ICMP, ARP, OSPF, BGP</td></tr>
+            <tr><td>2. Data Link</td><td rowspan="2">Network Access</td><td>Ethernet, MAC Addresses, Switches, VLANs</td></tr>
+            <tr><td>1. Physical</td><td>Cables, Hubs, Repeaters, Electrical Signals</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 class="text-lg font-semibold text-primary mt-4">1.2 The Local Conversation: Ethernet, MAC, and ARP</h3>
+<p>Communication within a local network segment relies on Layer 2 technologies. Ethernet frames encapsulate data, MAC addresses uniquely identify devices, and ARP translates between IP and MAC addresses.</p>
+
+<h3 class="text-lg font-semibold text-primary mt-4">1.3 Global Addressing: IPv4, Subnetting, and an Intro to IPv6</h3>
+<p>IP addresses provide a global, hierarchical system. Subnetting allows for efficient use of this address space, while IPv6 provides a virtually limitless pool of addresses to overcome IPv4 exhaustion.</p>
+
+<h3 class="text-lg font-semibold text-primary mt-4">1.4 The Art of Transport: TCP and UDP</h3>
+<p>TCP provides reliable, connection-oriented communication (e.g., web browsing), while UDP offers fast, connectionless communication (e.g., video streaming, gaming). The choice depends on the application's need for reliability versus speed.</p>
+<ul>
+    <li><strong>TCP's Three-Way Handshake:</strong> SYN -> SYN-ACK -> ACK.</li>
+</ul>
+
+<h3 class="text-lg font-semibold text-primary mt-4">1.5 Essential Services: HTTP, DNS, DHCP, and NAT</h3>
+<ul>
+    <li><strong>HTTP/HTTPS:</strong> The foundation of the web, with HTTPS providing encryption via TLS.</li>
+    <li><strong>DNS:</strong> The internet's phonebook, translating domain names to IP addresses.</li>
+    <li><strong>DHCP:</strong> Automates IP address assignment on a network (DORA process: Discover, Offer, Request, Acknowledge).</li>
+    <li><strong>NAT/PAT:</strong> Allows multiple private devices to share a single public IP address.</li>
+</ul>
+
+<h3 class="text-lg font-semibold text-primary mt-4">1.6 Building Blocks and Performance Metrics</h3>
+<ul>
+    <li><strong>Routing:</strong> Static vs. Dynamic (Distance-Vector vs. Link-State). OSPF for internal networks, BGP for the global internet.</li>
+    <li><strong>LAN Technologies:</strong> VLANs for segmentation, Trunking for inter-switch communication, and STP to prevent loops.</li>
+    <li><strong>Performance Metrics:</strong> Latency, Throughput, Jitter, and Packet Loss are the four key indicators of network health.</li>
+</ul>
+
+<h3 class="text-lg font-semibold text-primary mt-4">1.7 Security Fundamentals</h3>
+<ul>
+    <li><strong>Firewalls & ACLs:</strong> Control traffic between trusted and untrusted networks.</li>
+    <li><strong>IDS/IPS:</strong> Detect and/or prevent malicious activity.</li>
+    <li><strong>TLS:</strong> Provides confidentiality, integrity, and authentication for communications.</li>
+</ul>
+
+<h2 id="part-two">Part II: Deep Dives by Layer</h2>
+<p>This part provides the granular detail needed to answer in-depth questions about specific protocol mechanics and layer interactions.</p>
+
+<h3 class="text-lg font-semibold text-primary mt-4">2.1 Link / Physical Layer (Layer 2) Deep Dive</h3>
+<p>Key topics include the distinction between collision domains and broadcast domains, the difference between a Hub (Layer 1) and a Switch (Layer 2), and the MAC address learning process of a switch.</p>
+
+<h3 class="text-lg font-semibold text-primary mt-4">2.2 Network Layer (Layer 3) Deep Dive</h3>
+<p>A deep understanding of the IPv4 header fields (TTL, Protocol, Flags for fragmentation) is essential. IP fragmentation is an inefficient process that modern networking tries to avoid.</p>
+
+<h3 class="text-lg font-semibold text-primary mt-4">2.3 Transport Layer (Layer 4) Deep Dive</h3>
+<p>Key topics include the TCP state machine (LISTEN, SYN_SENT, ESTABLISHED, FIN_WAIT, TIME_WAIT), and the critical difference between Flow Control (preventing sender from overwhelming the receiver) and Congestion Control (preventing sender from overwhelming the network).</p>
+
+<h3 class="text-lg font-semibold text-primary mt-4">2.4 Application Layer (Layer 7) Deep Dive</h3>
+<p>Understand the DNS resolution flow (recursive vs. iterative queries) and key DNS record types (A, AAAA, CNAME, MX, TXT). Also, know the TLS Handshake process (ClientHello, ServerHello, Certificate Exchange, Key Exchange).</p>
+
+<h2 id="part-three">Part III: Advanced Routing & Switching</h2>
+<p>This section targets senior roles, focusing on the protocols that run large-scale networks.</p>
+<ul>
+    <li><strong>Longest-Prefix Match:</strong> The core rule of routing—the most specific route always wins.</li>
+    <li><strong>IGPs:</strong> Understand the count-to-infinity problem in Distance Vector protocols (like RIP) and how Link State protocols (like OSPF) solve it using Dijkstra's algorithm.</li>
+    <li><strong>BGP:</strong> The protocol of the internet. It is a Path Vector protocol focused on policy, not just speed. Know the key attributes for BGP path selection (e.g., Local Preference, AS_PATH length).</li>
+</ul>
+
+<h2 id="part-four">Part IV: Network Security & Common Defenses</h2>
+<p>A network engineer must know how to defend a network.</p>
+<ul>
+    <li><strong>Stateful vs. Stateless Firewalls:</strong> Stateful firewalls track active connections and are far more secure than stateless ACLs.</li>
+    <li><strong>VPNs:</strong> IPsec (Layer 3, for site-to-site) vs. SSL VPNs (Application Layer, for remote user access).</li>
+    <li><strong>Common Attacks & Mitigations:</strong> ARP Spoofing (mitigated by Dynamic ARP Inspection), DNS Spoofing (mitigated by DNSSEC), and SYN Floods (mitigated by SYN Cookies).</li>
+</ul>
+
+<h2 id="part-five">Part V: Performance & Capacity — Practical Math</h2>
+<p>Quantitative problems test the ability to apply theory.</p>
+<ul>
+    <li><strong>Bandwidth-Delay Product (BDP):</strong> BDP = Bandwidth × RTT. This is crucial for calculating the optimal TCP window size for a network link.</li>
+    <li><strong>Subnetting:</strong> Be able to quickly calculate network address, broadcast address, and host range for any given IP and CIDR prefix.</li>
+</ul>
+
+<h2 id="part-six">Part VI: Network Programming & Sockets (Practical)</h2>
+<p>This bridges theory with implementation, crucial for SRE and production engineering roles.</p>
+<ul>
+    <li><strong>BSD Sockets API:</strong> Understand the core calls: socket(), bind(), listen(), accept(), connect(), send()/recv(), close().</li>
+    <li><strong>Concurrency Models:</strong> The evolution from blocking sockets to non-blocking I/O with multiplexing (select(), poll(), and the highly-scalable epoll() on Linux).</li>
+</ul>
+
+<h2 id="part-seven">Part VII: System Design + Networking Concerns</h2>
+<p>Demonstrating networking knowledge in system design questions is a key differentiator.</p>
+<ul>
+    <li><strong>Global Services (e.g., Google Search):</strong> Use GeoDNS and Anycast for low-latency routing.</li>
+    <li><strong>Content Delivery Network (CDN):</strong> Understand the flow of a cache hit vs. a cache miss, and the importance of TTLs and cache invalidation.</li>
+    <li><strong>Load Balancers:</strong> Know the trade-offs between a fast but simple L4 load balancer and an intelligent but more resource-intensive L7 load balancer.</li>
+    <li><strong>File Upload Service (e.g., Dropbox):</strong> The key is to offload the transfer by having the client upload directly to object storage (like S3) using a pre-signed URL, bypassing the application server.</li>
+</ul>

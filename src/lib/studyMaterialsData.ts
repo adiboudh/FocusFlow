@@ -1,6 +1,6 @@
 
 import type React from 'react';
-import { GraduationCap, Landmark, Satellite, Globe, Target, University, Microscope, Bookmark, Globe2 } from 'lucide-react';
+import { GraduationCap, Landmark, Satellite, Globe, Target, University, Microscope, Bookmark, Globe2, BrainIcon } from 'lucide-react';
 
 export interface StudyResource {
   name: string;
@@ -30,7 +30,8 @@ export const studyMaterialIconMap = {
   University,
   Microscope,
   Bookmark,
-  Globe2
+  Globe2,
+  Brain: BrainIcon
 };
 
 export const studyMaterials: StudyMaterial[] = [
@@ -302,5 +303,17 @@ export const studyMaterials: StudyMaterial[] = [
       { name: 'BBC Bitesize - A-Levels', url: 'https://www.bbc.co.uk/bitesize/levels/zpq49j6', description: 'Free study resources, notes, and revision guides for many popular A-Level subjects.' },
     ],
     keywords: ["A-Levels", "UK", "University", "GCE", "UCAS"],
+  },
+  {
+    id: 76,
+    slug: 'networking-interview-roadmap',
+    title: 'The Complete Networking Interview Roadmap (2025)',
+    region: 'Career Guidance',
+    iconName: 'Brain',
+    description: 'A definitive guide to mastering networking fundamentals, advanced routing, security, and system design for technical interviews.',
+    syllabus: ``,
+    requirements: ``,
+    resources: [],
+    keywords: ["Networking", "Interviews", "System Design", "TCP/IP", "BGP", "OSPF", "Security"],
   }
 ];
